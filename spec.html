@@ -272,9 +272,112 @@
 </section>
 
 
-        <section id="design-patterns">
-            <h2>Design Pattern Comparison</h2>
-        </section>
+ 
+<section id="design-patterns">
+    <h2>Design Pattern Comparison</h2>
+
+    <h3>Option A: Model-View-Controller (MVC)</h3>
+
+    <p>
+        MVC separates the application into three
+        main responsibilities.
+    </p>
+
+    <ul>
+        <li>
+            Model: Manages application data,
+            database operations, and game rules.
+        </li>
+
+        <li>
+            View: Displays the Sudoku board,
+            account pages, and game history.
+        </li>
+
+        <li>
+            Controller: Handles user requests,
+            authentication, and communication
+            between the model and view.
+        </li>
+    </ul>
+
+    <h4>Advantages</h4>
+
+    <ul>
+        <li>Better code organization.</li>
+        <li>Easier maintenance.</li>
+        <li>Easier automated testing.</li>
+        <li>Separation of responsibilities.</li>
+    </ul>
+
+    <h4>Disadvantages</h4>
+
+    <ul>
+        <li>Requires more initial setup.</li>
+        <li>Requires additional files and organization.</li>
+    </ul>
+
+    <h3>Option B: Single-File Architecture</h3>
+
+    <p>
+        This approach keeps backend routes, database
+        operations, and application logic in one
+        Python file.
+    </p>
+
+    <h4>Advantages</h4>
+
+    <ul>
+        <li>Simple to understand initially.</li>
+        <li>Faster initial development.</li>
+        <li>Fewer backend files.</li>
+    </ul>
+
+    <h4>Disadvantages</h4>
+
+    <ul>
+        <li>Harder to maintain as the project grows.</li>
+        <li>Harder to isolate components for testing.</li>
+        <li>Different responsibilities become mixed.</li>
+    </ul>
+
+    <h3>Selected Approach</h3>
+
+    <p>
+        I selected a simplified MVC-inspired
+        architecture because Family Sudoku requires
+        gameplay, authentication, database storage,
+        and private game history.
+    </p>
+
+    <p>
+        Separating these responsibilities will help
+        me maintain and test the application without
+        making the project unnecessarily complicated.
+    </p>
+
+    <h3>Planned File Structure</h3>
+
+    <pre>
+family-sudoku/
+    app.py
+    models.py
+    game.py
+    database.py
+    templates/
+    static/
+    tests/
+    requirements.txt
+    README.md
+    index.html
+    spec.html
+    </pre>
+
+    <p>
+        Status: Planned - not yet implemented.
+    </p>
+</section>
+
 
         <section id="user-stories">
             <h2>User Stories and Project Scope</h2>
