@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My Game History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='history.css') }}">
+
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <h1>My Game History</h1>
+
+        <p>Welcome, {{ session["display_name"] }}!</p>
+
+        <div class="statistics">
+
+            <div class="stat-card">
+
+                <h3>Completed Games</h3>
+
+                <strong>{{ total_games }}</strong>
+
+            </div>
+
+            <div class="stat-card best-time">
+
+                <h3>Best Time</h3>
+
+                {% if best_time is not none %}
+
+                <strong>
+                    {{ "%02d:%02d" | format(
+                    best_time // 60,
+                    best_time % 60
+                    ) }}
+                </strong>
+
+                {% else %}
+
+                <strong>--:--</strong>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% if results %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Difficulty</th>
+                        <th>Time</th>
+                        <th>Result</th>
+                        <th>Date (UTC)</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for game in results %}
+
+                    <tr>
+
+                        <td>
+                            {{ game["difficulty"] }}
+                        </td>
+
+                        <td>
+                            {{ "%02d:%02d" | format(
+                            game["completion_time"] // 60,
+                            game["completion_time"] % 60
+                            ) }}
+                        </td>
+
+                        <td class="completed">
+                            {{ game["result"] }}
+                        </td>
+
+                        <td>
+                            {{ game["completed_at"] }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-history">
+
+            <h3>No completed games yet.</h3>
+
+            <p>
+                Finish your first Family Sudoku puzzle
+                to see your results here.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        <div class="history-navigation">
+
+            <a href="{{ url_for('play') }}">
+                Play New Game
+            </a>
+
+            <a href="{{ url_for('dashboard') }}">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

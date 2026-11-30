@@ -1,0 +1,131 @@
+.statistics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+.stat-card {
+    padding: 20px;
+
+    background-color: #dce7bc;
+
+    border: 1px solid #89986a;
+    border-radius: 12px;
+
+    color: #485937;
+}
+
+.stat-card h3 {
+    margin: 0 0 15px;
+}
+
+.stat-card strong {
+    font-size: 2rem;
+}
+
+.best-time {
+    background-color: #efccbc;
+    border-color: #d7c5a6;
+    color: #675744;
+}
+
+.table-container {
+    overflow-x: auto;
+
+    margin: 25px 0;
+
+    border: 1px solid #d7c5a6;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+th {
+    padding: 15px;
+
+    background-color: #485937;
+    color: white;
+}
+
+td {
+    padding: 15px;
+
+    border-bottom: 1px solid #d7c5a6;
+
+    font-size: 0.9rem;
+}
+
+tr:nth-child(even) {
+    background-color: #f4eddf;
+}
+
+.completed {
+    color: #485937;
+    font-weight: bold;
+}
+
+.empty-history {
+    margin: 25px 0;
+    padding: 30px;
+
+    background-color: #f4eddf;
+
+    border: 1px dashed #d7c5a6;
+    border-radius: 12px;
+}
+
+.history-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.history-navigation a {
+    display: inline-block;
+
+    padding: 12px 20px;
+
+    background-color: #dce7bc;
+    color: #485937;
+
+    border: 1px solid #89986a;
+    border-radius: 8px;
+
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.history-navigation a:hover {
+    background-color: #c7d7a6;
+}
+
+@media (max-width: 500px) {
+
+    .statistics {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card h3 {
+        font-size: 0.9rem;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+}

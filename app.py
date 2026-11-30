@@ -201,10 +201,105 @@ def check_solution():
             "message": "The puzzle is not solved correctly."
         }), 400
 
+    started_at = session.get("game_started_at")
+    request_id = session.get("game_request_id")
+
+    if started_at is None or request_id is None:
+
+        return jsonify({
+            "success": False,
+            "message": "Start a new game first."
+        }), 400
+
+    completion_time = max(
+        0,
+        int(time.time() - started_at)
+    )
+
+    connection = get_db()
+
+    try:
+
+        cursor = connection.execute("""
+            INSERT INTO game_results (
+                user_id,
+                puzzle_id,
+                difficulty,
+                completion_time,
+                result,
+                request_id
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT(user_id, request_id) DO NOTHING
+        """, (
+            session["user_id"],
+            PUZZLE_ID,
+            DIFFICULTY,
+            completion_time,
+            "Completed",
+            request_id
+        ))
+
+        connection.commit()
+
+        already_saved = cursor.rowcount == 0
+
+    finally:
+
+        connection.close()
+
+    if already_saved:
+
+        return jsonify({
+            "success": True,
+            "message": "This game result has already been saved."
+        })
+
     return jsonify({
         "success": True,
-        "message": "Congratulations! You solved the puzzle!"
+        "message": "Congratulations! Your game result has been saved!"
     })
+
+
+@app.route("/history")
+def history():
+
+    if "user_id" not in session:
+
+        flash("Please sign in first.")
+        return redirect(url_for("login"))
+
+    connection = get_db()
+
+    try:
+
+        results = connection.execute("""
+            SELECT
+                puzzle_id,
+                difficulty,
+                completion_time,
+                result,
+                completed_at
+            FROM game_results
+            WHERE user_id = ?
+            ORDER BY completed_at DESC, id DESC
+        """, (session["user_id"],)).fetchall()
+
+    finally:
+
+        connection.close()
+
+    best_time = min(
+        (row["completion_time"] for row in results),
+        default=None
+    )
+
+    return render_template(
+        "history.html",
+        results=results,
+        total_games=len(results),
+        best_time=best_time
+    )
 
 
 @app.route("/logout", methods=["POST"])

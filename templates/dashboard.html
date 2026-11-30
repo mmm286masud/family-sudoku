@@ -2,10 +2,13 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Dashboard</title>
+
 </head>
 
 <body>
@@ -17,16 +20,28 @@
     <p>This is your personal dashboard.</p>
 
     <p>
+
         <a href="{{ url_for('play') }}">
             Play Family Sudoku
         </a>
+
+    </p>
+
+    <p>
+
+        <a href="{{ url_for('history') }}">
+            My Game History
+        </a>
+
     </p>
 
     <form method="POST" action="{{ url_for('logout') }}">
 
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <button type="submit">Sign Out</button>
+        <button type="submit">
+            Sign Out
+        </button>
 
     </form>
 
