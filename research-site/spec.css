@@ -1,0 +1,393 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #f9f0df;
+    --paper: #fffdf8;
+    --sage: #dce7bc;
+    --peach: #efccbc;
+    --blue: #d9e4ef;
+    --yellow: #f5e5b5;
+    --brown: #675744;
+    --green: #485937;
+    --border: #d7c5a6;
+    --text: #38352e;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.8;
+    background-color: var(--cream);
+
+    /* Sudoku-inspired background pattern */
+
+    background-image:
+        linear-gradient(
+            rgba(103, 87, 68, 0.07) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(103, 87, 68, 0.07) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            rgba(103, 87, 68, 0.12) 2px,
+            transparent 2px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(103, 87, 68, 0.12) 2px,
+            transparent 2px
+        );
+
+    background-size:
+        30px 30px,
+        30px 30px,
+        90px 90px,
+        90px 90px;
+}
+
+/* Header */
+
+header {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 40px;
+    text-align: center;
+
+    background-color: var(--sage);
+    border: 2px solid #89986a;
+    border-radius: 20px;
+
+    box-shadow: 0 6px 0 #b4c396;
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--green);
+    letter-spacing: -2px;
+    line-height: 1.2;
+}
+
+header p {
+    color: var(--green);
+    margin: 10px auto;
+}
+
+header img {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    margin: 25px auto;
+    border-radius: 12px;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 25px;
+    padding: 15px;
+
+    background-color: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 7px 14px;
+
+    color: var(--brown);
+    background-color: var(--cream);
+
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-decoration: none;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+nav a:hover {
+    background-color: var(--sage);
+}
+
+/* Main content */
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+
+    counter-reset: section-number;
+}
+
+/* Clearly visible section cards */
+
+section {
+    counter-increment: section-number;
+
+    background-color: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 30px;
+    margin-bottom: 30px;
+
+    box-shadow: 0 5px 0 rgba(103, 87, 68, 0.12);
+
+    scroll-margin-top: 20px;
+}
+
+/* Colorful section headings */
+
+section h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 0 0 25px;
+    padding: 15px 20px;
+
+    background-color: var(--sage);
+    color: var(--green);
+
+    font-size: 1.6rem;
+    line-height: 1.4;
+    border-radius: 10px;
+}
+
+section h2::before {
+    content: counter(section-number, decimal-leading-zero);
+
+    display: inline-block;
+    padding: 3px 8px;
+
+    background-color: var(--paper);
+    border-radius: 6px;
+
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+section:nth-of-type(4n + 2) h2 {
+    background-color: var(--peach);
+    color: #70483a;
+}
+
+section:nth-of-type(4n + 3) h2 {
+    background-color: var(--blue);
+    color: #3b5369;
+}
+
+section:nth-of-type(4n + 4) h2 {
+    background-color: var(--yellow);
+    color: #6d592f;
+}
+
+h3 {
+    color: var(--brown);
+    font-size: 1.2rem;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+h4 {
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+p {
+    max-width: 85ch;
+    margin: 12px 0;
+}
+
+/* User stories */
+
+article {
+    padding: 22px;
+    margin: 20px 0;
+
+    background-color: #f7f6ee;
+
+    border: 1px solid var(--border);
+    border-left: 6px solid #a5b780;
+    border-radius: 10px;
+}
+
+article:nth-of-type(even) {
+    background-color: #f9f0e9;
+    border-left-color: #d3a28e;
+}
+
+article h3 {
+    margin-top: 0;
+}
+
+/* Lists */
+
+ul,
+ol {
+    padding-left: 25px;
+}
+
+li {
+    padding-left: 5px;
+    margin-bottom: 8px;
+}
+
+li::marker {
+    color: var(--green);
+    font-weight: bold;
+}
+
+/* User journey steps */
+
+#user-journey ol {
+    list-style: none;
+    padding: 0;
+    counter-reset: journey;
+}
+
+#user-journey li {
+    counter-increment: journey;
+
+    position: relative;
+    padding: 18px 18px 18px 60px;
+    margin-bottom: 12px;
+
+    background-color: #f0f3e6;
+    border: 1px solid #d0d9bb;
+    border-radius: 10px;
+}
+
+#user-journey li::before {
+    content: counter(journey);
+
+    position: absolute;
+    top: 17px;
+    left: 15px;
+
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+    place-items: center;
+
+    background-color: var(--green);
+    color: white;
+
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Code and file structure */
+
+pre {
+    padding: 20px;
+    overflow-x: auto;
+
+    background-color: #f0eadf;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* Links */
+
+a {
+    color: #485f35;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+}
+
+a:hover {
+    color: #84613d;
+}
+
+a:focus-visible {
+    outline: 3px solid #72874e;
+    outline-offset: 4px;
+}
+
+/* Footer */
+
+footer {
+    padding: 30px 20px;
+    text-align: center;
+
+    background-color: var(--sage);
+    border-top: 2px solid #89986a;
+    color: var(--green);
+}
+
+footer p {
+    margin: 8px auto;
+}
+
+/* Responsive design */
+
+@media (max-width: 1150px) {
+    header {
+        margin: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 25px 15px;
+        margin: 15px;
+    }
+
+    main {
+        padding: 0 15px;
+    }
+
+    section {
+        padding: 18px;
+        margin-bottom: 20px;
+    }
+
+    section h2 {
+        font-size: 1.25rem;
+        padding: 12px;
+    }
+
+    article {
+        padding: 15px;
+    }
+
+    nav {
+        gap: 7px;
+        padding: 10px;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
