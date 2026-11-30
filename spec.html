@@ -593,14 +593,256 @@ family-sudoku/
 </section>
 
 
-        <section id="testing">
-            <h2>Planned Tests</h2>
-            <p>Status: Planned — not yet executed.</p>
-        </section>
+  
+<section id="testing">
+    <h2>Planned Tests</h2>
 
-        <section id="measurement">
-            <h2>Planned Measurement</h2>
-        </section>
+    <p>
+        Automated tests will be created using Pytest
+        to verify the functionality, reliability,
+        and security of Family Sudoku.
+    </p>
+
+    <h3>Account Registration Tests</h3>
+
+    <ul>
+        <li>Verify that valid registration succeeds.</li>
+        <li>Verify that duplicate emails are rejected.</li>
+        <li>Verify that invalid inputs are rejected.</li>
+        <li>Verify that passwords are securely hashed.</li>
+    </ul>
+
+    <h3>Authentication Tests</h3>
+
+    <ul>
+        <li>Verify that valid credentials allow sign in.</li>
+        <li>Verify that incorrect passwords are rejected.</li>
+        <li>Verify that protected pages require authentication.</li>
+        <li>Verify that signing out ends the session.</li>
+    </ul>
+
+    <h3>Sudoku Gameplay Tests</h3>
+
+    <ul>
+        <li>Verify that the board contains 81 cells.</li>
+        <li>Verify that each puzzle has a unique solution.</li>
+        <li>Verify that original puzzle clues cannot be changed.</li>
+        <li>Verify that duplicate characters in a row
+            produce an invalid solution.</li>
+        <li>Verify that duplicate characters in a column
+            produce an invalid solution.</li>
+        <li>Verify that duplicate characters in a 3 by 3
+            region produce an invalid solution.</li>
+        <li>Verify that incomplete puzzles are not
+            accepted as completed.</li>
+        <li>Verify that a correct solution is accepted.</li>
+    </ul>
+
+    <h3>Database Tests</h3>
+
+    <ul>
+        <li>Verify that completed game results are saved.</li>
+        <li>Verify that results belong to the correct user.</li>
+        <li>Verify that saved results remain available
+            after signing out and signing back in.</li>
+        <li>Verify that account updates are saved correctly.</li>
+    </ul>
+
+    <h3>Security Tests</h3>
+
+    <ul>
+        <li>Verify that one user cannot access another
+            user's private game history.</li>
+        <li>Verify that unauthorized account updates
+            are rejected.</li>
+        <li>Verify that invalid game results cannot be saved.</li>
+        <li>Verify that requests without valid CSRF
+            protection are rejected where required.</li>
+    </ul>
+
+    <h3>Testing Environment</h3>
+
+    <p>
+        Tests will use a separate SQLite test database
+        and fictional user accounts to avoid modifying
+        real user information.
+    </p>
+
+    <h3>Continuous Integration</h3>
+
+    <p>
+        GitHub Actions will be configured to execute
+        automated tests when changes are pushed
+        to the repository.
+    </p>
+
+    <h3>Success Criteria</h3>
+
+    <p>
+        All required automated tests must pass before
+        the application is considered ready for
+        final submission.
+    </p>
+
+    <p>
+        Status: Tests planned - not yet implemented
+        or executed.
+    </p>
+    
+<h3>Keyboard Accessibility Checks</h3>
+
+<ul>
+    <li>Verify that users can navigate using the Tab key.</li>
+
+    <li>Verify that users can select Sudoku cells
+        using arrow keys.</li>
+
+    <li>Verify that keys 1 through 9 can be used
+        to select the corresponding family characters.</li>
+
+    <li>Verify that all buttons can be activated
+        using the keyboard.</li>
+
+    <li>Verify that the currently selected element
+        has a visible focus indicator.</li>
+
+    <li>Verify that characters have accessible
+        names and are not identified by color alone.</li>
+</ul>
+
+<h3>Mobile Responsiveness Checks</h3>
+
+<ul>
+    <li>Verify that the website works on desktop,
+        tablet, and mobile screen sizes.</li>
+
+    <li>Verify that the Sudoku board fits within
+        the mobile screen without horizontal scrolling.</li>
+
+    <li>Verify that character selection buttons
+        are easy to use with touch controls.</li>
+
+    <li>Verify that registration, sign in, and
+        account management forms remain readable.</li>
+
+    <li>Verify that navigation and private history
+        work correctly on mobile devices.</li>
+</ul>
+
+<h3>Privacy Checks</h3>
+
+<ul>
+    <li>Verify that private game history requires
+        authentication.</li>
+
+    <li>Verify that users cannot access another
+        user's game results.</li>
+
+    <li>Verify that passwords are never displayed
+        or stored as plain text.</li>
+
+    <li>Verify that sensitive information is not
+        exposed in URLs or error messages.</li>
+
+    <li>Verify that private account information
+        cannot be accessed after signing out.</li>
+
+    <li>Verify that database files and secret keys
+        are excluded from the public repository.</li>
+</ul>
+
+<h3>Manual Testing Method</h3>
+
+<p>
+    Browser Developer Tools will be used to simulate
+    different screen sizes. The application will also
+    be tested using a physical mobile device and
+    keyboard-only navigation.
+</p>
+
+<p>
+    Two fictional user accounts will be used to
+    verify privacy and access restrictions.
+</p>
+
+<p>
+    Status: All accessibility, mobile, and privacy
+    checks are planned and have not yet been executed.
+</p>
+
+</section>
+
+
+
+<section id="measurement">
+    <h2>Planned Measurement</h2>
+
+    <h3>Primary Usability Metric</h3>
+
+    <p>
+        The primary usability metric will be the
+        task completion rate. This metric measures
+        the percentage of tasks users successfully
+        complete without assistance.
+    </p>
+
+    <h3>Measurement Formula</h3>
+
+    <p>
+        Task Completion Rate =
+        (Successfully Completed Tasks / Total Tasks) x 100
+    </p>
+
+    <h3>User Testing Tasks</h3>
+
+    <ol>
+        <li>Create an account.</li>
+        <li>Sign in to the application.</li>
+        <li>Complete a prepared easy Sudoku puzzle
+            and save the result.</li>
+        <li>Find the saved result in private game history.</li>
+        <li>Update account information.</li>
+    </ol>
+
+    <h3>Success Criteria</h3>
+
+    <ul>
+        <li>At least 80% of tasks are completed
+            without assistance.</li>
+
+        <li>Users can find their private game history
+            within 30 seconds.</li>
+
+        <li>Users can find account settings
+            within 30 seconds.</li>
+
+        <li>No unauthorized access to private
+            user information is permitted.</li>
+    </ul>
+
+    <h3>Data Collection</h3>
+
+    <p>
+        During usability testing, I will record
+        successful tasks, unsuccessful tasks,
+        completion times, and user feedback.
+    </p>
+
+    <h3>Improvement Plan</h3>
+
+    <p>
+        If the application does not meet the
+        usability targets, I will identify the
+        problems, improve the interface, and
+        repeat the usability test.
+    </p>
+
+    <p>
+        Status: Measurement planned.
+        No results have been collected yet.
+    </p>
+</section>
+
 
         <section id="feedback">
             <h2>Classmate Feedback and Revisions</h2>
