@@ -175,9 +175,102 @@
 </section>
 
 
-        <section id="security">
-            <h2>Data Storage and Security</h2>
-        </section>
+
+<section id="security">
+    <h2>Data Storage and Security</h2>
+
+    <h3>Data Storage</h3>
+
+    <p>
+        Family Sudoku will use an SQLite database
+        stored on the server to manage user accounts
+        and saved game results.
+    </p>
+
+    <h3>Users Table</h3>
+
+    <ul>
+        <li>User ID</li>
+        <li>Email address</li>
+        <li>Display name</li>
+        <li>Hashed password</li>
+        <li>Account creation date</li>
+    </ul>
+
+    <h3>Game Results Table</h3>
+
+    <ul>
+        <li>Result ID</li>
+        <li>User ID</li>
+        <li>Puzzle difficulty</li>
+        <li>Completion time</li>
+        <li>Game result</li>
+        <li>Completion date</li>
+    </ul>
+
+    <p>
+        Each user can have multiple saved game results.
+        Every game result will be associated with
+        the account that owns it.
+    </p>
+
+    <h3>Server Security</h3>
+
+    <ul>
+        <li>Passwords will be securely hashed and salted
+            instead of stored as plain text.</li>
+
+        <li>Users must sign in before accessing
+            private account information.</li>
+
+        <li>The server will verify that users can
+            only access their own game results.</li>
+
+        <li>Server-side validation will check
+            submitted information.</li>
+
+        <li>Parameterized SQL queries will help
+            prevent SQL injection attacks.</li>
+
+        <li>Session cookies will use appropriate
+            security settings.</li>
+
+        <li>HTTPS will protect information during
+            communication with the deployed server.</li>
+
+        <li>CSRF protection will be used for
+            requests that modify account information
+            or saved results.</li>
+
+        <li>Database files and secret keys will not
+            be published in the public GitHub repository.</li>
+    </ul>
+
+    <h3>Privacy</h3>
+
+    <p>
+        Game history will remain private to each user.
+        The application will not collect unnecessary
+        personal information such as phone numbers,
+        addresses, or payment information.
+    </p>
+
+    <h3>Planned Security Check</h3>
+
+    <p>
+        Create two separate test accounts and attempt
+        to access one account's game history while
+        signed in as the other account.
+    </p>
+
+    <p>
+        Expected result: The server denies unauthorized
+        access and does not reveal private game results.
+    </p>
+
+    <p>Status: Planned - not yet implemented or tested.</p>
+</section>
+
 
         <section id="design-patterns">
             <h2>Design Pattern Comparison</h2>
