@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>Play Family Sudoku</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <h1>Family Sudoku</h1>
+
+        <p>Difficulty: {{ difficulty }}</p>
+
+        <p>Time: <span id="timer">00:00</span></p>
+
+        <div id="board">
+
+            {% for row in range(9) %}
+
+            {% for col in range(9) %}
+
+            <button type="button" class="cell {% if puzzle[row][col] != 0 %}fixed{% endif %}" data-row="{{ row }}"
+                data-col="{{ col }}"
+                aria-label="Row {{ row + 1 }}, Column {{ col + 1 }}, {{ character_names[puzzle[row][col]] }}" {% if
+                puzzle[row][col] !=0 %} aria-disabled="true" {% endif %}>
+                {{ characters[puzzle[row][col]] }}
+            </button>
+
+            {% endfor %}
+
+            {% endfor %}
+
+        </div>
+
+        <h3>Select a Family Character</h3>
+
+        <div id="character-picker">
+
+            {% for number in range(1, 10) %}
+
+            <button type="button" class="character" onclick="placeCharacter({{ number }})"
+                aria-label="{{ character_names[number] }}" title="{{ character_names[number] }}">
+                {{ characters[number] }}
+            </button>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="controls">
+
+            <button type="button" onclick="placeCharacter(0)">
+                Erase
+            </button>
+
+            <button type="button" onclick="resetBoard()">
+                Reset
+            </button>
+
+            <button type="button" onclick="checkSolution()">
+                Check Solution
+            </button>
+
+        </div>
+
+        <p id="message" role="status"></p>
+
+        <a href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+    <script>
+
+        const puzzle = {{ puzzle | tojson }};
+        const characters = {{ characters | tojson }};
+        const characterNames = {{ character_names | tojson }};
+
+        let board = puzzle.map(row => [...row]);
+
+        let selectedCell = null;
+        let completed = false;
+
+        const cells = document.querySelectorAll(".cell");
+
+        const startTime = Date.now();
+
+        const timer = setInterval(() => {
+
+            const seconds = Math.floor(
+                (Date.now() - startTime) / 1000
+            );
+
+            const minutes = Math.floor(seconds / 60);
+
+            document.getElementById("timer").textContent =
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds % 60).padStart(2, "0");
+
+        }, 1000);
+
+
+        cells.forEach(cell => {
+
+            cell.addEventListener("click", () => {
+
+                if (completed) return;
+
+                selectCell(cell);
+
+            });
+
+        });
+
+
+        function selectCell(cell) {
+
+            cells.forEach(item => {
+                item.classList.remove("selected");
+            });
+
+            selectedCell = cell;
+
+            cell.classList.add("selected");
+        }
+
+
+        function placeCharacter(number) {
+
+            if (!selectedCell || completed) return;
+
+            const row = Number(selectedCell.dataset.row);
+            const col = Number(selectedCell.dataset.col);
+
+            if (puzzle[row][col] !== 0) return;
+
+            board[row][col] = number;
+
+            selectedCell.textContent = characters[number];
+
+            selectedCell.setAttribute(
+                "aria-label",
+                `Row ${row + 1}, Column ${col + 1}, ${characterNames[number]}`
+            );
+
+            document.getElementById("message").textContent = "";
+        }
+
+
+        function resetBoard() {
+
+            if (completed) return;
+
+            board = puzzle.map(row => [...row]);
+
+            cells.forEach(cell => {
+
+                const row = Number(cell.dataset.row);
+                const col = Number(cell.dataset.col);
+
+                cell.textContent = characters[board[row][col]];
+
+                cell.setAttribute(
+                    "aria-label",
+                    `Row ${row + 1}, Column ${col + 1}, ${characterNames[board[row][col]]}`
+                );
+
+                cell.classList.remove("selected");
+
+            });
+
+            selectedCell = null;
+
+            document.getElementById("message").textContent = "";
+        }
+
+
+        async function checkSolution() {
+
+            if (completed) return;
+
+            const message = document.getElementById("message");
+
+            try {
+
+                const response = await fetch("/check-solution", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": document.querySelector(
+                            'meta[name="csrf-token"]'
+                        ).content
+                    },
+
+                    body: JSON.stringify({
+                        board: board
+                    })
+
+                });
+
+                const result = await response.json();
+
+                message.textContent = result.message;
+
+                if (result.success) {
+
+                    completed = true;
+
+                    clearInterval(timer);
+
+                    message.style.color = "green";
+
+                } else {
+
+                    message.style.color = "red";
+
+                }
+
+            } catch (error) {
+
+                message.textContent =
+                    "Unable to check the solution. Please refresh or sign in again.";
+
+            }
+        }
+
+
+        document.addEventListener("keydown", event => {
+
+            if (completed) return;
+
+            if (!selectedCell &&
+                document.activeElement.classList.contains("cell")) {
+
+                selectCell(document.activeElement);
+
+            }
+
+            if (!selectedCell) return;
+
+            if (/^[1-9]$/.test(event.key)) {
+
+                placeCharacter(Number(event.key));
+
+            }
+
+            if (event.key === "Backspace" ||
+                event.key === "Delete") {
+
+                event.preventDefault();
+
+                placeCharacter(0);
+
+            }
+
+            let row = Number(selectedCell.dataset.row);
+            let col = Number(selectedCell.dataset.col);
+
+            if (event.key === "ArrowUp") row--;
+            else if (event.key === "ArrowDown") row++;
+            else if (event.key === "ArrowLeft") col--;
+            else if (event.key === "ArrowRight") col++;
+            else return;
+
+            event.preventDefault();
+
+            if (row >= 0 && row < 9 &&
+                col >= 0 && col < 9) {
+
+                const nextCell = document.querySelector(
+                    `.cell[data-row="${row}"][data-col="${col}"]`
+                );
+
+                selectCell(nextCell);
+
+                nextCell.focus();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

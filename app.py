@@ -2,6 +2,7 @@
 import os
 import secrets
 import sqlite3
+import time
 
 from datetime import timedelta
 
@@ -12,7 +13,8 @@ from flask import (
     redirect,
     url_for,
     session,
-    flash
+    flash,
+    jsonify
 )
 
 from flask_wtf.csrf import CSRFProtect
@@ -23,6 +25,15 @@ from werkzeug.security import (
 )
 
 from database import init_db, get_db
+
+from game import (
+    PUZZLE,
+    PUZZLE_ID,
+    DIFFICULTY,
+    CHARACTERS,
+    CHARACTER_NAMES,
+    validate_solution
+)
 
 app = Flask(__name__)
 
@@ -140,6 +151,60 @@ def dashboard():
         return redirect(url_for("login"))
 
     return render_template("dashboard.html")
+
+
+@app.route("/play")
+def play():
+
+    if "user_id" not in session:
+
+        flash("Please sign in first.")
+        return redirect(url_for("login"))
+
+    session["game_started_at"] = time.time()
+    session["game_request_id"] = secrets.token_hex(16)
+
+    return render_template(
+        "game.html",
+        puzzle=PUZZLE,
+        characters=CHARACTERS,
+        character_names=CHARACTER_NAMES,
+        difficulty=DIFFICULTY
+    )
+
+
+@app.route("/check-solution", methods=["POST"])
+def check_solution():
+
+    if "user_id" not in session:
+
+        return jsonify({
+            "success": False,
+            "message": "Please sign in again."
+        }), 401
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+
+        return jsonify({
+            "success": False,
+            "message": "Invalid request."
+        }), 400
+
+    board = data.get("board")
+
+    if not validate_solution(board):
+
+        return jsonify({
+            "success": False,
+            "message": "The puzzle is not solved correctly."
+        }), 400
+
+    return jsonify({
+        "success": True,
+        "message": "Congratulations! You solved the puzzle!"
+    })
 
 
 @app.route("/logout", methods=["POST"])
