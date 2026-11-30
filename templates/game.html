@@ -19,25 +19,24 @@
 
         <h1>Family Sudoku</h1>
 
-        <p>Difficulty: {{ difficulty }}</p>
+        <div class="game-info">
+            <span>Difficulty: {{ difficulty }}</span>
+            <span>Time: <strong id="timer">00:00</strong></span>
+        </div>
 
-        <p>Time: <span id="timer">00:00</span></p>
-
-        <div id="board">
+        <div id="board" aria-label="Sudoku board">
 
             {% for row in range(9) %}
-
             {% for col in range(9) %}
 
             <button type="button" class="cell {% if puzzle[row][col] != 0 %}fixed{% endif %}" data-row="{{ row }}"
                 data-col="{{ col }}"
-                aria-label="Row {{ row + 1 }}, Column {{ col + 1 }}, {{ character_names[puzzle[row][col]] }}" {% if
-                puzzle[row][col] !=0 %} aria-disabled="true" {% endif %}>
-                {{ characters[puzzle[row][col]] }}
+                aria-label="Row {{ row + 1 }}, Column {{ col + 1 }}, {{ character_names[puzzle[row][col]] }}">
+                <span class="sprite" aria-hidden="true">
+                </span>
             </button>
 
             {% endfor %}
-
             {% endfor %}
 
         </div>
@@ -48,9 +47,15 @@
 
             {% for number in range(1, 10) %}
 
-            <button type="button" class="character" onclick="placeCharacter({{ number }})"
+            <button type="button" class="character" data-character="{{ number }}" onclick="placeCharacter({{ number }})"
                 aria-label="{{ character_names[number] }}" title="{{ character_names[number] }}">
-                {{ characters[number] }}
+                <span class="sprite" aria-hidden="true">
+                </span>
+
+                <span class="key-number">
+                    {{ number }}
+                </span>
+
             </button>
 
             {% endfor %}
@@ -67,7 +72,7 @@
                 Reset
             </button>
 
-            <button type="button" onclick="checkSolution()">
+            <button type="button" id="check-button" onclick="checkSolution()">
                 Check Solution
             </button>
 
@@ -75,7 +80,50 @@
 
         <p id="message" role="status"></p>
 
-        <a href="{{ url_for('dashboard') }}">
+        <div class="keyboard-guide">
+
+            <h3>Keyboard Controls</h3>
+
+            <div class="keyboard-layout">
+
+                <div class="keyboard-group">
+
+                    <div class="key-row">
+                        <kbd>W</kbd>
+                    </div>
+
+                    <div class="key-row">
+                        <kbd>A</kbd>
+                        <kbd>S</kbd>
+                        <kbd>D</kbd>
+                    </div>
+
+                </div>
+
+                <span>or</span>
+
+                <div class="keyboard-group">
+
+                    <div class="key-row">
+                        <kbd>↑</kbd>
+                    </div>
+
+                    <div class="key-row">
+                        <kbd>←</kbd>
+                        <kbd>↓</kbd>
+                        <kbd>→</kbd>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p>1–9: Select a family character</p>
+            <p>Backspace / Delete: Erase character</p>
+
+        </div>
+
+        <a class="back-link" href="{{ url_for('dashboard') }}">
             Back to Dashboard
         </a>
 
@@ -84,17 +132,43 @@
     <script>
 
         const puzzle = {{ puzzle | tojson }};
-        const characters = {{ characters | tojson }};
         const characterNames = {{ character_names | tojson }};
+
+        const spriteFolder =
+            {{ url_for('static', filename = 'sprites/') | tojson }};
+
+        const characterKeys = {
+            1: "grandpa",
+            2: "grandma",
+            3: "dad",
+            4: "mom",
+            5: "older-brother",
+            6: "older-sister",
+            7: "little-brother",
+            8: "baby",
+            9: "family-dog"
+        };
 
         let board = puzzle.map(row => [...row]);
 
         let selectedCell = null;
         let completed = false;
+        let checking = false;
+
+        let animationData = null;
 
         const cells = document.querySelectorAll(".cell");
 
+        const characterButtons =
+            document.querySelectorAll(".character");
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
         const startTime = Date.now();
+
+        // Timer
 
         const timer = setInterval(() => {
 
@@ -111,13 +185,218 @@
         }, 1000);
 
 
+        // Pixel-art sprite rendering
+
+        function setSprite(element, number) {
+
+            const sprite = element.querySelector(".sprite");
+
+            sprite.dataset.character = number;
+
+            if (number === 0) {
+
+                sprite.style.backgroundImage = "none";
+                sprite.style.backgroundPosition = "0% 0%";
+
+                return;
+
+            }
+
+            const key = characterKeys[number];
+
+            const filename = key + "-idle.png";
+
+            sprite.style.backgroundImage =
+                `url("${spriteFolder}${filename}")`;
+
+            sprite.style.backgroundPosition = "0% 0%";
+
+            sprite.dataset.offset =
+                Math.floor(Math.random() * 6000);
+
+        }
+
+
+        function displayFrame(sprite, frame) {
+
+            const column = frame % 4;
+
+            const row = Math.floor(frame / 4);
+
+            const x = column / 3 * 100;
+
+            const y = row / 2 * 100;
+
+            sprite.style.backgroundPosition =
+                `${x}% ${y}%`;
+
+        }
+
+
+        // Load authored animation timings
+
+        async function loadAnimations() {
+
+            try {
+
+                const response = await fetch(
+                    spriteFolder + "animation-timing.json"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Animation data unavailable");
+                }
+
+                animationData = await response.json();
+
+            } catch (error) {
+
+                console.error(
+                    "Unable to load animation timings.",
+                    error
+                );
+
+            }
+
+        }
+
+
+        function getAnimationFrame(timeline, elapsed) {
+
+            const duration = timeline.reduce(
+                (total, item) => total + item[1],
+                0
+            );
+
+            if (duration <= 0) return 0;
+
+            let position = elapsed % duration;
+
+            for (const item of timeline) {
+
+                const frame = item[0];
+
+                const holdTime = item[1];
+
+                if (position < holdTime) {
+
+                    return frame;
+
+                }
+
+                position -= holdTime;
+
+            }
+
+            return 0;
+
+        }
+
+
+        function animateSprites(timestamp) {
+
+            if (animationData) {
+
+                document.querySelectorAll(".sprite")
+                    .forEach(sprite => {
+
+                        const number = Number(
+                            sprite.dataset.character
+                        );
+
+                        if (!number) return;
+
+                        if (reducedMotion.matches) {
+
+                            displayFrame(sprite, 0);
+                            return;
+
+                        }
+
+                        const key = characterKeys[number];
+
+                        const animation =
+                            animationData.characters[key];
+
+                        if (!animation) return;
+
+                        const offset = Number(
+                            sprite.dataset.offset || 0
+                        );
+
+                        const frame = getAnimationFrame(
+                            animation.preview_timeline,
+                            timestamp + offset
+                        );
+
+                        displayFrame(sprite, frame);
+
+                    });
+
+            }
+
+            requestAnimationFrame(animateSprites);
+
+        }
+
+
+        // Initialize board
+
+        function renderBoard() {
+
+            cells.forEach(cell => {
+
+                const row = Number(cell.dataset.row);
+                const col = Number(cell.dataset.col);
+
+                const number = board[row][col];
+
+                setSprite(cell, number);
+
+                cell.setAttribute(
+                    "aria-label",
+                    `Row ${row + 1}, Column ${col + 1}, ` +
+                    characterNames[number] +
+                    (puzzle[row][col] !== 0 ? ", fixed clue" : "")
+                );
+
+            });
+
+        }
+
+
+        characterButtons.forEach(button => {
+
+            const number = Number(
+                button.dataset.character
+            );
+
+            setSprite(button, number);
+
+        });
+
+
+        // Cell selection
+
         cells.forEach(cell => {
 
             cell.addEventListener("click", () => {
 
-                if (completed) return;
+                if (!completed && !checking) {
 
-                selectCell(cell);
+                    selectCell(cell);
+
+                }
+
+            });
+
+            cell.addEventListener("focus", () => {
+
+                if (!completed && !checking) {
+
+                    selectCell(cell);
+
+                }
 
             });
 
@@ -127,27 +406,48 @@
         function selectCell(cell) {
 
             cells.forEach(item => {
+
                 item.classList.remove("selected");
+
             });
 
             selectedCell = cell;
 
             cell.classList.add("selected");
+
         }
 
 
+        // Place character
+
         function placeCharacter(number) {
 
-            if (!selectedCell || completed) return;
+            if (completed || checking) return;
+
+            if (!selectedCell) {
+
+                document.getElementById("message")
+                    .textContent = "Select a cell first.";
+
+                return;
+
+            }
 
             const row = Number(selectedCell.dataset.row);
             const col = Number(selectedCell.dataset.col);
 
-            if (puzzle[row][col] !== 0) return;
+            if (puzzle[row][col] !== 0) {
+
+                document.getElementById("message")
+                    .textContent = "Original clues cannot be changed.";
+
+                return;
+
+            }
 
             board[row][col] = number;
 
-            selectedCell.textContent = characters[number];
+            setSprite(selectedCell, number);
 
             selectedCell.setAttribute(
                 "aria-label",
@@ -155,26 +455,21 @@
             );
 
             document.getElementById("message").textContent = "";
+
         }
 
 
+        // Reset puzzle
+
         function resetBoard() {
 
-            if (completed) return;
+            if (completed || checking) return;
 
             board = puzzle.map(row => [...row]);
 
+            renderBoard();
+
             cells.forEach(cell => {
-
-                const row = Number(cell.dataset.row);
-                const col = Number(cell.dataset.col);
-
-                cell.textContent = characters[board[row][col]];
-
-                cell.setAttribute(
-                    "aria-label",
-                    `Row ${row + 1}, Column ${col + 1}, ${characterNames[board[row][col]]}`
-                );
 
                 cell.classList.remove("selected");
 
@@ -183,99 +478,174 @@
             selectedCell = null;
 
             document.getElementById("message").textContent = "";
+
         }
 
+
+        // Server-side solution validation
 
         async function checkSolution() {
 
-            if (completed) return;
+            if (completed || checking) return;
 
             const message = document.getElementById("message");
 
+            const button = document.getElementById("check-button");
+
+            checking = true;
+
+            button.disabled = true;
+
             try {
 
-                const response = await fetch("/check-solution", {
+                const response = await fetch(
+                    {{ url_for('check_solution') | tojson }},
+        {
 
-                    method: "POST",
+            method: "POST",
 
-                    headers: {
-                        "Content-Type": "application/json",
-                        "X-CSRFToken": document.querySelector(
-                            'meta[name="csrf-token"]'
-                        ).content
-                    },
+                headers: {
+                "Content-Type": "application/json",
 
-                    body: JSON.stringify({
-                        board: board
-                    })
+                    "X-CSRFToken": document.querySelector(
+                        'meta[name="csrf-token"]'
+                    ).content
+            },
 
-                });
+            body: JSON.stringify({
+                board: board
+            })
 
-                const result = await response.json();
+        }
+                );
 
-                message.textContent = result.message;
+        if (response.status === 401) {
 
-                if (result.success) {
+            message.textContent =
+                "Your session has expired. Please sign in again.";
 
-                    completed = true;
+            message.style.color = "#a33d32";
 
-                    clearInterval(timer);
+            return;
 
-                    message.style.color = "green";
+        }
 
-                } else {
+        const result = await response.json();
 
-                    message.style.color = "red";
+        message.textContent = result.message;
 
-                }
+        if (result.success) {
+
+            completed = true;
+
+            clearInterval(timer);
+
+            message.style.color = "#485937";
+
+        } else {
+
+            message.style.color = "#a33d32";
+
+        }
 
             } catch (error) {
 
-                message.textContent =
-                    "Unable to check the solution. Please refresh or sign in again.";
+            message.textContent =
+                "Unable to check the solution. Please refresh or sign in again.";
 
-            }
+        } finally {
+
+            checking = false;
+
+            button.disabled = completed;
+
+        }
+
         }
 
 
+        // Keyboard movement: WASD and arrow keys
+
         document.addEventListener("keydown", event => {
 
-            if (completed) return;
+            if (completed || checking) return;
 
-            if (!selectedCell &&
-                document.activeElement.classList.contains("cell")) {
+            if (event.ctrlKey || event.altKey || event.metaKey) {
+                return;
+            }
 
-                selectCell(document.activeElement);
+            if (event.target.matches("input, textarea, select") ||
+                event.target.isContentEditable) {
+                return;
+            }
+
+            const key = event.key.toLowerCase();
+
+            const movement = {
+
+                "w": [-1, 0],
+                "arrowup": [-1, 0],
+
+                "s": [1, 0],
+                "arrowdown": [1, 0],
+
+                "a": [0, -1],
+                "arrowleft": [0, -1],
+
+                "d": [0, 1],
+                "arrowright": [0, 1]
+
+            };
+
+            const isMovement =
+                Object.hasOwn(movement, key);
+
+            const isNumber = /^[1-9]$/.test(key);
+
+            const isErase =
+                key === "backspace" ||
+                key === "delete";
+
+            if (!isMovement && !isNumber && !isErase) {
+                return;
+            }
+
+            if (!selectedCell) {
+
+                const firstEmpty =
+                    document.querySelector(".cell:not(.fixed)");
+
+                selectCell(firstEmpty || cells[0]);
+
+                selectedCell.focus();
 
             }
 
-            if (!selectedCell) return;
+            event.preventDefault();
 
-            if (/^[1-9]$/.test(event.key)) {
+            if (isNumber) {
 
-                placeCharacter(Number(event.key));
+                placeCharacter(Number(key));
+
+                return;
 
             }
 
-            if (event.key === "Backspace" ||
-                event.key === "Delete") {
-
-                event.preventDefault();
+            if (isErase) {
 
                 placeCharacter(0);
+
+                return;
 
             }
 
             let row = Number(selectedCell.dataset.row);
+
             let col = Number(selectedCell.dataset.col);
 
-            if (event.key === "ArrowUp") row--;
-            else if (event.key === "ArrowDown") row++;
-            else if (event.key === "ArrowLeft") col--;
-            else if (event.key === "ArrowRight") col++;
-            else return;
+            row += movement[key][0];
 
-            event.preventDefault();
+            col += movement[key][1];
 
             if (row >= 0 && row < 9 &&
                 col >= 0 && col < 9) {
@@ -291,6 +661,15 @@
             }
 
         });
+
+
+        // Start game
+
+        renderBoard();
+
+        loadAnimations();
+
+        requestAnimationFrame(animateSprites);
 
     </script>
 
