@@ -379,9 +379,154 @@ family-sudoku/
 </section>
 
 
-        <section id="user-stories">
-            <h2>User Stories and Project Scope</h2>
-        </section>
+
+<section id="user-stories">
+    <h2>User Stories and Project Scope</h2>
+
+    <article>
+        <h3>US-01: Account Registration</h3>
+
+        <p>
+            As a new user, I want to create an account
+            so that I can save my progress and game results.
+        </p>
+
+        <h4>Acceptance Criteria</h4>
+
+        <ul>
+            <li>The user can register with a valid email
+                address and password.</li>
+            <li>Duplicate email addresses are rejected.</li>
+            <li>Invalid information produces an error message.</li>
+            <li>Passwords are stored securely as hashes.</li>
+        </ul>
+    </article>
+
+    <article>
+        <h3>US-02: Sign In</h3>
+
+        <p>
+            As a registered user, I want to sign in
+            so that I can access my personal dashboard.
+        </p>
+
+        <h4>Acceptance Criteria</h4>
+
+        <ul>
+            <li>Valid credentials allow the user to sign in.</li>
+            <li>Invalid credentials produce an error message.</li>
+            <li>Unauthenticated users cannot access
+                protected pages.</li>
+        </ul>
+    </article>
+
+    <article>
+        <h3>US-03: Play Family Sudoku</h3>
+
+        <p>
+            As a player, I want to solve Sudoku puzzles
+            using family characters so that I can enjoy
+            a creative version of the traditional game.
+        </p>
+
+        <h4>Acceptance Criteria</h4>
+
+        <ul>
+            <li>The game displays a 9 by 9 Sudoku board.</li>
+            <li>Nine distinguishable family characters
+                represent the traditional numbers.</li>
+            <li>Players cannot modify original puzzle clues.</li>
+            <li>The application detects invalid solutions.</li>
+            <li>A valid completed puzzle produces
+                a success message.</li>
+        </ul>
+    </article>
+
+    <article>
+        <h3>US-04: Save Game Results</h3>
+
+        <p>
+            As a player, I want my completed puzzle
+            results to be saved so that I can track
+            my performance.
+        </p>
+
+        <h4>Acceptance Criteria</h4>
+
+        <ul>
+            <li>The server validates the completed puzzle.</li>
+            <li>The completion time and difficulty are saved.</li>
+            <li>The result is associated with the
+                authenticated user's account.</li>
+            <li>The saved result remains available
+                after signing out and signing back in.</li>
+        </ul>
+    </article>
+
+    <article>
+        <h3>US-05: View Private Game History</h3>
+
+        <p>
+            As a registered user, I want to view my
+            previous game results so that I can
+            review my performance.
+        </p>
+
+        <h4>Acceptance Criteria</h4>
+
+        <ul>
+            <li>The user can view previously completed puzzles.</li>
+            <li>Each result displays its completion date,
+                difficulty, and completion time.</li>
+            <li>Users cannot access another user's history.</li>
+            <li>An empty history displays a helpful message.</li>
+        </ul>
+    </article>
+
+    <article>
+        <h3>US-06: Manage Account</h3>
+
+        <p>
+            As a registered user, I want to update my
+            account information so that I can manage
+            my personal profile.
+        </p>
+
+        <h4>Acceptance Criteria</h4>
+
+        <ul>
+            <li>The user can update their display name.</li>
+            <li>The user can change their password
+                after verifying their current password.</li>
+            <li>Invalid information is rejected.</li>
+            <li>Updated information remains saved
+                after signing out.</li>
+        </ul>
+    </article>
+
+    <article>
+        <h3>US-07: Sign Out</h3>
+
+        <p>
+            As a registered user, I want to sign out
+            so that my private information remains secure.
+        </p>
+
+        <h4>Acceptance Criteria</h4>
+
+        <ul>
+            <li>The user can sign out from the application.</li>
+            <li>The authenticated session is ended.</li>
+            <li>Protected pages require authentication again.</li>
+        </ul>
+    </article>
+
+    <p>
+        Status: Acceptance criteria defined.
+        Implementation and testing pending.
+    </p>
+</section>
+
 
         <section id="testing">
             <h2>Planned Tests</h2>
