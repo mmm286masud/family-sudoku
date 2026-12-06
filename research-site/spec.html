@@ -1,46 +1,45 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Family Sudoku - Project Specification</title>
     <link rel="stylesheet" href="spec.css">
 </head>
+
 <body>
 
-  
-<header>
-    <h1>Family Sudoku</h1>
 
-    <p>IS218 Creative Project Specification</p>
+    <header>
+        <h1>Family Sudoku</h1>
 
-    <p><strong>Status: Planning</strong></p>
+        <p>IS218 Creative Project Specification</p>
 
-    <img
-        src="Family Sudoku Pixel Art Preview.png"
-        alt="Early Family Sudoku pixel-art game concept"
-    >
+        <p><strong>Status: Planning</strong></p>
 
-    <p>Game concept preview — not yet playable.</p>
+        <img src="Family Sudoku Pixel Art Preview.png" alt="Early Family Sudoku pixel-art game concept">
 
-    <nav aria-label="Specification navigation">
-        <a href="#overview">Overview</a>
-        <a href="#user-journey">User Journey</a>
-        <a href="#technology">Technology</a>
-        <a href="#security">Security</a>
-        <a href="#design-patterns">Design Patterns</a>
-        <a href="#user-stories">User Stories</a>
-        <a href="#testing">Testing</a>
-        <a href="#measurement">Measurement</a>
-        <a href="#feedback">Feedback</a>
-        <a href="#ai-review">AI Review</a>
-        <a href="index.html">Research</a>
-        <a href="https://mmm286masud.github.io/career-portfolio/">
-            Career Research
-        </a>
-    </nav>
-</header>
+        <p>Game concept preview — not yet playable.</p>
+
+        <nav aria-label="Specification navigation">
+            <a href="#overview">Overview</a>
+            <a href="#user-journey">User Journey</a>
+            <a href="#technology">Technology</a>
+            <a href="#security">Security</a>
+            <a href="#design-patterns">Design Patterns</a>
+            <a href="#user-stories">User Stories</a>
+            <a href="#testing">Testing</a>
+            <a href="#measurement">Measurement</a>
+            <a href="#feedback">Feedback</a>
+            <a href="#ai-review">AI Review</a>
+            <a href="index.html">Research</a>
+            <a href="https://mmm286masud.github.io/career-portfolio/">
+                Career Research
+            </a>
+            <a href="integrated-build.html">Integrated Build</a>
+        </nav>
+    </header>
 
 
     <main>
@@ -75,312 +74,312 @@
             </p>
         </section>
 
- 
-<section id="user-journey">
-    <h2>User Journey</h2>
-
-    <p>
-        The application will provide a complete account
-        and gameplay experience for registered users.
-    </p>
-
-    <ol>
-        <li>
-            <strong>Create an Account:</strong>
-            The user registers using an email address
-            and password.
-        </li>
-
-        <li>
-            <strong>Sign In:</strong>
-            The user signs in and accesses their
-            personal game dashboard.
-        </li>
-
-        <li>
-            <strong>Play Sudoku:</strong>
-            The user selects a puzzle and solves it
-            using nine different family characters.
-        </li>
-
-        <li>
-            <strong>Save Results:</strong>
-            After completing a puzzle, the application
-            saves the completion time, difficulty,
-            completion date, and result.
-        </li>
-
-        <li>
-            <strong>Private History:</strong>
-            The user can view their previously
-            completed puzzles. Other users cannot
-            access this information.
-        </li>
-
-        <li>
-            <strong>Manage Account:</strong>
-            The user can update their display name
-            or password.
-        </li>
-
-        <li>
-            <strong>Sign Out:</strong>
-            The user can securely end their session.
-        </li>
-    </ol>
-
-    <h3>Expected Outcome</h3>
-
-    <p>
-        A registered user should be able to complete
-        the entire journey without assistance and
-        return later to access their saved results.
-    </p>
-
-    <p>
-        Status: Planned - not yet implemented or tested.
-    </p>
-</section>
-
-
-    
-<section id="technology">
-    <h2>Technology Stack</h2>
-
-    <h3>Frontend</h3>
-
-    <ul>
-        <li>HTML for website structure.</li>
-        <li>CSS for visual design and responsive layouts.</li>
-        <li>JavaScript for Sudoku gameplay and user interaction.</li>
-    </ul>
-
-    <h3>Backend</h3>
-
-    <ul>
-        <li>Python for server-side programming.</li>
-        <li>Flask for authentication, application routes,
-            and communication with the database.</li>
-        <li>SQLite for storing user accounts and game results.</li>
-    </ul>
-
-    <h3>Development and Testing</h3>
-
-    <ul>
-        <li>Git and GitHub for version control.</li>
-        <li>Pytest for automated backend testing.</li>
-        <li>Browser Developer Tools for frontend testing.</li>
-        <li>GitHub Pages for the public research website.</li>
-    </ul>
-
-    <h3>Why These Technologies?</h3>
-
-    <p>
-        I selected these technologies because I have
-        previous experience with Python, JavaScript,
-        HTML, CSS, and software testing.
-        Flask provides a lightweight backend framework,
-        and SQLite provides a simple database suitable
-        for a small application.
-    </p>
 
-    <h3>Deployment Plan</h3>
+        <section id="user-journey">
+            <h2>User Journey</h2>
+
+            <p>
+                The application will provide a complete account
+                and gameplay experience for registered users.
+            </p>
+
+            <ol>
+                <li>
+                    <strong>Create an Account:</strong>
+                    The user registers using an email address
+                    and password.
+                </li>
+
+                <li>
+                    <strong>Sign In:</strong>
+                    The user signs in and accesses their
+                    personal game dashboard.
+                </li>
+
+                <li>
+                    <strong>Play Sudoku:</strong>
+                    The user selects a puzzle and solves it
+                    using nine different family characters.
+                </li>
+
+                <li>
+                    <strong>Save Results:</strong>
+                    After completing a puzzle, the application
+                    saves the completion time, difficulty,
+                    completion date, and result.
+                </li>
+
+                <li>
+                    <strong>Private History:</strong>
+                    The user can view their previously
+                    completed puzzles. Other users cannot
+                    access this information.
+                </li>
+
+                <li>
+                    <strong>Manage Account:</strong>
+                    The user can update their display name
+                    or password.
+                </li>
+
+                <li>
+                    <strong>Sign Out:</strong>
+                    The user can securely end their session.
+                </li>
+            </ol>
+
+            <h3>Expected Outcome</h3>
+
+            <p>
+                A registered user should be able to complete
+                the entire journey without assistance and
+                return later to access their saved results.
+            </p>
+
+            <p>
+                Status: Planned - not yet implemented or tested.
+            </p>
+        </section>
+
+
+
+        <section id="technology">
+            <h2>Technology Stack</h2>
+
+            <h3>Frontend</h3>
+
+            <ul>
+                <li>HTML for website structure.</li>
+                <li>CSS for visual design and responsive layouts.</li>
+                <li>JavaScript for Sudoku gameplay and user interaction.</li>
+            </ul>
+
+            <h3>Backend</h3>
+
+            <ul>
+                <li>Python for server-side programming.</li>
+                <li>Flask for authentication, application routes,
+                    and communication with the database.</li>
+                <li>SQLite for storing user accounts and game results.</li>
+            </ul>
+
+            <h3>Development and Testing</h3>
+
+            <ul>
+                <li>Git and GitHub for version control.</li>
+                <li>Pytest for automated backend testing.</li>
+                <li>Browser Developer Tools for frontend testing.</li>
+                <li>GitHub Pages for the public research website.</li>
+            </ul>
+
+            <h3>Why These Technologies?</h3>
+
+            <p>
+                I selected these technologies because I have
+                previous experience with Python, JavaScript,
+                HTML, CSS, and software testing.
+                Flask provides a lightweight backend framework,
+                and SQLite provides a simple database suitable
+                for a small application.
+            </p>
 
-    <p>
-        The research website and project specification
-        will remain on GitHub Pages. The working game
-        will require a separate server that supports
-        Python, Flask, and persistent database storage.
-    </p>
-
-    <p>Status: Planned - not yet implemented.</p>
-</section>
+            <h3>Deployment Plan</h3>
 
+            <p>
+                The research website and project specification
+                will remain on GitHub Pages. The working game
+                will require a separate server that supports
+                Python, Flask, and persistent database storage.
+            </p>
+
+            <p>Status: Planned - not yet implemented.</p>
+        </section>
 
 
-<section id="security">
-    <h2>Data Storage and Security</h2>
 
-    <h3>Data Storage</h3>
+        <section id="security">
+            <h2>Data Storage and Security</h2>
 
-    <p>
-        Family Sudoku will use an SQLite database
-        stored on the server to manage user accounts
-        and saved game results.
-    </p>
+            <h3>Data Storage</h3>
 
-    <h3>Users Table</h3>
+            <p>
+                Family Sudoku will use an SQLite database
+                stored on the server to manage user accounts
+                and saved game results.
+            </p>
 
-    <ul>
-        <li>User ID</li>
-        <li>Email address</li>
-        <li>Display name</li>
-        <li>Hashed password</li>
-        <li>Account creation date</li>
-    </ul>
+            <h3>Users Table</h3>
 
-    <h3>Game Results Table</h3>
-
-    <ul>
-        <li>Result ID</li>
-        <li>User ID</li>
-        <li>Puzzle difficulty</li>
-        <li>Completion time</li>
-        <li>Game result</li>
-        <li>Completion date</li>
-    </ul>
-
-    <p>
-        Each user can have multiple saved game results.
-        Every game result will be associated with
-        the account that owns it.
-    </p>
+            <ul>
+                <li>User ID</li>
+                <li>Email address</li>
+                <li>Display name</li>
+                <li>Hashed password</li>
+                <li>Account creation date</li>
+            </ul>
 
-    <h3>Server Security</h3>
-
-    <ul>
-        <li>Passwords will be securely hashed and salted
-            instead of stored as plain text.</li>
+            <h3>Game Results Table</h3>
 
-        <li>Users must sign in before accessing
-            private account information.</li>
-
-        <li>The server will verify that users can
-            only access their own game results.</li>
+            <ul>
+                <li>Result ID</li>
+                <li>User ID</li>
+                <li>Puzzle difficulty</li>
+                <li>Completion time</li>
+                <li>Game result</li>
+                <li>Completion date</li>
+            </ul>
 
-        <li>Server-side validation will check
-            submitted information.</li>
+            <p>
+                Each user can have multiple saved game results.
+                Every game result will be associated with
+                the account that owns it.
+            </p>
 
-        <li>Parameterized SQL queries will help
-            prevent SQL injection attacks.</li>
-
-        <li>Session cookies will use appropriate
-            security settings.</li>
-
-        <li>HTTPS will protect information during
-            communication with the deployed server.</li>
+            <h3>Server Security</h3>
 
-        <li>CSRF protection will be used for
-            requests that modify account information
-            or saved results.</li>
+            <ul>
+                <li>Passwords will be securely hashed and salted
+                    instead of stored as plain text.</li>
 
-        <li>Database files and secret keys will not
-            be published in the public GitHub repository.</li>
-    </ul>
+                <li>Users must sign in before accessing
+                    private account information.</li>
 
-    <h3>Privacy</h3>
-
-    <p>
-        Game history will remain private to each user.
-        The application will not collect unnecessary
-        personal information such as phone numbers,
-        addresses, or payment information.
-    </p>
-
-    <h3>Planned Security Check</h3>
-
-    <p>
-        Create two separate test accounts and attempt
-        to access one account's game history while
-        signed in as the other account.
-    </p>
-
-    <p>
-        Expected result: The server denies unauthorized
-        access and does not reveal private game results.
-    </p>
-
-    <p>Status: Planned - not yet implemented or tested.</p>
-</section>
-
-
- 
-<section id="design-patterns">
-    <h2>Design Pattern Comparison</h2>
-
-    <h3>Option A: Model-View-Controller (MVC)</h3>
-
-    <p>
-        MVC separates the application into three
-        main responsibilities.
-    </p>
-
-    <ul>
-        <li>
-            Model: Manages application data,
-            database operations, and game rules.
-        </li>
-
-        <li>
-            View: Displays the Sudoku board,
-            account pages, and game history.
-        </li>
-
-        <li>
-            Controller: Handles user requests,
-            authentication, and communication
-            between the model and view.
-        </li>
-    </ul>
-
-    <h4>Advantages</h4>
-
-    <ul>
-        <li>Better code organization.</li>
-        <li>Easier maintenance.</li>
-        <li>Easier automated testing.</li>
-        <li>Separation of responsibilities.</li>
-    </ul>
-
-    <h4>Disadvantages</h4>
-
-    <ul>
-        <li>Requires more initial setup.</li>
-        <li>Requires additional files and organization.</li>
-    </ul>
-
-    <h3>Option B: Single-File Architecture</h3>
-
-    <p>
-        This approach keeps backend routes, database
-        operations, and application logic in one
-        Python file.
-    </p>
-
-    <h4>Advantages</h4>
-
-    <ul>
-        <li>Simple to understand initially.</li>
-        <li>Faster initial development.</li>
-        <li>Fewer backend files.</li>
-    </ul>
-
-    <h4>Disadvantages</h4>
-
-    <ul>
-        <li>Harder to maintain as the project grows.</li>
-        <li>Harder to isolate components for testing.</li>
-        <li>Different responsibilities become mixed.</li>
-    </ul>
-
-    <h3>Selected Approach</h3>
-
-    <p>
-        I selected a simplified MVC-inspired
-        architecture because Family Sudoku requires
-        gameplay, authentication, database storage,
-        and private game history.
-    </p>
-
-    <p>
-        Separating these responsibilities will help
-        me maintain and test the application without
-        making the project unnecessarily complicated.
-    </p>
-
-    <h3>Planned File Structure</h3>
-
-    <pre>
+                <li>The server will verify that users can
+                    only access their own game results.</li>
+
+                <li>Server-side validation will check
+                    submitted information.</li>
+
+                <li>Parameterized SQL queries will help
+                    prevent SQL injection attacks.</li>
+
+                <li>Session cookies will use appropriate
+                    security settings.</li>
+
+                <li>HTTPS will protect information during
+                    communication with the deployed server.</li>
+
+                <li>CSRF protection will be used for
+                    requests that modify account information
+                    or saved results.</li>
+
+                <li>Database files and secret keys will not
+                    be published in the public GitHub repository.</li>
+            </ul>
+
+            <h3>Privacy</h3>
+
+            <p>
+                Game history will remain private to each user.
+                The application will not collect unnecessary
+                personal information such as phone numbers,
+                addresses, or payment information.
+            </p>
+
+            <h3>Planned Security Check</h3>
+
+            <p>
+                Create two separate test accounts and attempt
+                to access one account's game history while
+                signed in as the other account.
+            </p>
+
+            <p>
+                Expected result: The server denies unauthorized
+                access and does not reveal private game results.
+            </p>
+
+            <p>Status: Planned - not yet implemented or tested.</p>
+        </section>
+
+
+
+        <section id="design-patterns">
+            <h2>Design Pattern Comparison</h2>
+
+            <h3>Option A: Model-View-Controller (MVC)</h3>
+
+            <p>
+                MVC separates the application into three
+                main responsibilities.
+            </p>
+
+            <ul>
+                <li>
+                    Model: Manages application data,
+                    database operations, and game rules.
+                </li>
+
+                <li>
+                    View: Displays the Sudoku board,
+                    account pages, and game history.
+                </li>
+
+                <li>
+                    Controller: Handles user requests,
+                    authentication, and communication
+                    between the model and view.
+                </li>
+            </ul>
+
+            <h4>Advantages</h4>
+
+            <ul>
+                <li>Better code organization.</li>
+                <li>Easier maintenance.</li>
+                <li>Easier automated testing.</li>
+                <li>Separation of responsibilities.</li>
+            </ul>
+
+            <h4>Disadvantages</h4>
+
+            <ul>
+                <li>Requires more initial setup.</li>
+                <li>Requires additional files and organization.</li>
+            </ul>
+
+            <h3>Option B: Single-File Architecture</h3>
+
+            <p>
+                This approach keeps backend routes, database
+                operations, and application logic in one
+                Python file.
+            </p>
+
+            <h4>Advantages</h4>
+
+            <ul>
+                <li>Simple to understand initially.</li>
+                <li>Faster initial development.</li>
+                <li>Fewer backend files.</li>
+            </ul>
+
+            <h4>Disadvantages</h4>
+
+            <ul>
+                <li>Harder to maintain as the project grows.</li>
+                <li>Harder to isolate components for testing.</li>
+                <li>Different responsibilities become mixed.</li>
+            </ul>
+
+            <h3>Selected Approach</h3>
+
+            <p>
+                I selected a simplified MVC-inspired
+                architecture because Family Sudoku requires
+                gameplay, authentication, database storage,
+                and private game history.
+            </p>
+
+            <p>
+                Separating these responsibilities will help
+                me maintain and test the application without
+                making the project unnecessarily complicated.
+            </p>
+
+            <h3>Planned File Structure</h3>
+
+            <pre>
 family-sudoku/
     app.py
     models.py
@@ -395,663 +394,663 @@ family-sudoku/
     spec.html
     </pre>
 
-    <p>
-        Status: Planned - not yet implemented.
-    </p>
-</section>
-
-
-
-<section id="user-stories">
-    <h2>User Stories and Project Scope</h2>
-
-    <article>
-        <h3>US-01: Account Registration</h3>
-
-        <p>
-            As a new user, I want to create an account
-            so that I can save my progress and game results.
-        </p>
-
-        <h4>Acceptance Criteria</h4>
-
-        <ul>
-            <li>The user can register with a valid email
-                address and password.</li>
-            <li>Duplicate email addresses are rejected.</li>
-            <li>Invalid information produces an error message.</li>
-            <li>Passwords are stored securely as hashes.</li>
-        </ul>
-    </article>
-
-    <article>
-        <h3>US-02: Sign In</h3>
-
-        <p>
-            As a registered user, I want to sign in
-            so that I can access my personal dashboard.
-        </p>
-
-        <h4>Acceptance Criteria</h4>
-
-        <ul>
-            <li>Valid credentials allow the user to sign in.</li>
-            <li>Invalid credentials produce an error message.</li>
-            <li>Unauthenticated users cannot access
-                protected pages.</li>
-        </ul>
-    </article>
-
-    <article>
-        <h3>US-03: Play Family Sudoku</h3>
-
-        <p>
-            As a player, I want to solve Sudoku puzzles
-            using family characters so that I can enjoy
-            a creative version of the traditional game.
-        </p>
-
-        <h4>Acceptance Criteria</h4>
-
-        <ul>
-            <li>The game displays a 9 by 9 Sudoku board.</li>
-            <li>Nine distinguishable family characters
-                represent the traditional numbers.</li>
-            <li>Players cannot modify original puzzle clues.</li>
-            <li>The application detects invalid solutions.</li>
-            <li>A valid completed puzzle produces
-                a success message.</li>
-        </ul>
-    </article>
-
-    <article>
-        <h3>US-04: Save Game Results</h3>
-
-        <p>
-            As a player, I want my completed puzzle
-            results to be saved so that I can track
-            my performance.
-        </p>
-
-        <h4>Acceptance Criteria</h4>
-
-        <ul>
-            <li>The server validates the completed puzzle.</li>
-            <li>The completion time and difficulty are saved.</li>
-            <li>The result is associated with the
-                authenticated user's account.</li>
-            <li>The saved result remains available
-                after signing out and signing back in.</li>
-        </ul>
-    </article>
-
-    <article>
-        <h3>US-05: View Private Game History</h3>
-
-        <p>
-            As a registered user, I want to view my
-            previous game results so that I can
-            review my performance.
-        </p>
-
-        <h4>Acceptance Criteria</h4>
-
-        <ul>
-            <li>The user can view previously completed puzzles.</li>
-            <li>Each result displays its completion date,
-                difficulty, and completion time.</li>
-            <li>Users cannot access another user's history.</li>
-            <li>An empty history displays a helpful message.</li>
-        </ul>
-    </article>
-
-    <article>
-        <h3>US-06: Manage Account</h3>
-
-        <p>
-            As a registered user, I want to update my
-            account information so that I can manage
-            my personal profile.
-        </p>
-
-        <h4>Acceptance Criteria</h4>
-
-        <ul>
-            <li>The user can update their display name.</li>
-            <li>The user can change their password
-                after verifying their current password.</li>
-            <li>Invalid information is rejected.</li>
-            <li>Updated information remains saved
-                after signing out.</li>
-        </ul>
-    </article>
-
-    <article>
-        <h3>US-07: Sign Out</h3>
-
-        <p>
-            As a registered user, I want to sign out
-            so that my private information remains secure.
-        </p>
-
-        <h4>Acceptance Criteria</h4>
-
-        <ul>
-            <li>The user can sign out from the application.</li>
-            <li>The authenticated session is ended.</li>
-            <li>Protected pages require authentication again.</li>
-        </ul>
-    </article>
-
-    <p>
-        Status: Acceptance criteria defined.
-        Implementation and testing pending.
-    </p>
-
-    
-<h3>Project Scope</h3>
-
-<h4>Included Features</h4>
-
-<ul>
-    <li>Account registration.</li>
-    <li>User authentication and sign out.</li>
-    <li>Personal game dashboard.</li>
-    <li>9 by 9 Sudoku board.</li>
-    <li>Nine unique family characters.</li>
-    <li>Easy, medium, and hard puzzles.</li>
-    <li>Game completion timer.</li>
-    <li>Sudoku solution validation.</li>
-    <li>Saved game results.</li>
-    <li>Private game history.</li>
-    <li>Account management.</li>
-    <li>Responsive desktop and mobile interface.</li>
-    <li>Keyboard navigation.</li>
-    <li>Automated functionality and security tests.</li>
-</ul>
-
-<h4>Excluded Features</h4>
-
-<ul>
-    <li>Online multiplayer.</li>
-    <li>Public leaderboards.</li>
-    <li>In-game purchases.</li>
-    <li>Social media integration.</li>
-    <li>Native Android and iOS applications.</li>
-    <li>AI-powered puzzle assistance.</li>
-    <li>Custom character creation.</li>
-</ul>
-
-<h3>Scope Justification</h3>
-
-<p>
-    The first version will focus on providing a
-    complete and reliable account and gameplay
-    experience rather than including a large
-    number of advanced features.
-</p>
-
-<p>
-    Additional features may be considered after
-    the core functionality has been implemented
-    and successfully tested.
-</p>
-
-<h3>Definition of Done</h3>
-
-<p>
-    The application will be considered complete
-    when a user can create an account, sign in,
-    complete a Sudoku puzzle, save the result,
-    access private game history, update their
-    account, and securely sign out.
-</p>
-
-<p>
-    All required acceptance criteria and planned
-    tests must also be satisfied.
-</p>
-
-</section>
-
-
-  
-<section id="testing">
-    <h2>Planned Tests</h2>
-
-    <p>
-        Automated tests will be created using Pytest
-        to verify the functionality, reliability,
-        and security of Family Sudoku.
-    </p>
-
-    <h3>Account Registration Tests</h3>
-
-    <ul>
-        <li>Verify that valid registration succeeds.</li>
-        <li>Verify that duplicate emails are rejected.</li>
-        <li>Verify that invalid inputs are rejected.</li>
-        <li>Verify that passwords are securely hashed.</li>
-    </ul>
-
-    <h3>Authentication Tests</h3>
-
-    <ul>
-        <li>Verify that valid credentials allow sign in.</li>
-        <li>Verify that incorrect passwords are rejected.</li>
-        <li>Verify that protected pages require authentication.</li>
-        <li>Verify that signing out ends the session.</li>
-    </ul>
-
-    <h3>Sudoku Gameplay Tests</h3>
-
-    <ul>
-        <li>Verify that the board contains 81 cells.</li>
-        <li>Verify that each puzzle has a unique solution.</li>
-        <li>Verify that original puzzle clues cannot be changed.</li>
-        <li>Verify that duplicate characters in a row
-            produce an invalid solution.</li>
-        <li>Verify that duplicate characters in a column
-            produce an invalid solution.</li>
-        <li>Verify that duplicate characters in a 3 by 3
-            region produce an invalid solution.</li>
-        <li>Verify that incomplete puzzles are not
-            accepted as completed.</li>
-        <li>Verify that a correct solution is accepted.</li>
-    </ul>
-
-    <h3>Database Tests</h3>
-
-    <ul>
-        <li>Verify that completed game results are saved.</li>
-        <li>Verify that results belong to the correct user.</li>
-        <li>Verify that saved results remain available
-            after signing out and signing back in.</li>
-        <li>Verify that account updates are saved correctly.</li>
-    </ul>
-
-    <h3>Security Tests</h3>
-
-    <ul>
-        <li>Verify that one user cannot access another
-            user's private game history.</li>
-        <li>Verify that unauthorized account updates
-            are rejected.</li>
-        <li>Verify that invalid game results cannot be saved.</li>
-        <li>Verify that requests without valid CSRF
-            protection are rejected where required.</li>
-    </ul>
-
-    <h3>Testing Environment</h3>
-
-    <p>
-        Tests will use a separate SQLite test database
-        and fictional user accounts to avoid modifying
-        real user information.
-    </p>
-
-    <h3>Continuous Integration</h3>
-
-    <p>
-        GitHub Actions will be configured to execute
-        automated tests when changes are pushed
-        to the repository.
-    </p>
-
-    <h3>Success Criteria</h3>
-
-    <p>
-        All required automated tests must pass before
-        the application is considered ready for
-        final submission.
-    </p>
-
-    <p>
-        Status: Tests planned - not yet implemented
-        or executed.
-    </p>
-    
-<h3>Keyboard Accessibility Checks</h3>
-
-<ul>
-    <li>Verify that users can navigate using the Tab key.</li>
-
-    <li>Verify that users can select Sudoku cells
-        using arrow keys.</li>
-
-    <li>Verify that keys 1 through 9 can be used
-        to select the corresponding family characters.</li>
-
-    <li>Verify that all buttons can be activated
-        using the keyboard.</li>
-
-    <li>Verify that the currently selected element
-        has a visible focus indicator.</li>
-
-    <li>Verify that characters have accessible
-        names and are not identified by color alone.</li>
-</ul>
-
-<h3>Mobile Responsiveness Checks</h3>
-
-<ul>
-    <li>Verify that the website works on desktop,
-        tablet, and mobile screen sizes.</li>
-
-    <li>Verify that the Sudoku board fits within
-        the mobile screen without horizontal scrolling.</li>
-
-    <li>Verify that character selection buttons
-        are easy to use with touch controls.</li>
-
-    <li>Verify that registration, sign in, and
-        account management forms remain readable.</li>
-
-    <li>Verify that navigation and private history
-        work correctly on mobile devices.</li>
-</ul>
-
-<h3>Privacy Checks</h3>
-
-<ul>
-    <li>Verify that private game history requires
-        authentication.</li>
-
-    <li>Verify that users cannot access another
-        user's game results.</li>
-
-    <li>Verify that passwords are never displayed
-        or stored as plain text.</li>
-
-    <li>Verify that sensitive information is not
-        exposed in URLs or error messages.</li>
-
-    <li>Verify that private account information
-        cannot be accessed after signing out.</li>
-
-    <li>Verify that database files and secret keys
-        are excluded from the public repository.</li>
-</ul>
-
-<h3>Manual Testing Method</h3>
-
-<p>
-    Browser Developer Tools will be used to simulate
-    different screen sizes. The application will also
-    be tested using a physical mobile device and
-    keyboard-only navigation.
-</p>
-
-<p>
-    Two fictional user accounts will be used to
-    verify privacy and access restrictions.
-</p>
-
-<p>
-    Status: All accessibility, mobile, and privacy
-    checks are planned and have not yet been executed.
-</p>
-
-</section>
-
-
-
-<section id="measurement">
-    <h2>Planned Measurement</h2>
-
-    <h3>Primary Usability Metric</h3>
-
-    <p>
-        The primary usability metric will be the
-        task completion rate. This metric measures
-        the percentage of tasks users successfully
-        complete without assistance.
-    </p>
-
-    <h3>Measurement Formula</h3>
-
-    <p>
-        Task Completion Rate =
-        (Successfully Completed Tasks / Total Tasks) x 100
-    </p>
-
-    <h3>User Testing Tasks</h3>
-
-    <ol>
-        <li>Create an account.</li>
-        <li>Sign in to the application.</li>
-        <li>Complete a prepared easy Sudoku puzzle
-            and save the result.</li>
-        <li>Find the saved result in private game history.</li>
-        <li>Update account information.</li>
-    </ol>
-
-    <h3>Success Criteria</h3>
-
-    <ul>
-        <li>At least 80% of tasks are completed
-            without assistance.</li>
-
-        <li>Users can find their private game history
-            within 30 seconds.</li>
-
-        <li>Users can find account settings
-            within 30 seconds.</li>
-
-        <li>No unauthorized access to private
-            user information is permitted.</li>
-    </ul>
-
-    <h3>Data Collection</h3>
-
-    <p>
-        During usability testing, I will record
-        successful tasks, unsuccessful tasks,
-        completion times, and user feedback.
-    </p>
-
-    <h3>Improvement Plan</h3>
-
-    <p>
-        If the application does not meet the
-        usability targets, I will identify the
-        problems, improve the interface, and
-        repeat the usability test.
-    </p>
-
-    <p>
-        Status: Measurement planned.
-        No results have been collected yet.
-    </p>
-</section>
-
-
-
-<section id="feedback">
-    <h2>Classmate Feedback and Revisions</h2>
-
-    <h3>Initial Feedback</h3>
-
-    <p>
-        My classmate reviewed the project specification
-        and found it difficult to read because the
-        website consisted mostly of plain text.
-        They suggested improving the visual design
-        to match the game's color palette.
-    </p>
-
-    <h3>Changes Made</h3>
-
-    <ul>
-        <li>Added a Family Sudoku inspired color palette.</li>
-        <li>Added a Sudoku grid background pattern.</li>
-        <li>Organized content into clearly visible cards.</li>
-        <li>Added colorful section headings.</li>
-        <li>Added the original game concept image.</li>
-        <li>Improved navigation between sections.</li>
-        <li>Added responsive styling for mobile devices.</li>
-    </ul>
-
-    <h3>Reason for Changes</h3>
-
-    <p>
-        The purpose of these changes was to make
-        the specification easier to read and navigate
-        while creating a visual connection between
-        the documentation and the game.
-    </p>
-
-
-<h3>Retest Results</h3>
-
-<p>
-    My classmate reviewed the updated specification
-    and responded positively to the improvements.
-    They said that the content was easy to understand,
-    everything looked organized, and the selected
-    development tools were appropriate for the project.
-</p>
-
-<h3>Conclusion</h3>
-
-<p>
-    The updated design successfully addressed
-    the original readability concerns. The
-    game-inspired colors, organized sections,
-    and improved navigation helped make the
-    specification clearer.
-</p>
-
-<p>
-    Status: Classmate review completed.
-    Specification revisions completed.
-    Application implementation and testing pending.
-</p>
-
-</section>
-
-
-
-<section id="ai-review">
-    <h2>AI-Assisted Research Review</h2>
-
-    <h3>Purpose of AI Assistance</h3>
-
-    <p>
-        I used ChatGPT to help plan the application,
-        compare software design patterns, identify
-        security requirements, and organize the
-        project specification.
-    </p>
-
-    <h3>Recommendations Accepted</h3>
-
-    <ul>
-        <li>
-            Use Python and Flask for backend development.
-        </li>
-
-        <li>
-            Use SQLite for storing accounts and
-            game results.
-        </li>
-
-        <li>
-            Separate game logic from database operations
-            and application routes.
-        </li>
-
-        <li>
-            Use automated tests to check gameplay,
-            authentication, and private data access.
-        </li>
-    </ul>
-
-    <h3>Recommendations Modified</h3>
-
-    <p>
-        Instead of using a complex MVC architecture,
-        I selected a simplified MVC-inspired approach
-        that is more appropriate for the size of
-        this project.
-    </p>
-
-    <h3>Limitations Identified</h3>
-
-    <ul>
-        <li>
-            GitHub Pages cannot execute a Python
-            Flask backend.
-        </li>
-
-        <li>
-            AI-generated code may contain errors
-            or security vulnerabilities.
-        </li>
-
-        <li>
-            AI recommendations do not guarantee
-            that an application is secure.
-        </li>
-
-        <li>
-            Generated solutions must be reviewed
-            and tested before implementation.
-        </li>
-    </ul>
-
-    <h3>Verification Plan</h3>
-
-    <p>
-        I will review the official documentation,
-        test the implemented features, and verify
-        that the application meets the project
-        requirements.
-    </p>
-
-    <h3>Reference Sources</h3>
-
-    <ul>
-        <li>
-            <a href="https://flask.palletsprojects.com/">
-                Official Flask Documentation
-            </a>
-        </li>
-
-        <li>
-            <a href="https://www.sqlite.org/docs.html">
-                Official SQLite Documentation
-            </a>
-        </li>
-
-        <li>
-            <a href="https://docs.pytest.org/">
-                Official Pytest Documentation
-            </a>
-        </li>
-
-        <li>
-            <a href="https://cheatsheetseries.owasp.org/">
-                OWASP Security Guidelines
-            </a>
-        </li>
-    </ul>
-
-    <h3>Personal Evaluation</h3>
-
-    <p>
-        AI is useful for generating ideas, comparing
-        alternatives, and identifying potential problems.
-        However, I am responsible for understanding,
-        reviewing, testing, and maintaining the
-        final application.
-    </p>
-
-    <p>
-        Status: Planning complete.
-        Implementation and verification pending.
-    </p>
-</section>
+            <p>
+                Status: Planned - not yet implemented.
+            </p>
+        </section>
+
+
+
+        <section id="user-stories">
+            <h2>User Stories and Project Scope</h2>
+
+            <article>
+                <h3>US-01: Account Registration</h3>
+
+                <p>
+                    As a new user, I want to create an account
+                    so that I can save my progress and game results.
+                </p>
+
+                <h4>Acceptance Criteria</h4>
+
+                <ul>
+                    <li>The user can register with a valid email
+                        address and password.</li>
+                    <li>Duplicate email addresses are rejected.</li>
+                    <li>Invalid information produces an error message.</li>
+                    <li>Passwords are stored securely as hashes.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>US-02: Sign In</h3>
+
+                <p>
+                    As a registered user, I want to sign in
+                    so that I can access my personal dashboard.
+                </p>
+
+                <h4>Acceptance Criteria</h4>
+
+                <ul>
+                    <li>Valid credentials allow the user to sign in.</li>
+                    <li>Invalid credentials produce an error message.</li>
+                    <li>Unauthenticated users cannot access
+                        protected pages.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>US-03: Play Family Sudoku</h3>
+
+                <p>
+                    As a player, I want to solve Sudoku puzzles
+                    using family characters so that I can enjoy
+                    a creative version of the traditional game.
+                </p>
+
+                <h4>Acceptance Criteria</h4>
+
+                <ul>
+                    <li>The game displays a 9 by 9 Sudoku board.</li>
+                    <li>Nine distinguishable family characters
+                        represent the traditional numbers.</li>
+                    <li>Players cannot modify original puzzle clues.</li>
+                    <li>The application detects invalid solutions.</li>
+                    <li>A valid completed puzzle produces
+                        a success message.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>US-04: Save Game Results</h3>
+
+                <p>
+                    As a player, I want my completed puzzle
+                    results to be saved so that I can track
+                    my performance.
+                </p>
+
+                <h4>Acceptance Criteria</h4>
+
+                <ul>
+                    <li>The server validates the completed puzzle.</li>
+                    <li>The completion time and difficulty are saved.</li>
+                    <li>The result is associated with the
+                        authenticated user's account.</li>
+                    <li>The saved result remains available
+                        after signing out and signing back in.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>US-05: View Private Game History</h3>
+
+                <p>
+                    As a registered user, I want to view my
+                    previous game results so that I can
+                    review my performance.
+                </p>
+
+                <h4>Acceptance Criteria</h4>
+
+                <ul>
+                    <li>The user can view previously completed puzzles.</li>
+                    <li>Each result displays its completion date,
+                        difficulty, and completion time.</li>
+                    <li>Users cannot access another user's history.</li>
+                    <li>An empty history displays a helpful message.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>US-06: Manage Account</h3>
+
+                <p>
+                    As a registered user, I want to update my
+                    account information so that I can manage
+                    my personal profile.
+                </p>
+
+                <h4>Acceptance Criteria</h4>
+
+                <ul>
+                    <li>The user can update their display name.</li>
+                    <li>The user can change their password
+                        after verifying their current password.</li>
+                    <li>Invalid information is rejected.</li>
+                    <li>Updated information remains saved
+                        after signing out.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>US-07: Sign Out</h3>
+
+                <p>
+                    As a registered user, I want to sign out
+                    so that my private information remains secure.
+                </p>
+
+                <h4>Acceptance Criteria</h4>
+
+                <ul>
+                    <li>The user can sign out from the application.</li>
+                    <li>The authenticated session is ended.</li>
+                    <li>Protected pages require authentication again.</li>
+                </ul>
+            </article>
+
+            <p>
+                Status: Acceptance criteria defined.
+                Implementation and testing pending.
+            </p>
+
+
+            <h3>Project Scope</h3>
+
+            <h4>Included Features</h4>
+
+            <ul>
+                <li>Account registration.</li>
+                <li>User authentication and sign out.</li>
+                <li>Personal game dashboard.</li>
+                <li>9 by 9 Sudoku board.</li>
+                <li>Nine unique family characters.</li>
+                <li>Easy, medium, and hard puzzles.</li>
+                <li>Game completion timer.</li>
+                <li>Sudoku solution validation.</li>
+                <li>Saved game results.</li>
+                <li>Private game history.</li>
+                <li>Account management.</li>
+                <li>Responsive desktop and mobile interface.</li>
+                <li>Keyboard navigation.</li>
+                <li>Automated functionality and security tests.</li>
+            </ul>
+
+            <h4>Excluded Features</h4>
+
+            <ul>
+                <li>Online multiplayer.</li>
+                <li>Public leaderboards.</li>
+                <li>In-game purchases.</li>
+                <li>Social media integration.</li>
+                <li>Native Android and iOS applications.</li>
+                <li>AI-powered puzzle assistance.</li>
+                <li>Custom character creation.</li>
+            </ul>
+
+            <h3>Scope Justification</h3>
+
+            <p>
+                The first version will focus on providing a
+                complete and reliable account and gameplay
+                experience rather than including a large
+                number of advanced features.
+            </p>
+
+            <p>
+                Additional features may be considered after
+                the core functionality has been implemented
+                and successfully tested.
+            </p>
+
+            <h3>Definition of Done</h3>
+
+            <p>
+                The application will be considered complete
+                when a user can create an account, sign in,
+                complete a Sudoku puzzle, save the result,
+                access private game history, update their
+                account, and securely sign out.
+            </p>
+
+            <p>
+                All required acceptance criteria and planned
+                tests must also be satisfied.
+            </p>
+
+        </section>
+
+
+
+        <section id="testing">
+            <h2>Planned Tests</h2>
+
+            <p>
+                Automated tests will be created using Pytest
+                to verify the functionality, reliability,
+                and security of Family Sudoku.
+            </p>
+
+            <h3>Account Registration Tests</h3>
+
+            <ul>
+                <li>Verify that valid registration succeeds.</li>
+                <li>Verify that duplicate emails are rejected.</li>
+                <li>Verify that invalid inputs are rejected.</li>
+                <li>Verify that passwords are securely hashed.</li>
+            </ul>
+
+            <h3>Authentication Tests</h3>
+
+            <ul>
+                <li>Verify that valid credentials allow sign in.</li>
+                <li>Verify that incorrect passwords are rejected.</li>
+                <li>Verify that protected pages require authentication.</li>
+                <li>Verify that signing out ends the session.</li>
+            </ul>
+
+            <h3>Sudoku Gameplay Tests</h3>
+
+            <ul>
+                <li>Verify that the board contains 81 cells.</li>
+                <li>Verify that each puzzle has a unique solution.</li>
+                <li>Verify that original puzzle clues cannot be changed.</li>
+                <li>Verify that duplicate characters in a row
+                    produce an invalid solution.</li>
+                <li>Verify that duplicate characters in a column
+                    produce an invalid solution.</li>
+                <li>Verify that duplicate characters in a 3 by 3
+                    region produce an invalid solution.</li>
+                <li>Verify that incomplete puzzles are not
+                    accepted as completed.</li>
+                <li>Verify that a correct solution is accepted.</li>
+            </ul>
+
+            <h3>Database Tests</h3>
+
+            <ul>
+                <li>Verify that completed game results are saved.</li>
+                <li>Verify that results belong to the correct user.</li>
+                <li>Verify that saved results remain available
+                    after signing out and signing back in.</li>
+                <li>Verify that account updates are saved correctly.</li>
+            </ul>
+
+            <h3>Security Tests</h3>
+
+            <ul>
+                <li>Verify that one user cannot access another
+                    user's private game history.</li>
+                <li>Verify that unauthorized account updates
+                    are rejected.</li>
+                <li>Verify that invalid game results cannot be saved.</li>
+                <li>Verify that requests without valid CSRF
+                    protection are rejected where required.</li>
+            </ul>
+
+            <h3>Testing Environment</h3>
+
+            <p>
+                Tests will use a separate SQLite test database
+                and fictional user accounts to avoid modifying
+                real user information.
+            </p>
+
+            <h3>Continuous Integration</h3>
+
+            <p>
+                GitHub Actions will be configured to execute
+                automated tests when changes are pushed
+                to the repository.
+            </p>
+
+            <h3>Success Criteria</h3>
+
+            <p>
+                All required automated tests must pass before
+                the application is considered ready for
+                final submission.
+            </p>
+
+            <p>
+                Status: Tests planned - not yet implemented
+                or executed.
+            </p>
+
+            <h3>Keyboard Accessibility Checks</h3>
+
+            <ul>
+                <li>Verify that users can navigate using the Tab key.</li>
+
+                <li>Verify that users can select Sudoku cells
+                    using arrow keys.</li>
+
+                <li>Verify that keys 1 through 9 can be used
+                    to select the corresponding family characters.</li>
+
+                <li>Verify that all buttons can be activated
+                    using the keyboard.</li>
+
+                <li>Verify that the currently selected element
+                    has a visible focus indicator.</li>
+
+                <li>Verify that characters have accessible
+                    names and are not identified by color alone.</li>
+            </ul>
+
+            <h3>Mobile Responsiveness Checks</h3>
+
+            <ul>
+                <li>Verify that the website works on desktop,
+                    tablet, and mobile screen sizes.</li>
+
+                <li>Verify that the Sudoku board fits within
+                    the mobile screen without horizontal scrolling.</li>
+
+                <li>Verify that character selection buttons
+                    are easy to use with touch controls.</li>
+
+                <li>Verify that registration, sign in, and
+                    account management forms remain readable.</li>
+
+                <li>Verify that navigation and private history
+                    work correctly on mobile devices.</li>
+            </ul>
+
+            <h3>Privacy Checks</h3>
+
+            <ul>
+                <li>Verify that private game history requires
+                    authentication.</li>
+
+                <li>Verify that users cannot access another
+                    user's game results.</li>
+
+                <li>Verify that passwords are never displayed
+                    or stored as plain text.</li>
+
+                <li>Verify that sensitive information is not
+                    exposed in URLs or error messages.</li>
+
+                <li>Verify that private account information
+                    cannot be accessed after signing out.</li>
+
+                <li>Verify that database files and secret keys
+                    are excluded from the public repository.</li>
+            </ul>
+
+            <h3>Manual Testing Method</h3>
+
+            <p>
+                Browser Developer Tools will be used to simulate
+                different screen sizes. The application will also
+                be tested using a physical mobile device and
+                keyboard-only navigation.
+            </p>
+
+            <p>
+                Two fictional user accounts will be used to
+                verify privacy and access restrictions.
+            </p>
+
+            <p>
+                Status: All accessibility, mobile, and privacy
+                checks are planned and have not yet been executed.
+            </p>
+
+        </section>
+
+
+
+        <section id="measurement">
+            <h2>Planned Measurement</h2>
+
+            <h3>Primary Usability Metric</h3>
+
+            <p>
+                The primary usability metric will be the
+                task completion rate. This metric measures
+                the percentage of tasks users successfully
+                complete without assistance.
+            </p>
+
+            <h3>Measurement Formula</h3>
+
+            <p>
+                Task Completion Rate =
+                (Successfully Completed Tasks / Total Tasks) x 100
+            </p>
+
+            <h3>User Testing Tasks</h3>
+
+            <ol>
+                <li>Create an account.</li>
+                <li>Sign in to the application.</li>
+                <li>Complete a prepared easy Sudoku puzzle
+                    and save the result.</li>
+                <li>Find the saved result in private game history.</li>
+                <li>Update account information.</li>
+            </ol>
+
+            <h3>Success Criteria</h3>
+
+            <ul>
+                <li>At least 80% of tasks are completed
+                    without assistance.</li>
+
+                <li>Users can find their private game history
+                    within 30 seconds.</li>
+
+                <li>Users can find account settings
+                    within 30 seconds.</li>
+
+                <li>No unauthorized access to private
+                    user information is permitted.</li>
+            </ul>
+
+            <h3>Data Collection</h3>
+
+            <p>
+                During usability testing, I will record
+                successful tasks, unsuccessful tasks,
+                completion times, and user feedback.
+            </p>
+
+            <h3>Improvement Plan</h3>
+
+            <p>
+                If the application does not meet the
+                usability targets, I will identify the
+                problems, improve the interface, and
+                repeat the usability test.
+            </p>
+
+            <p>
+                Status: Measurement planned.
+                No results have been collected yet.
+            </p>
+        </section>
+
+
+
+        <section id="feedback">
+            <h2>Classmate Feedback and Revisions</h2>
+
+            <h3>Initial Feedback</h3>
+
+            <p>
+                My classmate reviewed the project specification
+                and found it difficult to read because the
+                website consisted mostly of plain text.
+                They suggested improving the visual design
+                to match the game's color palette.
+            </p>
+
+            <h3>Changes Made</h3>
+
+            <ul>
+                <li>Added a Family Sudoku inspired color palette.</li>
+                <li>Added a Sudoku grid background pattern.</li>
+                <li>Organized content into clearly visible cards.</li>
+                <li>Added colorful section headings.</li>
+                <li>Added the original game concept image.</li>
+                <li>Improved navigation between sections.</li>
+                <li>Added responsive styling for mobile devices.</li>
+            </ul>
+
+            <h3>Reason for Changes</h3>
+
+            <p>
+                The purpose of these changes was to make
+                the specification easier to read and navigate
+                while creating a visual connection between
+                the documentation and the game.
+            </p>
+
+
+            <h3>Retest Results</h3>
+
+            <p>
+                My classmate reviewed the updated specification
+                and responded positively to the improvements.
+                They said that the content was easy to understand,
+                everything looked organized, and the selected
+                development tools were appropriate for the project.
+            </p>
+
+            <h3>Conclusion</h3>
+
+            <p>
+                The updated design successfully addressed
+                the original readability concerns. The
+                game-inspired colors, organized sections,
+                and improved navigation helped make the
+                specification clearer.
+            </p>
+
+            <p>
+                Status: Classmate review completed.
+                Specification revisions completed.
+                Application implementation and testing pending.
+            </p>
+
+        </section>
+
+
+
+        <section id="ai-review">
+            <h2>AI-Assisted Research Review</h2>
+
+            <h3>Purpose of AI Assistance</h3>
+
+            <p>
+                I used ChatGPT to help plan the application,
+                compare software design patterns, identify
+                security requirements, and organize the
+                project specification.
+            </p>
+
+            <h3>Recommendations Accepted</h3>
+
+            <ul>
+                <li>
+                    Use Python and Flask for backend development.
+                </li>
+
+                <li>
+                    Use SQLite for storing accounts and
+                    game results.
+                </li>
+
+                <li>
+                    Separate game logic from database operations
+                    and application routes.
+                </li>
+
+                <li>
+                    Use automated tests to check gameplay,
+                    authentication, and private data access.
+                </li>
+            </ul>
+
+            <h3>Recommendations Modified</h3>
+
+            <p>
+                Instead of using a complex MVC architecture,
+                I selected a simplified MVC-inspired approach
+                that is more appropriate for the size of
+                this project.
+            </p>
+
+            <h3>Limitations Identified</h3>
+
+            <ul>
+                <li>
+                    GitHub Pages cannot execute a Python
+                    Flask backend.
+                </li>
+
+                <li>
+                    AI-generated code may contain errors
+                    or security vulnerabilities.
+                </li>
+
+                <li>
+                    AI recommendations do not guarantee
+                    that an application is secure.
+                </li>
+
+                <li>
+                    Generated solutions must be reviewed
+                    and tested before implementation.
+                </li>
+            </ul>
+
+            <h3>Verification Plan</h3>
+
+            <p>
+                I will review the official documentation,
+                test the implemented features, and verify
+                that the application meets the project
+                requirements.
+            </p>
+
+            <h3>Reference Sources</h3>
+
+            <ul>
+                <li>
+                    <a href="https://flask.palletsprojects.com/">
+                        Official Flask Documentation
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.sqlite.org/docs.html">
+                        Official SQLite Documentation
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://docs.pytest.org/">
+                        Official Pytest Documentation
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://cheatsheetseries.owasp.org/">
+                        OWASP Security Guidelines
+                    </a>
+                </li>
+            </ul>
+
+            <h3>Personal Evaluation</h3>
+
+            <p>
+                AI is useful for generating ideas, comparing
+                alternatives, and identifying potential problems.
+                However, I am responsible for understanding,
+                reviewing, testing, and maintaining the
+                final application.
+            </p>
+
+            <p>
+                Status: Planning complete.
+                Implementation and verification pending.
+            </p>
+        </section>
 
 
     </main>
@@ -1065,4 +1064,5 @@ family-sudoku/
     </footer>
 
 </body>
+
 </html>
