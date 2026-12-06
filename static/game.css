@@ -481,3 +481,181 @@ a:focus-visible {
     max-width: 500px;
 
 }
+
+
+/* Revised layout based on classmate feedback */
+
+.gameplay-container {
+    max-width: 1250px;
+}
+
+.game-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(100px, 160px) minmax(0, 720px) minmax(100px, 160px);
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    margin: 25px auto;
+}
+
+.game-layout #board {
+    width: 100%;
+    max-width: 720px;
+
+    margin: 0;
+}
+
+/* Larger head portraits inside cells */
+
+.cell .sprite {
+    width: 94%;
+    height: 94%;
+
+    aspect-ratio: 1;
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    image-rendering: pixelated;
+}
+
+/* Full-body animated character panels */
+
+.character-panel {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.character-panel .character {
+    width: 100%;
+
+    aspect-ratio: auto;
+
+    padding: 5px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background-color: #efccbc;
+
+    border: 1px solid #d7b5a2;
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.character-panel .sprite {
+    width: 100%;
+    max-width: 125px;
+
+    aspect-ratio: 1;
+
+    background-size: 400% 300%;
+}
+
+.character-name {
+    font-size: 0.8rem;
+    font-weight: bold;
+
+    color: #675744;
+
+    padding: 4px 18px;
+
+    pointer-events: none;
+}
+
+.character-panel .key-number {
+    top: 5px;
+    right: 5px;
+    bottom: auto;
+}
+
+.game-info {
+    max-width: 720px;
+}
+
+.interaction-hint {
+    max-width: 720px;
+
+    margin: 15px auto;
+
+    font-size: 1rem;
+}
+
+/* Tablet and mobile layout */
+
+@media (max-width: 900px) {
+
+    .game-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .game-layout #board {
+        grid-row: 1;
+        justify-self: center;
+    }
+
+    .character-panel {
+        display: grid;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .left-panel {
+        grid-row: 2;
+
+        grid-template-columns:
+            repeat(5, minmax(0, 1fr));
+    }
+
+    .right-panel {
+        grid-row: 3;
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+    .character-panel .sprite {
+        max-width: 100px;
+    }
+
+    .character-name {
+        font-size: 0.7rem;
+        padding: 3px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .game-layout {
+        gap: 10px;
+    }
+
+    .character-panel {
+        gap: 4px;
+    }
+
+    .character-panel .character {
+        padding: 2px;
+        border-radius: 6px;
+    }
+
+    .character-name {
+        font-size: 0.6rem;
+    }
+
+}

@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,78 +12,141 @@
     <title>Play Family Sudoku</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+
 </head>
 
 <body>
 
-    <main class="game-container">
+    <main class="game-container gameplay-container">
 
         <h1>Family Sudoku</h1>
 
         <div class="game-info">
+
             <span>Difficulty: {{ difficulty }}</span>
-            <span>Time: <strong id="timer">00:00</strong></span>
-        </div>
 
-        <div id="board" aria-label="Sudoku board">
-
-            {% for row in range(9) %}
-            {% for col in range(9) %}
-
-            <button type="button" class="cell {% if puzzle[row][col] != 0 %}fixed{% endif %}" data-row="{{ row }}"
-                data-col="{{ col }}"
-                aria-label="Row {{ row + 1 }}, Column {{ col + 1 }}, {{ character_names[puzzle[row][col]] }}">
-                <span class="sprite" aria-hidden="true">
-                </span>
-            </button>
-
-            {% endfor %}
-            {% endfor %}
+            <span>
+                Time: <strong id="timer">00:00</strong>
+            </span>
 
         </div>
 
-        <h3>Select a Family Character</h3>
         <p class="interaction-hint">
+
             Click a cell and select a character,
             or drag a character directly onto the board.
+
         </p>
 
-        <div id="character-picker">
+        <div class="game-layout">
 
-            {% for number in range(1, 10) %}
+            <!-- Left Character Panel -->
 
-            <button type="button" class="character" data-character="{{ number }}" onclick="placeCharacter({{ number }})"
-                aria-label="{{ character_names[number] }}" title="{{ character_names[number] }}">
-                <span class="sprite" aria-hidden="true">
-                </span>
+            <aside class="character-panel left-panel">
 
-                <span class="key-number">
-                    {{ number }}
-                </span>
+                {% for number in range(1, 6) %}
 
-            </button>
+                <button type="button" class="character" data-character="{{ number }}"
+                    onclick="placeCharacter({{ number }})" aria-label="{{ character_names[number] }}"
+                    title="{{ character_names[number] }}">
 
-            {% endfor %}
+                    <span class="sprite" aria-hidden="true"></span>
+
+                    <span class="character-name">
+                        {{ character_names[number] }}
+                    </span>
+
+                    <span class="key-number">
+                        {{ number }}
+                    </span>
+
+                </button>
+
+                {% endfor %}
+
+            </aside>
+
+
+            <!-- Sudoku Board -->
+
+            <div id="board" aria-label="Sudoku board">
+
+                {% for row in range(9) %}
+
+                {% for col in range(9) %}
+
+                <button type="button" class="cell {% if puzzle[row][col] != 0 %}fixed{% endif %}" data-row="{{ row }}"
+                    data-col="{{ col }}"
+                    aria-label="Row {{ row + 1 }}, Column {{ col + 1 }}, {{ character_names[puzzle[row][col]] }}">
+
+                    <span class="sprite" aria-hidden="true"></span>
+
+                </button>
+
+                {% endfor %}
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Right Character Panel -->
+
+            <aside class="character-panel right-panel">
+
+                {% for number in range(6, 10) %}
+
+                <button type="button" class="character" data-character="{{ number }}"
+                    onclick="placeCharacter({{ number }})" aria-label="{{ character_names[number] }}"
+                    title="{{ character_names[number] }}">
+
+                    <span class="sprite" aria-hidden="true"></span>
+
+                    <span class="character-name">
+                        {{ character_names[number] }}
+                    </span>
+
+                    <span class="key-number">
+                        {{ number }}
+                    </span>
+
+                </button>
+
+                {% endfor %}
+
+            </aside>
 
         </div>
+
+
+        <!-- Game Controls -->
 
         <div class="controls">
 
             <button type="button" onclick="placeCharacter(0)">
+
                 Erase
+
             </button>
 
             <button type="button" onclick="resetBoard()">
+
                 Reset
+
             </button>
 
             <button type="button" id="check-button" onclick="checkSolution()">
+
                 Check Solution
+
             </button>
 
         </div>
 
         <p id="message" role="status"></p>
+
+
+        <!-- Keyboard Instructions -->
 
         <div class="keyboard-guide">
 
@@ -122,26 +186,52 @@
 
             </div>
 
-            <p>1–9: Select a family character</p>
+            <p>1–9: Place a family character</p>
+
             <p>Backspace / Delete: Erase character</p>
+
+            <p>Mouse: Click-to-place or drag-and-drop</p>
 
         </div>
 
-        <a class="back-link" href="{{ url_for('dashboard') }}">
-            Back to Dashboard
-        </a>
+
+        <!-- Navigation -->
+
+        <div class="history-navigation">
+
+            <a class="back-link" href="{{ url_for('dashboard') }}">
+
+                Back to Dashboard
+
+            </a>
+
+            <a class="back-link" href="{{ url_for('history') }}">
+
+                My Game History
+
+            </a>
+
+        </div>
 
     </main>
 
+
     <script>
 
+        // -----------------------------------------
+        // Game Configuration
+        // -----------------------------------------
+
         const puzzle = {{ puzzle | tojson }};
-        const characterNames = {{ character_names | tojson }};
+
+        const characterNames =
+            {{ character_names | tojson }};
 
         const spriteFolder =
             {{ url_for('static', filename = 'sprites/') | tojson }};
 
         const characterKeys = {
+
             1: "grandpa",
             2: "grandma",
             3: "dad",
@@ -151,28 +241,38 @@
             7: "little-brother",
             8: "baby",
             9: "family-dog"
+
         };
 
         let board = puzzle.map(row => [...row]);
 
         let selectedCell = null;
+
         let completed = false;
+
         let checking = false;
 
         let animationData = null;
 
-        const cells = document.querySelectorAll(".cell");
+        const cells =
+            document.querySelectorAll(".cell");
 
         const characterButtons =
             document.querySelectorAll(".character");
+
+        const message =
+            document.getElementById("message");
 
         const reducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         );
 
-        const startTime = Date.now();
 
-        // Timer
+        // -----------------------------------------
+        // Game Timer
+        // -----------------------------------------
+
+        const startTime = Date.now();
 
         const timer = setInterval(() => {
 
@@ -183,24 +283,39 @@
             const minutes = Math.floor(seconds / 60);
 
             document.getElementById("timer").textContent =
-                String(minutes).padStart(2, "0") + ":" +
+
+                String(minutes).padStart(2, "0") +
+                ":" +
                 String(seconds % 60).padStart(2, "0");
 
         }, 1000);
 
 
-        // Pixel-art sprite rendering
+        // -----------------------------------------
+        // Character Rendering
+        // -----------------------------------------
 
         function setSprite(element, number) {
 
-            const sprite = element.querySelector(".sprite");
+            const sprite =
+                element.querySelector(".sprite");
 
             sprite.dataset.character = number;
+
+            const isBoardCell =
+                element.classList.contains("cell");
+
+            sprite.dataset.portrait =
+                isBoardCell ? "true" : "false";
+
+
+            // Empty Sudoku cell
 
             if (number === 0) {
 
                 sprite.style.backgroundImage = "none";
-                sprite.style.backgroundPosition = "0% 0%";
+
+                sprite.style.backgroundPosition = "center";
 
                 return;
 
@@ -208,18 +323,45 @@
 
             const key = characterKeys[number];
 
-            const filename = key + "-idle.png";
 
-            sprite.style.backgroundImage =
-                `url("${spriteFolder}${filename}")`;
+            // Head-only portraits inside the board
 
-            sprite.style.backgroundPosition = "0% 0%";
+            if (isBoardCell) {
 
-            sprite.dataset.offset =
-                Math.floor(Math.random() * 6000);
+                sprite.style.backgroundImage =
+                    `url("${spriteFolder}portraits/${key}.png")`;
+
+                sprite.style.backgroundSize = "contain";
+
+                sprite.style.backgroundPosition = "center";
+
+                sprite.style.backgroundRepeat = "no-repeat";
+
+            }
+
+
+            // Full-body animated characters outside the board
+
+            else {
+
+                sprite.style.backgroundImage =
+                    `url("${spriteFolder}${key}-idle.png")`;
+
+                sprite.style.backgroundSize = "400% 300%";
+
+                sprite.style.backgroundPosition = "0% 0%";
+
+                sprite.dataset.offset =
+                    Math.floor(Math.random() * 6000);
+
+            }
 
         }
 
+
+        // -----------------------------------------
+        // Display Animation Frame
+        // -----------------------------------------
 
         function displayFrame(sprite, frame) {
 
@@ -237,7 +379,9 @@
         }
 
 
-        // Load authored animation timings
+        // -----------------------------------------
+        // Load Animation Timing Data
+        // -----------------------------------------
 
         async function loadAnimations() {
 
@@ -248,12 +392,18 @@
                 );
 
                 if (!response.ok) {
-                    throw new Error("Animation data unavailable");
+
+                    throw new Error(
+                        "Animation timing data unavailable."
+                    );
+
                 }
 
                 animationData = await response.json();
 
-            } catch (error) {
+            }
+
+            catch (error) {
 
                 console.error(
                     "Unable to load animation timings.",
@@ -265,11 +415,18 @@
         }
 
 
+        // -----------------------------------------
+        // Calculate Current Animation Frame
+        // -----------------------------------------
+
         function getAnimationFrame(timeline, elapsed) {
 
             const duration = timeline.reduce(
+
                 (total, item) => total + item[1],
+
                 0
+
             );
 
             if (duration <= 0) return 0;
@@ -297,45 +454,61 @@
         }
 
 
+        // -----------------------------------------
+        // Animate Full-Body Characters Only
+        // -----------------------------------------
+
         function animateSprites(timestamp) {
 
             if (animationData) {
 
-                document.querySelectorAll(".sprite")
-                    .forEach(sprite => {
+                characterButtons.forEach(button => {
 
-                        const number = Number(
-                            sprite.dataset.character
-                        );
+                    const sprite =
+                        button.querySelector(".sprite");
 
-                        if (!number) return;
+                    const number = Number(
+                        sprite.dataset.character
+                    );
 
-                        if (reducedMotion.matches) {
+                    if (!number) return;
 
-                            displayFrame(sprite, 0);
-                            return;
+                    if (sprite.dataset.portrait === "true") {
 
-                        }
+                        return;
 
-                        const key = characterKeys[number];
+                    }
 
-                        const animation =
-                            animationData.characters[key];
+                    if (reducedMotion.matches) {
 
-                        if (!animation) return;
+                        displayFrame(sprite, 0);
 
-                        const offset = Number(
-                            sprite.dataset.offset || 0
-                        );
+                        return;
 
-                        const frame = getAnimationFrame(
-                            animation.preview_timeline,
-                            timestamp + offset
-                        );
+                    }
 
-                        displayFrame(sprite, frame);
+                    const key = characterKeys[number];
 
-                    });
+                    const animation =
+                        animationData.characters[key];
+
+                    if (!animation) return;
+
+                    const offset = Number(
+                        sprite.dataset.offset || 0
+                    );
+
+                    const frame = getAnimationFrame(
+
+                        animation.preview_timeline,
+
+                        timestamp + offset
+
+                    );
+
+                    displayFrame(sprite, frame);
+
+                });
 
             }
 
@@ -344,13 +517,16 @@
         }
 
 
-        // Initialize board
+        // -----------------------------------------
+        // Render Sudoku Board
+        // -----------------------------------------
 
         function renderBoard() {
 
             cells.forEach(cell => {
 
                 const row = Number(cell.dataset.row);
+
                 const col = Number(cell.dataset.col);
 
                 const number = board[row][col];
@@ -358,16 +534,29 @@
                 setSprite(cell, number);
 
                 cell.setAttribute(
+
                     "aria-label",
+
                     `Row ${row + 1}, Column ${col + 1}, ` +
+
                     characterNames[number] +
-                    (puzzle[row][col] !== 0 ? ", fixed clue" : "")
+
+                    (
+                        puzzle[row][col] !== 0
+                            ? ", fixed clue"
+                            : ""
+                    )
+
                 );
 
             });
 
         }
 
+
+        // -----------------------------------------
+        // Initialize Full-Body Character Buttons
+        // -----------------------------------------
 
         characterButtons.forEach(button => {
 
@@ -380,34 +569,13 @@
         });
 
 
-        // Cell selection
-
-        cells.forEach(cell => {
-
-            cell.addEventListener("click", () => {
-
-                if (!completed && !checking) {
-
-                    selectCell(cell);
-
-                }
-
-            });
-
-            cell.addEventListener("focus", () => {
-
-                if (!completed && !checking) {
-
-                    selectCell(cell);
-
-                }
-
-            });
-
-        });
-
+        // -----------------------------------------
+        // Select a Sudoku Cell
+        // -----------------------------------------
 
         function selectCell(cell) {
+
+            if (!cell) return;
 
             cells.forEach(item => {
 
@@ -422,48 +590,108 @@
         }
 
 
-        // Place character
+        // -----------------------------------------
+        // Cell Click and Focus Events
+        // -----------------------------------------
+
+        cells.forEach(cell => {
+
+            cell.addEventListener("click", () => {
+
+                if (completed || checking) return;
+
+                selectCell(cell);
+
+            });
+
+            cell.addEventListener("focus", () => {
+
+                if (completed || checking) return;
+
+                selectCell(cell);
+
+            });
+
+        });
+
+
+        // -----------------------------------------
+        // Place a Character
+        // -----------------------------------------
 
         function placeCharacter(number) {
 
             if (completed || checking) return;
 
-            if (!selectedCell) {
-
-                document.getElementById("message")
-                    .textContent = "Select a cell first.";
+            if (!Number.isInteger(number) ||
+                number < 0 ||
+                number > 9) {
 
                 return;
 
             }
 
-            const row = Number(selectedCell.dataset.row);
-            const col = Number(selectedCell.dataset.col);
+            if (!selectedCell) {
+
+                message.textContent =
+                    "Select a cell first.";
+
+                message.style.color = "#a33d32";
+
+                return;
+
+            }
+
+            const row = Number(
+                selectedCell.dataset.row
+            );
+
+            const col = Number(
+                selectedCell.dataset.col
+            );
+
+
+            // Protect the original Sudoku clues
 
             if (puzzle[row][col] !== 0) {
 
-                document.getElementById("message")
-                    .textContent = "Original clues cannot be changed.";
+                message.textContent =
+                    "Original clues cannot be changed.";
+
+                message.style.color = "#a33d32";
 
                 return;
 
             }
 
+
+            // Update board data
+
             board[row][col] = number;
+
+
+            // Display the character's head portrait
 
             setSprite(selectedCell, number);
 
             selectedCell.setAttribute(
+
                 "aria-label",
-                `Row ${row + 1}, Column ${col + 1}, ${characterNames[number]}`
+
+                `Row ${row + 1}, Column ${col + 1}, ` +
+
+                characterNames[number]
+
             );
 
-            document.getElementById("message").textContent = "";
+            message.textContent = "";
 
         }
 
 
-        // Reset puzzle
+        // -----------------------------------------
+        // Reset Sudoku Board
+        // -----------------------------------------
 
         function resetBoard() {
 
@@ -477,51 +705,70 @@
 
                 cell.classList.remove("selected");
 
+                cell.classList.remove("drag-over");
+
             });
 
             selectedCell = null;
 
-            document.getElementById("message").textContent = "";
+            message.textContent = "";
 
         }
 
 
-        // Server-side solution validation
+        // -----------------------------------------
+        // Validate and Save Completed Game
+        // -----------------------------------------
 
         async function checkSolution() {
 
             if (completed || checking) return;
 
-            const message = document.getElementById("message");
-
-            const button = document.getElementById("check-button");
+            const button =
+                document.getElementById("check-button");
 
             checking = true;
 
             button.disabled = true;
 
+            message.textContent =
+                "Checking your solution...";
+
+            message.style.color = "#675744";
+
             try {
 
                 const response = await fetch(
+
                     {{ url_for('check_solution') | tojson }},
+
         {
 
             method: "POST",
 
                 headers: {
+
                 "Content-Type": "application/json",
 
-                    "X-CSRFToken": document.querySelector(
-                        'meta[name="csrf-token"]'
-                    ).content
+                    "X-CSRFToken":
+                document.querySelector(
+                    'meta[name="csrf-token"]'
+                ).content
+
             },
 
             body: JSON.stringify({
+
                 board: board
+
             })
 
         }
+
                 );
+
+
+        // Expired or missing session
 
         if (response.status === 401) {
 
@@ -534,11 +781,31 @@
 
         }
 
+
+        // Handle non-JSON errors, including CSRF errors
+
+        const contentType =
+            response.headers.get("content-type") || "";
+
+        if (!contentType.includes("application/json")) {
+
+            message.textContent =
+                "Unable to submit your game. Please refresh or sign in again.";
+
+            message.style.color = "#a33d32";
+
+            return;
+
+        }
+
         const result = await response.json();
 
         message.textContent = result.message;
 
-        if (result.success) {
+
+        // Correct solution saved successfully
+
+        if (response.ok && result.success) {
 
             completed = true;
 
@@ -546,18 +813,44 @@
 
             message.style.color = "#485937";
 
-        } else {
+            button.textContent = "Completed!";
+
+            cells.forEach(cell => {
+
+                cell.classList.remove("selected");
+
+                cell.classList.remove("drag-over");
+
+            });
+
+            characterButtons.forEach(button => {
+
+                button.draggable = false;
+
+            });
+
+        }
+
+        else {
 
             message.style.color = "#a33d32";
 
         }
 
-            } catch (error) {
+            }
+
+            catch (error) {
 
             message.textContent =
-                "Unable to check the solution. Please refresh or sign in again.";
+                "Unable to check the solution. Please try again.";
 
-        } finally {
+            message.style.color = "#a33d32";
+
+            console.error(error);
+
+        }
+
+        finally {
 
             checking = false;
 
@@ -568,19 +861,28 @@
         }
 
 
-        // Keyboard movement: WASD and arrow keys
+        // -----------------------------------------
+        // WASD and Arrow Key Controls
+        // -----------------------------------------
 
         document.addEventListener("keydown", event => {
 
             if (completed || checking) return;
 
-            if (event.ctrlKey || event.altKey || event.metaKey) {
+            if (event.ctrlKey ||
+                event.altKey ||
+                event.metaKey) {
+
                 return;
+
             }
 
-            if (event.target.matches("input, textarea, select") ||
-                event.target.isContentEditable) {
+            if (event.target.matches(
+                "input, textarea, select"
+            ) || event.target.isContentEditable) {
+
                 return;
+
             }
 
             const key = event.key.toLowerCase();
@@ -588,15 +890,19 @@
             const movement = {
 
                 "w": [-1, 0],
+
                 "arrowup": [-1, 0],
 
                 "s": [1, 0],
+
                 "arrowdown": [1, 0],
 
                 "a": [0, -1],
+
                 "arrowleft": [0, -1],
 
                 "d": [0, 1],
+
                 "arrowright": [0, 1]
 
             };
@@ -604,20 +910,36 @@
             const isMovement =
                 Object.hasOwn(movement, key);
 
-            const isNumber = /^[1-9]$/.test(key);
+            const isNumber =
+                /^[1-9]$/.test(key);
 
             const isErase =
+
                 key === "backspace" ||
+
                 key === "delete";
 
-            if (!isMovement && !isNumber && !isErase) {
+
+            // Ignore unrelated keys
+
+            if (!isMovement &&
+                !isNumber &&
+                !isErase) {
+
                 return;
+
             }
+
+            event.preventDefault();
+
+
+            // Automatically select the first empty clue
 
             if (!selectedCell) {
 
-                const firstEmpty =
-                    document.querySelector(".cell:not(.fixed)");
+                const firstEmpty = document.querySelector(
+                    ".cell:not(.fixed)"
+                );
 
                 selectCell(firstEmpty || cells[0]);
 
@@ -625,7 +947,8 @@
 
             }
 
-            event.preventDefault();
+
+            // Number keys place characters
 
             if (isNumber) {
 
@@ -635,6 +958,9 @@
 
             }
 
+
+            // Backspace and Delete erase characters
+
             if (isErase) {
 
                 placeCharacter(0);
@@ -643,19 +969,33 @@
 
             }
 
-            let row = Number(selectedCell.dataset.row);
 
-            let col = Number(selectedCell.dataset.col);
+            // Move the selected cell
+
+            let row = Number(
+                selectedCell.dataset.row
+            );
+
+            let col = Number(
+                selectedCell.dataset.col
+            );
 
             row += movement[key][0];
 
             col += movement[key][1];
 
-            if (row >= 0 && row < 9 &&
-                col >= 0 && col < 9) {
+
+            // Keep movement inside the board
+
+            if (row >= 0 &&
+                row < 9 &&
+                col >= 0 &&
+                col < 9) {
 
                 const nextCell = document.querySelector(
+
                     `.cell[data-row="${row}"][data-col="${col}"]`
+
                 );
 
                 selectCell(nextCell);
@@ -667,11 +1007,18 @@
         });
 
 
-        // Drag-and-drop interaction experiment
+        // -----------------------------------------
+        // Drag-and-Drop Character Selection
+        // -----------------------------------------
+
+        let draggedCharacter = null;
 
         characterButtons.forEach(button => {
 
             button.draggable = true;
+
+
+            // Start dragging
 
             button.addEventListener("dragstart", event => {
 
@@ -683,23 +1030,38 @@
 
                 }
 
-                event.dataTransfer.setData(
-                    "text/plain",
+                draggedCharacter = Number(
                     button.dataset.character
                 );
 
-                event.dataTransfer.effectAllowed = "copy";
+                event.dataTransfer.setData(
+
+                    "text/plain",
+
+                    String(draggedCharacter)
+
+                );
+
+                event.dataTransfer.effectAllowed =
+                    "copy";
 
                 button.classList.add("dragging");
 
             });
 
+
+            // Finish dragging
+
             button.addEventListener("dragend", () => {
+
+                draggedCharacter = null;
 
                 button.classList.remove("dragging");
 
                 cells.forEach(cell => {
+
                     cell.classList.remove("drag-over");
+
                 });
 
             });
@@ -707,15 +1069,30 @@
         });
 
 
+        // -----------------------------------------
+        // Sudoku Cell Drop Events
+        // -----------------------------------------
+
         cells.forEach(cell => {
+
+
+            // Highlight the target cell
 
             cell.addEventListener("dragover", event => {
 
                 if (completed || checking) return;
 
-                if (cell.classList.contains("fixed")) return;
+                if (draggedCharacter === null) return;
 
                 event.preventDefault();
+
+                if (cell.classList.contains("fixed")) {
+
+                    event.dataTransfer.dropEffect = "none";
+
+                    return;
+
+                }
 
                 event.dataTransfer.dropEffect = "copy";
 
@@ -724,12 +1101,16 @@
             });
 
 
+            // Remove highlight when leaving
+
             cell.addEventListener("dragleave", () => {
 
                 cell.classList.remove("drag-over");
 
             });
 
+
+            // Drop a character into a cell
 
             cell.addEventListener("drop", event => {
 
@@ -739,23 +1120,32 @@
 
                 if (completed || checking) return;
 
+                if (draggedCharacter === null) return;
+
+
+                // Protect original clues
+
                 if (cell.classList.contains("fixed")) {
 
-                    document.getElementById("message")
-                        .textContent =
+                    message.textContent =
                         "Original clues cannot be changed.";
+
+                    message.style.color = "#a33d32";
 
                     return;
 
                 }
 
                 const number = Number(
+
                     event.dataTransfer.getData("text/plain")
+
                 );
 
                 if (!Number.isInteger(number) ||
                     number < 1 ||
-                    number > 9) {
+                    number > 9 ||
+                    number !== draggedCharacter) {
 
                     return;
 
@@ -765,11 +1155,16 @@
 
                 placeCharacter(number);
 
+                cell.focus();
+
             });
 
         });
 
-        // Start game
+
+        // -----------------------------------------
+        // Start Family Sudoku
+        // -----------------------------------------
 
         renderBoard();
 
