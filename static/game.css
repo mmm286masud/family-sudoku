@@ -442,3 +442,42 @@ a:focus-visible {
         transform: none;
     }
 }
+
+
+/* Drag-and-drop experiment */
+
+.character {
+    cursor: grab;
+}
+
+.character:active {
+    cursor: grabbing;
+}
+
+.character.dragging {
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+.cell.drag-over:not(.fixed) {
+
+    background-color: #c7d7a6;
+
+    box-shadow:
+        inset 0 0 0 3px #485937;
+
+}
+
+.interaction-hint {
+
+    color: #675744;
+
+    font-size: 0.9rem;
+
+    line-height: 1.6;
+
+    margin: 10px auto;
+
+    max-width: 500px;
+
+}

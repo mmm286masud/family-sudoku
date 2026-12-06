@@ -42,6 +42,10 @@
         </div>
 
         <h3>Select a Family Character</h3>
+        <p class="interaction-hint">
+            Click a cell and select a character,
+            or drag a character directly onto the board.
+        </p>
 
         <div id="character-picker">
 
@@ -662,6 +666,108 @@
 
         });
 
+
+        // Drag-and-drop interaction experiment
+
+        characterButtons.forEach(button => {
+
+            button.draggable = true;
+
+            button.addEventListener("dragstart", event => {
+
+                if (completed || checking) {
+
+                    event.preventDefault();
+
+                    return;
+
+                }
+
+                event.dataTransfer.setData(
+                    "text/plain",
+                    button.dataset.character
+                );
+
+                event.dataTransfer.effectAllowed = "copy";
+
+                button.classList.add("dragging");
+
+            });
+
+            button.addEventListener("dragend", () => {
+
+                button.classList.remove("dragging");
+
+                cells.forEach(cell => {
+                    cell.classList.remove("drag-over");
+                });
+
+            });
+
+        });
+
+
+        cells.forEach(cell => {
+
+            cell.addEventListener("dragover", event => {
+
+                if (completed || checking) return;
+
+                if (cell.classList.contains("fixed")) return;
+
+                event.preventDefault();
+
+                event.dataTransfer.dropEffect = "copy";
+
+                cell.classList.add("drag-over");
+
+            });
+
+
+            cell.addEventListener("dragleave", () => {
+
+                cell.classList.remove("drag-over");
+
+            });
+
+
+            cell.addEventListener("drop", event => {
+
+                event.preventDefault();
+
+                cell.classList.remove("drag-over");
+
+                if (completed || checking) return;
+
+                if (cell.classList.contains("fixed")) {
+
+                    document.getElementById("message")
+                        .textContent =
+                        "Original clues cannot be changed.";
+
+                    return;
+
+                }
+
+                const number = Number(
+                    event.dataTransfer.getData("text/plain")
+                );
+
+                if (!Number.isInteger(number) ||
+                    number < 1 ||
+                    number > 9) {
+
+                    return;
+
+                }
+
+                selectCell(cell);
+
+                placeCharacter(number);
+
+            });
+
+        });
 
         // Start game
 
