@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Family Sudoku - Integrated Build</title>
+
+    <link rel="stylesheet" href="spec.css">
+
+    <link rel="stylesheet" href="integrated-build.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Family Sudoku</h1>
+
+        <p>IS218 Creative Project — Integrated Build</p>
+
+        <p><strong>Developed by Masud Mohammad Amin</strong></p>
+
+        <span class="build-status">
+            Integrated Build Complete
+        </span>
+
+        <nav aria-label="Integrated build navigation">
+
+            <a href="#overview">Overview</a>
+            <a href="#features">Features</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#security">Security</a>
+            <a href="#testing">Testing</a>
+            <a href="#experiment">Experiment</a>
+            <a href="#feedback">Feedback</a>
+            <a href="#screenshots">Screenshots</a>
+            <a href="#instructions">Instructions</a>
+            <a href="#reflection">Reflection</a>
+            <a href="index.html">Research</a>
+            <a href="spec.html">Specification</a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Project Overview -->
+
+        <section id="overview">
+
+            <h2>Project Overview</h2>
+
+            <p>
+                Family Sudoku is a web-based puzzle game that
+                replaces traditional Sudoku numbers with nine
+                different family characters.
+            </p>
+
+            <p>
+                The application combines traditional Sudoku
+                gameplay with original pixel-art characters,
+                animations, account management, and persistent
+                game history.
+            </p>
+
+            <p>
+                The integrated build connects the frontend,
+                Flask backend, and SQLite database into a
+                working application.
+            </p>
+
+            <div class="build-stats">
+
+                <div>
+                    <strong>9</strong>
+                    <span>Family Characters</span>
+                </div>
+
+                <div>
+                    <strong>30</strong>
+                    <span>Automated Tests</span>
+                </div>
+
+                <div>
+                    <strong>8/8</strong>
+                    <span>Peer Tasks Completed</span>
+                </div>
+
+                <div>
+                    <strong>3</strong>
+                    <span>Interaction Methods</span>
+                </div>
+
+            </div>
+
+            <p>
+                <a class="build-link" href="https://github.com/mmm286masud/family-sudoku">
+                    View GitHub Repository
+                </a>
+            </p>
+
+        </section>
+
+
+        <!-- Implemented Features -->
+
+        <section id="features">
+
+            <h2>Implemented Features</h2>
+
+            <article>
+
+                <h3>Account Registration and Authentication</h3>
+
+                <p>
+                    Users can create an account, sign in,
+                    access protected pages, and sign out.
+                    Passwords are stored as hashes instead
+                    of plain text.
+                </p>
+
+            </article>
+
+            <article>
+
+                <h3>Interactive Sudoku Gameplay</h3>
+
+                <p>
+                    The game includes a 9 × 9 Sudoku board,
+                    nine family characters, fixed clues,
+                    a timer, reset functionality, and
+                    server-side solution validation.
+                </p>
+
+                <ul>
+                    <li>Click-to-place controls</li>
+                    <li>Drag-and-drop controls</li>
+                    <li>WASD and arrow key navigation</li>
+                    <li>Number keys for character placement</li>
+                    <li>Erase and reset functionality</li>
+                </ul>
+
+            </article>
+
+            <article>
+
+                <h3>Character Design and Animation</h3>
+
+                <p>
+                    The application uses nine original
+                    pixel-art family characters.
+                    Full-body animated characters appear
+                    on both sides of the Sudoku board,
+                    while head-only portraits appear
+                    inside the cells.
+                </p>
+
+            </article>
+
+            <article>
+
+                <h3>Persistent Game Results</h3>
+
+                <p>
+                    Successfully completed games are saved
+                    in the SQLite database. Users can view
+                    their completion times, difficulty,
+                    completion dates, and previous results.
+                </p>
+
+            </article>
+
+            <article>
+
+                <h3>Private Dashboard and Account Settings</h3>
+
+                <p>
+                    Users can access their own game history
+                    and manage their accounts by changing
+                    their display names and passwords.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- Architecture -->
+
+        <section id="architecture">
+
+            <h2>Integrated Application Architecture</h2>
+
+            <p>
+                The application follows a three-tier
+                architecture that separates the user
+                interface, application logic, and
+                database storage.
+            </p>
+
+            <div class="architecture">
+
+                <div class="architecture-layer">
+
+                    <h3>Presentation Layer</h3>
+
+                    <p>HTML, CSS, JavaScript</p>
+
+                    <p>
+                        User interface, animations,
+                        gameplay controls, and forms.
+                    </p>
+
+                </div>
+
+                <div class="architecture-arrow">↓ ↑</div>
+
+                <div class="architecture-layer">
+
+                    <h3>Application Layer</h3>
+
+                    <p>Python and Flask</p>
+
+                    <p>
+                        Authentication, sessions,
+                        Sudoku validation, and request handling.
+                    </p>
+
+                </div>
+
+                <div class="architecture-arrow">↓ ↑</div>
+
+                <div class="architecture-layer">
+
+                    <h3>Data Layer</h3>
+
+                    <p>SQLite</p>
+
+                    <p>
+                        User accounts and persistent
+                        completed game records.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <h3>Integration Flow</h3>
+
+            <ol>
+
+                <li>
+                    The user signs in through the frontend.
+                </li>
+
+                <li>
+                    Flask verifies the submitted credentials
+                    using the database.
+                </li>
+
+                <li>
+                    The user receives an authenticated session.
+                </li>
+
+                <li>
+                    The player solves the Sudoku puzzle.
+                </li>
+
+                <li>
+                    JavaScript submits the board to Flask.
+                </li>
+
+                <li>
+                    Flask validates the solution and
+                    saves a successful result.
+                </li>
+
+                <li>
+                    The user can retrieve saved results
+                    through their private game history.
+                </li>
+
+            </ol>
+
+        </section>
+
+
+        <!-- Security -->
+
+        <section id="security">
+
+            <h2>Security and Data Protection</h2>
+
+            <p>
+                Security was incorporated into the
+                application to protect user accounts
+                and personal game history.
+            </p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Security Feature</th>
+                            <th>Implementation</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Password protection</td>
+                            <td>Password hashing</td>
+                        </tr>
+
+                        <tr>
+                            <td>Authentication</td>
+                            <td>Flask session management</td>
+                        </tr>
+
+                        <tr>
+                            <td>Private data</td>
+                            <td>
+                                Game history filtered
+                                by authenticated user ID
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>SQL injection prevention</td>
+                            <td>Parameterized SQL queries</td>
+                        </tr>
+
+                        <tr>
+                            <td>CSRF protection</td>
+                            <td>Flask-WTF CSRF tokens</td>
+                        </tr>
+
+                        <tr>
+                            <td>Session expiration</td>
+                            <td>30-minute session lifetime</td>
+                        </tr>
+
+                        <tr>
+                            <td>Duplicate submissions</td>
+                            <td>
+                                Unique database constraints
+                                and request identifiers
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Invalid game data</td>
+                            <td>Server-side Sudoku validation</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>Required Security Scenarios</h3>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Expected Result</th>
+                            <th>Automated Test</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Incorrect password</td>
+                            <td>Login is rejected</td>
+                            <td class="passed">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Second user signs in</td>
+                            <td>
+                                Other users' game history
+                                remains private
+                            </td>
+                            <td class="passed">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Expired session</td>
+                            <td>
+                                Protected operations
+                                are rejected
+                            </td>
+                            <td class="passed">Passed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Repeated game submission</td>
+                            <td>
+                                Duplicate results are
+                                not created
+                            </td>
+                            <td class="passed">Passed</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Automated Testing -->
+
+        <section id="testing">
+
+            <h2>Testing and Verification</h2>
+
+            <p>
+                The application uses Pytest to verify
+                authentication, gameplay, database integration,
+                and security behavior.
+            </p>
+
+            <div class="build-stats">
+
+                <div>
+                    <strong>10/10</strong>
+                    <span>Authentication Tests</span>
+                </div>
+
+                <div>
+                    <strong>10/10</strong>
+                    <span>Gameplay Tests</span>
+                </div>
+
+                <div>
+                    <strong>10/10</strong>
+                    <span>Security Tests</span>
+                </div>
+
+            </div>
+
+            <h3>Authentication Testing</h3>
+
+            <ul>
+
+                <li>Account registration</li>
+                <li>Password hashing</li>
+                <li>Duplicate account prevention</li>
+                <li>Correct and incorrect login credentials</li>
+                <li>Logout</li>
+                <li>Display name updates</li>
+                <li>Password changes</li>
+                <li>Password validation</li>
+
+            </ul>
+
+            <h3>Gameplay Testing</h3>
+
+            <ul>
+
+                <li>Correct Sudoku solution</li>
+                <li>Incomplete Sudoku board</li>
+                <li>Incorrect Sudoku solution</li>
+                <li>Modified fixed clues</li>
+                <li>Invalid board dimensions</li>
+                <li>Invalid characters and data types</li>
+                <li>Saving completed games</li>
+
+            </ul>
+
+            <h3>Security Testing</h3>
+
+            <ul>
+
+                <li>Protected pages</li>
+                <li>Unauthorized result submissions</li>
+                <li>Duplicate result prevention</li>
+                <li>Account data isolation</li>
+                <li>Expired sessions</li>
+                <li>SQL injection prevention</li>
+                <li>CSRF protection</li>
+
+            </ul>
+
+            <h3>GitHub Actions</h3>
+
+            <p>
+                GitHub Actions automatically installs the
+                required dependencies, checks Python code,
+                executes the test suite, and uploads
+                test results.
+            </p>
+
+            <div class="success-panel">
+
+                <strong>Automated Test Suite: Passed</strong>
+
+                <p>
+                    30 automated test cases passed in
+                    the verified workflow.
+                </p>
+
+                <a href="https://github.com/mmm286masud/family-sudoku/actions/runs/47600687052">
+
+                    View Verified Test Run
+
+                </a>
+
+            </div>
+
+            <p>
+
+                Automated tests verify backend behavior.
+                Browser interaction and visual usability
+                were evaluated separately through peer testing.
+
+            </p>
+
+        </section>
+
+
+        <!-- Creative Experiment -->
+
+        <section id="experiment">
+
+            <h2>Creative Interaction Experiment</h2>
+
+            <h3>Research Question</h3>
+
+            <p>
+                Does drag-and-drop provide a more enjoyable
+                and intuitive way to play Family Sudoku
+                compared with traditional click-to-place
+                interaction?
+            </p>
+
+            <h3>Hypothesis</h3>
+
+            <p>
+                I expected drag-and-drop to feel more natural
+                because players can physically move the
+                family characters onto the Sudoku board.
+                However, click-to-place may be more convenient
+                on smaller screens or for users who prefer
+                simpler controls.
+            </p>
+
+            <div class="comparison-grid">
+
+                <article>
+
+                    <h3>Method A: Click-to-Place</h3>
+
+                    <p>
+                        The player selects a Sudoku cell
+                        and clicks the desired character.
+                    </p>
+
+                    <p>
+                        This method requires separate
+                        selection and placement actions.
+                    </p>
+
+                </article>
+
+                <article>
+
+                    <h3>Method B: Drag-and-Drop</h3>
+
+                    <p>
+                        The player drags a family character
+                        directly onto an available Sudoku cell.
+                    </p>
+
+                    <p>
+                        The target cell is highlighted
+                        during the interaction.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <h3>Experiment Results</h3>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Measurement</th>
+                            <th>Result</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Preferred interaction</td>
+                            <td>Drag-and-drop</td>
+                        </tr>
+
+                        <tr>
+                            <td>Ease of use</td>
+                            <td>Easy</td>
+                        </tr>
+
+                        <tr>
+                            <td>Click-to-place completion</td>
+                            <td>Completed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Drag-and-drop completion</td>
+                            <td>Completed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Completion times</td>
+                            <td>Not measured</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <h3>Design Decision</h3>
+
+            <p>
+                I decided to keep both interaction methods
+                because they give players more flexibility.
+                Keyboard controls were also retained.
+            </p>
+
+            <p>
+                The classmate preferred drag-and-drop,
+                but completion times were not measured.
+                Therefore, the experiment supports a
+                qualitative preference rather than a
+                conclusion about which method is faster.
+            </p>
+
+        </section>
+
+
+        <!-- Peer Feedback -->
+
+        <section id="feedback">
+
+            <h2>Peer Feedback and Design Iteration</h2>
+
+            <h3>Initial Usability Evaluation</h3>
+
+            <p>
+                My classmate tested the application and
+                successfully completed all eight assigned tasks.
+            </p>
+
+            <ul>
+
+                <li>Create an account</li>
+                <li>Sign in</li>
+                <li>Complete a puzzle using click-to-place</li>
+                <li>Complete a puzzle using drag-and-drop</li>
+                <li>Use WASD and number key controls</li>
+                <li>View completed game history</li>
+                <li>Change the account display name</li>
+                <li>Sign out</li>
+
+            </ul>
+
+            <article>
+
+                <h3>Problem Identified</h3>
+
+                <p>
+                    My classmate found the game easy to use
+                    but suggested improving the visibility
+                    of the characters inside the Sudoku board.
+                    The full-body characters were too small
+                    to distinguish clearly.
+                </p>
+
+            </article>
+
+            <article>
+
+                <h3>Suggested Improvement</h3>
+
+                <p>
+                    My classmate recommended keeping larger
+                    animated full-body characters on the sides
+                    of the board and displaying only their
+                    heads inside the Sudoku cells.
+                </p>
+
+            </article>
+
+            <article>
+
+                <h3>Changes Implemented</h3>
+
+                <ul>
+
+                    <li>Created nine head-only portraits.</li>
+
+                    <li>
+                        Moved the full-body animated
+                        characters into two side panels.
+                    </li>
+
+                    <li>
+                        Increased character visibility
+                        inside the Sudoku board.
+                    </li>
+
+                    <li>
+                        Preserved the original drag-and-drop,
+                        mouse, and keyboard controls.
+                    </li>
+
+                    <li>
+                        Added responsive styling for
+                        smaller screens.
+                    </li>
+
+                </ul>
+
+            </article>
+
+            <article>
+
+                <h3>Final Retest</h3>
+
+                <p>
+                    After implementing the suggested
+                    improvements, my classmate reviewed
+                    the updated application again.
+                </p>
+
+                <p>
+                    They confirmed that the character
+                    portraits were easier to see and
+                    that the animated characters on
+                    the sides looked better and
+                    more vibrant.
+                </p>
+
+                <p>
+                    They continued to enjoy the
+                    drag-and-drop interaction and
+                    did not suggest any additional
+                    improvements.
+                </p>
+
+            </article>
+
+            <div class="success-panel">
+
+                <strong>Design Revision Accepted</strong>
+
+                <p>
+                    The original usability concern was
+                    successfully addressed according
+                    to the peer retest.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Screenshots -->
+
+        <section id="screenshots">
+
+            <h2>Integrated Build Screenshots</h2>
+
+            <p>
+                The following screenshots document
+                the completed Family Sudoku application.
+            </p>
+
+            <div class="screenshot-gallery">
+
+                <figure>
+
+                    <a href="screenshots/Screenshot%202026-12-05%20220104.png" target="_blank" rel="noopener">
+
+                        <img src="screenshots/Screenshot%202026-12-05%20220104.png"
+                            alt="Family Sudoku application screenshot 1" loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Application Screenshot 1
+                    </figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <a href="screenshots/Screenshot%202026-12-05%20220142.png" target="_blank" rel="noopener">
+
+                        <img src="screenshots/Screenshot%202026-12-05%20220142.png"
+                            alt="Family Sudoku application screenshot 2" loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Application Screenshot 2
+                    </figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <a href="screenshots/Screenshot%202026-12-05%20220153.png" target="_blank" rel="noopener">
+
+                        <img src="screenshots/Screenshot%202026-12-05%20220153.png"
+                            alt="Family Sudoku application screenshot 3" loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Application Screenshot 3
+                    </figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <a href="screenshots/Screenshot%202026-12-05%20220203.png" target="_blank" rel="noopener">
+
+                        <img src="screenshots/Screenshot%202026-12-05%20220203.png"
+                            alt="Family Sudoku application screenshot 4" loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Application Screenshot 4
+                    </figcaption>
+
+                </figure>
+
+                <figure>
+
+                    <a href="screenshots/Screenshot%202026-12-05%20220248.png" target="_blank" rel="noopener">
+
+                        <img src="screenshots/Screenshot%202026-12-05%20220248.png"
+                            alt="Family Sudoku application screenshot 5" loading="lazy">
+
+                    </a>
+
+                    <figcaption>
+                        Application Screenshot 5
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- Local Instructions -->
+
+        <section id="instructions">
+
+            <h2>Running the Application</h2>
+
+            <p>
+                The working Flask application will be
+                demonstrated locally during the classroom
+                presentation, as permitted by the professor.
+            </p>
+
+            <p>
+                The research, specification, and integrated
+                build documentation are published using
+                GitHub Pages.
+            </p>
+
+            <h3>Clone the Repository</h3>
+
+            <pre><code>git clone https://github.com/mmm286masud/family-sudoku.git
+
+cd family-sudoku</code></pre>
+
+            <h3>Create a Virtual Environment</h3>
+
+            <pre><code>python -m venv .venv
+
+.venv\Scripts\Activate.ps1</code></pre>
+
+            <h3>Install Dependencies</h3>
+
+            <pre><code>pip install -r requirements.txt</code></pre>
+
+            <h3>Start the Application</h3>
+
+            <pre><code>python app.py</code></pre>
+
+            <p>
+
+                Open the following address in a browser
+                on the machine running the application:
+
+            </p>
+
+            <pre><code>http://127.0.0.1:5000</code></pre>
+
+            <h3>Run Automated Tests</h3>
+
+            <pre><code>python -m pytest -v</code></pre>
+
+            <h3>Presentation Demonstration</h3>
+
+            <ol>
+
+                <li>Create an account and sign in.</li>
+
+                <li>Open the private dashboard.</li>
+
+                <li>Demonstrate the animated characters.</li>
+
+                <li>
+                    Complete the demo Sudoku puzzle
+                    using the different controls.
+                </li>
+
+                <li>Submit the completed solution.</li>
+
+                <li>Show the saved result in game history.</li>
+
+                <li>Demonstrate account settings.</li>
+
+                <li>Show the automated test results.</li>
+
+            </ol>
+
+        </section>
+
+
+        <!-- Reflection -->
+
+        <section id="reflection">
+
+            <h2>Project Reflection</h2>
+
+            <p>
+                During this project, I learned how to
+                integrate frontend development, backend
+                development, databases, authentication,
+                automated testing, and user feedback
+                into a single application.
+            </p>
+
+            <p>
+                One of the most important lessons was
+                that a feature can work correctly but
+                still need improvements in its design.
+                The original characters were animated
+                and functional, but my classmate's
+                feedback helped me understand that
+                their visibility inside the board
+                was more important than displaying
+                their full bodies.
+            </p>
+
+            <p>
+                The creative experiment also helped me
+                understand how different interaction
+                methods can affect a user's experience.
+                I decided to support multiple controls
+                instead of forcing users to interact
+                with the game in one specific way.
+            </p>
+
+            <h3>AI-Assisted Development</h3>
+
+            <p>
+                I used AI tools, including ChatGPT and
+                Codex, to assist with planning, programming,
+                testing, pixel-art assets, and design
+                improvements.
+            </p>
+
+            <p>
+                I reviewed the implementation,
+                tested the application, collected
+                classmate feedback, and made decisions
+                about the final design.
+            </p>
+
+            <h3>Future Improvements</h3>
+
+            <ul>
+
+                <li>Additional Sudoku puzzles and difficulty levels</li>
+
+                <li>Automatically generated Sudoku puzzles</li>
+
+                <li>Saving unfinished puzzles</li>
+
+                <li>Additional character themes</li>
+
+                <li>More extensive usability testing</li>
+
+                <li>Production hosting and security configuration</li>
+
+            </ul>
+
+            <p>
+
+                The current build uses a simplified demo
+                puzzle to make the classroom presentation
+                easier to complete within the available time.
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            Family Sudoku — IS218 Creative Project
+        </p>
+
+        <p>
+            Masud Mohammad Amin | NJIT
+        </p>
+
+        <nav>
+
+            <a href="index.html">Research</a>
+
+            <a href="spec.html">Specification</a>
+
+            <a href="integrated-build.html">
+                Integrated Build
+            </a>
+
+            <a href="https://github.com/mmm286masud/family-sudoku">
+                GitHub
+            </a>
+
+        </nav>
+
+    </footer>
+
+</body>
+
+</html>

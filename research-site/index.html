@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,18 +14,22 @@
             line-height: 1.7;
             color: #222;
         }
+
         header {
             border-bottom: 2px solid #333;
             padding-bottom: 20px;
         }
+
         nav a {
             margin-right: 20px;
         }
+
         section {
             margin-top: 40px;
         }
     </style>
 </head>
+
 <body>
     <header>
         <h1>Family Sudoku</h1>
@@ -38,6 +42,7 @@
             <a href="#sources">Sources</a>
             <a href="#ai-assistance">AI Assistance</a>
             <a href="#game-preview">Game Preview</a>
+            <a href="integrated-build.html">Integrated Build</a>
         </nav>
     </header>
 
@@ -52,45 +57,42 @@
             </p>
         </section>
 
-<section id="game-preview">
-    <h2>Family Sudoku Game Preview</h2>
+        <section id="game-preview">
+            <h2>Family Sudoku Game Preview</h2>
 
-    <p>
-        This is an early visual concept of Family Sudoku.
-        Instead of numbers 1 through 9, the puzzle uses
-        nine different family characters.
-    </p>
+            <p>
+                This is an early visual concept of Family Sudoku.
+                Instead of numbers 1 through 9, the puzzle uses
+                nine different family characters.
+            </p>
 
-    <div id="sudoku-preview"></div>
+            <div id="sudoku-preview"></div>
 
-    <p>
-        <strong>Characters:</strong>
-        Grandpa, Grandma, Dad, Mom, Older Brother,
-        Older Sister, Little Brother, Baby, and Family Dog.
-    </p>
+            <p>
+                <strong>Characters:</strong>
+                Grandpa, Grandma, Dad, Mom, Older Brother,
+                Older Sister, Little Brother, Baby, and Family Dog.
+            </p>
 
-    <p>
-        <strong>Status:</strong> Static mockup only.
-        This is not yet a playable game.
-        Emoji are temporary placeholders for the
-        final character artwork.
-    </p>
-<section id="game-preview">
-    <h2>Family Sudoku Game Preview</h2>
-    <p>This preview uses my actual pixel-art family character sprites.</p>
+            <p>
+                <strong>Status:</strong> Static mockup only.
+                This is not yet a playable game.
+                Emoji are temporary placeholders for the
+                final character artwork.
+            </p>
+            <section id="game-preview">
+                <h2>Family Sudoku Game Preview</h2>
+                <p>This preview uses my actual pixel-art family character sprites.</p>
 
-    <img 
-    src="Family Sudoku Pixel Art Preview.png"
-        alt="Family Sudoku pixel-art preview"
-        style="max-width: 100%; height: auto; border: 2px solid #333; border-radius: 8px;"
-    >
+                <img src="Family Sudoku Pixel Art Preview.png" alt="Family Sudoku pixel-art preview"
+                    style="max-width: 100%; height: auto; border: 2px solid #333; border-radius: 8px;">
 
-    <p><strong>Status:</strong> Concept preview only. This is not yet the final playable game.</p>
-</section>
+                <p><strong>Status:</strong> Concept preview only. This is not yet the final playable game.</p>
+            </section>
 
 
-  
-</section>
+
+        </section>
 
         <section id="research">
             <h2>Research Question</h2>
@@ -119,85 +121,85 @@
             </p>
         </section>
 
-<section id="comparisons">
-    <h2>Technology Comparisons</h2>
+        <section id="comparisons">
+            <h2>Technology Comparisons</h2>
 
-    <h3>Flask vs. Django</h3>
-    <p>
-        Flask is a lightweight Python web framework
-        that gives developers flexibility in organizing
-        their applications. Django provides more
-        built-in functionality, including an
-        authentication system and an admin interface.
-    </p>
-    <p>
-        <strong>My choice:</strong> Flask.
-        Family Sudoku is a relatively small application,
-        so I prefer Flask's simpler structure.
-        I understand that I will need to implement
-        or integrate some security and account features.
-    </p>
-    <p>
-        <a href="https://docs.djangoproject.com/">
-            Django Documentation
-        </a>
-    </p>
+            <h3>Flask vs. Django</h3>
+            <p>
+                Flask is a lightweight Python web framework
+                that gives developers flexibility in organizing
+                their applications. Django provides more
+                built-in functionality, including an
+                authentication system and an admin interface.
+            </p>
+            <p>
+                <strong>My choice:</strong> Flask.
+                Family Sudoku is a relatively small application,
+                so I prefer Flask's simpler structure.
+                I understand that I will need to implement
+                or integrate some security and account features.
+            </p>
+            <p>
+                <a href="https://docs.djangoproject.com/">
+                    Django Documentation
+                </a>
+            </p>
 
-    <h3>SQLite vs. PostgreSQL</h3>
-    <p>
-        SQLite is a database engine that does not
-        require a separate database server.
-        PostgreSQL is a database server that offers
-        more advanced capabilities for applications
-        with larger workloads.
-    </p>
-    <p>
-        <strong>My choice:</strong> SQLite.
-        It is simpler for initial development and
-        testing. I will need to verify that my
-        hosting environment supports persistent
-        SQLite storage.
-    </p>
-    <p>
-        <a href="https://www.postgresql.org/docs/">
-            PostgreSQL Documentation
-        </a>
-    </p>
+            <h3>SQLite vs. PostgreSQL</h3>
+            <p>
+                SQLite is a database engine that does not
+                require a separate database server.
+                PostgreSQL is a database server that offers
+                more advanced capabilities for applications
+                with larger workloads.
+            </p>
+            <p>
+                <strong>My choice:</strong> SQLite.
+                It is simpler for initial development and
+                testing. I will need to verify that my
+                hosting environment supports persistent
+                SQLite storage.
+            </p>
+            <p>
+                <a href="https://www.postgresql.org/docs/">
+                    PostgreSQL Documentation
+                </a>
+            </p>
 
-    <h3>Plain JavaScript vs. React</h3>
-    <p>
-        Plain JavaScript can directly manage
-        interactions with the Sudoku board.
-        React provides a component-based approach
-        for building user interfaces.
-    </p>
-    <p>
-        <strong>My choice:</strong> Plain JavaScript.
-        I expect Family Sudoku's interface to be
-        manageable without introducing an additional
-        frontend framework.
-    </p>
-    <p>
-        <a href="https://react.dev/learn">
-            React Documentation
-        </a>
-    </p>
+            <h3>Plain JavaScript vs. React</h3>
+            <p>
+                Plain JavaScript can directly manage
+                interactions with the Sudoku board.
+                React provides a component-based approach
+                for building user interfaces.
+            </p>
+            <p>
+                <strong>My choice:</strong> Plain JavaScript.
+                I expect Family Sudoku's interface to be
+                manageable without introducing an additional
+                frontend framework.
+            </p>
+            <p>
+                <a href="https://react.dev/learn">
+                    React Documentation
+                </a>
+            </p>
 
-    <p>
-        <strong>Research note:</strong>
-        These comparisons explain my current design
-        reasoning. The choices are planned and
-        have not yet been validated through
-        application testing.
-    </p>
-    
-<p>
-    <strong>Sources checked:</strong>
-    Django, PostgreSQL, and React official
-    documentation reviewed on November 23, 2026.
-</p>
+            <p>
+                <strong>Research note:</strong>
+                These comparisons explain my current design
+                reasoning. The choices are planned and
+                have not yet been validated through
+                application testing.
+            </p>
 
-</section>
+            <p>
+                <strong>Sources checked:</strong>
+                Django, PostgreSQL, and React official
+                documentation reviewed on November 23, 2026.
+            </p>
+
+        </section>
 
         <section id="experiment">
             <h2>Planned Experiment</h2>
@@ -208,108 +210,108 @@
             </p>
             <p>Status: Planned, not yet tested.</p>
         </section>
-        
-<section id="ai-assistance">
-    <h2>AI Assistance and Verification</h2>
 
-    <h3>How I Used AI</h3>
-    <p>
-        I used ChatGPT to help organize my project
-        plan, brainstorm features, compare technology
-        choices, and prepare documentation.
-    </p>
+        <section id="ai-assistance">
+            <h2>AI Assistance and Verification</h2>
 
-    <h3>What AI Suggested</h3>
-    <p>
-        AI suggested using Flask, SQLite, and pytest.
-        It also helped develop the idea of comparing
-        drag-and-drop with click-to-select controls.
-    </p>
+            <h3>How I Used AI</h3>
+            <p>
+                I used ChatGPT to help organize my project
+                plan, brainstorm features, compare technology
+                choices, and prepare documentation.
+            </p>
 
-    <h3>How I Checked the Suggestions</h3>
-    <p>
-        I reviewed official documentation for Flask,
-        SQLite, pytest, Django, PostgreSQL, and React.
-        These sources helped me evaluate technical
-        claims instead of relying only on AI.
-    </p>
+            <h3>What AI Suggested</h3>
+            <p>
+                AI suggested using Flask, SQLite, and pytest.
+                It also helped develop the idea of comparing
+                drag-and-drop with click-to-select controls.
+            </p>
 
-    <h3>What Still Needs Testing</h3>
-    <p>
-        The application has not yet been implemented.
-        Security, database persistence, Sudoku validation,
-        and character-selection usability still require
-        practical testing.
-    </p>
+            <h3>How I Checked the Suggestions</h3>
+            <p>
+                I reviewed official documentation for Flask,
+                SQLite, pytest, Django, PostgreSQL, and React.
+                These sources helped me evaluate technical
+                claims instead of relying only on AI.
+            </p>
 
-    <p>
-        <strong>Conclusion:</strong>
-        AI assisted with planning, but I am responsible
-        for making project decisions and verifying the
-        final implementation.
-    </p>
-</section>
+            <h3>What Still Needs Testing</h3>
+            <p>
+                The application has not yet been implemented.
+                Security, database persistence, Sudoku validation,
+                and character-selection usability still require
+                practical testing.
+            </p>
 
-<section id="sources">
-    <h2>Research Sources</h2>
+            <p>
+                <strong>Conclusion:</strong>
+                AI assisted with planning, but I am responsible
+                for making project decisions and verifying the
+                final implementation.
+            </p>
+        </section>
 
-    <p>
-        The following official documentation will help
-        me evaluate the technologies selected for
-        Family Sudoku.
-    </p>
+        <section id="sources">
+            <h2>Research Sources</h2>
 
-    <h3>Flask Documentation</h3>
-    <p>
-        <a href="https://flask.palletsprojects.com/">
-            Official Flask Documentation
-        </a>
-    </p>
-    <p>
-        Flask provides tools for building Python web
-        applications. I chose Flask because my project
-        is relatively small and I want control over
-        the application structure.
-    </p>
+            <p>
+                The following official documentation will help
+                me evaluate the technologies selected for
+                Family Sudoku.
+            </p>
 
-    <h3>SQLite Documentation</h3>
-    <p>
-        <a href="https://www.sqlite.org/docs.html">
-            Official SQLite Documentation
-        </a>
-    </p>
-    <p>
-        SQLite is a database engine that does not
-        require a separate database server.
-        This makes it suitable for my initial
-        development plan.
-    </p>
+            <h3>Flask Documentation</h3>
+            <p>
+                <a href="https://flask.palletsprojects.com/">
+                    Official Flask Documentation
+                </a>
+            </p>
+            <p>
+                Flask provides tools for building Python web
+                applications. I chose Flask because my project
+                is relatively small and I want control over
+                the application structure.
+            </p>
 
-    <h3>pytest Documentation</h3>
-    <p>
-        <a href="https://docs.pytest.org/">
-            Official pytest Documentation
-        </a>
-    </p>
-    <p>
-        pytest supports automated Python testing.
-        I plan to use it to verify Sudoku rules,
-        account functions, and saved game progress.
-    </p>
+            <h3>SQLite Documentation</h3>
+            <p>
+                <a href="https://www.sqlite.org/docs.html">
+                    Official SQLite Documentation
+                </a>
+            </p>
+            <p>
+                SQLite is a database engine that does not
+                require a separate database server.
+                This makes it suitable for my initial
+                development plan.
+            </p>
 
-    <p>
+            <h3>pytest Documentation</h3>
+            <p>
+                <a href="https://docs.pytest.org/">
+                    Official pytest Documentation
+                </a>
+            </p>
+            <p>
+                pytest supports automated Python testing.
+                I plan to use it to verify Sudoku rules,
+                account functions, and saved game progress.
+            </p>
 
-<strong>Research status:</strong>
-Flask, SQLite, and pytest documentation reviewed
-on November 23, 2026.
+            <p>
 
-The documentation was used to verify the basic
-capabilities of these technologies.
-Their suitability for Family Sudoku is my
-interpretation and will be tested during development.
+                <strong>Research status:</strong>
+                Flask, SQLite, and pytest documentation reviewed
+                on November 23, 2026.
 
-    </p>
-</section>
+                The documentation was used to verify the basic
+                capabilities of these technologies.
+                Their suitability for Family Sudoku is my
+                interpretation and will be tested during development.
+
+            </p>
+        </section>
 
     </main>
 
@@ -321,23 +323,24 @@ interpretation and will be tested during development.
             </a>
         </p>
         <p>Research website — Work in progress</p>
-        
-<section id="career-research">
-    <h2>Related Career Research</h2>
 
-    <p>
-        I also created a separate career research website
-        exploring AI Software Engineering and
-        Forward Deployed Engineering.
-    </p>
+        <section id="career-research">
+            <h2>Related Career Research</h2>
 
-    <p>
-        <a href="https://mmm286masud.github.io/career-portfolio/">
-            View My AI Engineering Career Research
-        </a>
-    </p>
-</section>
+            <p>
+                I also created a separate career research website
+                exploring AI Software Engineering and
+                Forward Deployed Engineering.
+            </p>
+
+            <p>
+                <a href="https://mmm286masud.github.io/career-portfolio/">
+                    View My AI Engineering Career Research
+                </a>
+            </p>
+        </section>
 
     </footer>
 </body>
+
 </html>
