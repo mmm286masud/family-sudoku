@@ -4,25 +4,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Family Sudoku</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
 </head>
 
 <body>
 
-    <h1>Family Sudoku</h1>
+    <main class="game-container">
 
-    <p>Welcome to Family Sudoku!</p>
+        <span class="eyebrow">A FAMILY PUZZLE GAME</span>
 
-    {% if session.get("user_id") %}
+        <h1 class="hero-title">Family Sudoku</h1>
 
-    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <p class="subtitle">
+            Nine family members. One puzzle.
+            Endless possibilities.
+        </p>
 
-    {% else %}
+        <div class="family-preview">
 
-    <a href="{{ url_for('register') }}">Create Account</a>
-    <a href="{{ url_for('login') }}">Sign In</a>
+            {% for character in [
+            'grandpa',
+            'grandma',
+            'dad',
+            'mom',
+            'older-brother',
+            'older-sister',
+            'little-brother',
+            'baby',
+            'family-dog'
+            ] %}
 
-    {% endif %}
+            <img src="{{ url_for('static',
+                    filename='sprites/previews/' + character + '-idle.gif') }}"
+                alt="{{ character.replace('-', ' ').title() }}" class="family-member">
+
+            {% endfor %}
+
+        </div>
+
+        <p class="description">
+
+            Experience a new version of classic Sudoku
+            where numbers are replaced by animated
+            family characters.
+
+            Complete each row, column and region
+            with every member of the family.
+
+        </p>
+
+        <div class="auth-navigation">
+
+            {% if session.get("user_id") %}
+
+            <a class="primary-button" href="{{ url_for('dashboard') }}">
+                My Dashboard
+            </a>
+
+            {% else %}
+
+            <a class="primary-button" href="{{ url_for('register') }}">
+                Create Account
+            </a>
+
+            <a class="secondary-button" href="{{ url_for('login') }}">
+                Sign In
+            </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="features">
+
+            <article class="feature">
+
+                <h3>Meet the Family</h3>
+
+                <p>
+                    Nine unique animated pixel-art characters.
+                </p>
+
+            </article>
+
+            <article class="feature">
+
+                <h3>Challenge Yourself</h3>
+
+                <p>
+                    Solve puzzles using logic and observation.
+                </p>
+
+            </article>
+
+            <article class="feature">
+
+                <h3>Track Progress</h3>
+
+                <p>
+                    Save completed games and track your best time.
+                </p>
+
+            </article>
+
+        </div>
+
+        <footer>
+
+            Family Sudoku &copy; 2026
+
+        </footer>
+
+    </main>
 
 </body>
 

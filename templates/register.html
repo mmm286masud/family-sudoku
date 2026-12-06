@@ -2,46 +2,88 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Create Account</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+
 </head>
 
 <body>
 
-    <h1>Create Account</h1>
+    <main class="game-container auth-container">
 
-    {% for message in get_flashed_messages() %}
-    <p>{{ message }}</p>
-    {% endfor %}
+        <img class="auth-character" src="{{ url_for('static',
+             filename='sprites/previews/grandma-idle.gif') }}" alt="Grandma">
 
-    <form method="POST">
+        <h1>Create Account</h1>
 
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <p class="subtitle">
+            Become part of the Family Sudoku community.
+        </p>
 
-        <label for="display_name">Display Name</label>
-        <input id="display_name" type="text" name="display_name" maxlength="50" required>
+        {% for message in get_flashed_messages() %}
 
-        <br><br>
+        <p class="notification" role="status">
+            {{ message }}
+        </p>
 
-        <label for="email">Email</label>
-        <input id="email" type="email" name="email" autocomplete="email" required>
+        {% endfor %}
 
-        <br><br>
+        <form method="POST" class="auth-form">
 
-        <label for="password">Password</label>
-        <input id="password" type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128"
-            required>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <br><br>
+            <label for="display_name">
+                Display Name
+            </label>
 
-        <button type="submit">Create Account</button>
+            <input id="display_name" type="text" name="display_name" placeholder="Your display name" maxlength="50"
+                required>
 
-    </form>
+            <label for="email">
+                Email
+            </label>
 
-    <p>Already have an account?</p>
+            <input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
 
-    <a href="{{ url_for('login') }}">Sign In</a>
+            <label for="password">
+                Password
+            </label>
+
+            <input id="password" type="password" name="password" autocomplete="new-password"
+                placeholder="At least 8 characters" minlength="8" maxlength="128" required>
+
+            <button class="primary-button" type="submit">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+        <p>
+
+            Already have an account?
+
+            <a href="{{ url_for('login') }}">
+                Sign In
+            </a>
+
+        </p>
+
+        <a class="back-link" href="{{ url_for('home') }}">
+
+            Back to Home
+
+        </a>
+
+    </main>
 
 </body>
 
