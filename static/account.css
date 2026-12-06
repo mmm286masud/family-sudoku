@@ -1,0 +1,103 @@
+.account-section {
+    max-width: 550px;
+
+    margin: 25px auto;
+    padding: 25px;
+
+    text-align: left;
+
+    background-color: #dce7bc;
+
+    border: 1px solid #89986a;
+    border-radius: 12px;
+}
+
+.account-section h2 {
+    margin-top: 0;
+    color: #485937;
+}
+
+.password-section {
+    background-color: #f4eddf;
+    border-color: #d7c5a6;
+}
+
+.account-section form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.account-section label {
+    margin-top: 10px;
+
+    color: #675744;
+
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.account-section input {
+    width: 100%;
+    padding: 12px;
+
+    background-color: #fffdf8;
+
+    border: 1px solid #d7c5a6;
+    border-radius: 8px;
+
+    font-size: 1rem;
+}
+
+.account-section input:focus {
+    outline: 2px solid #485937;
+}
+
+.account-section input[readonly] {
+    background-color: #eee9df;
+    color: #675744;
+}
+
+.account-section button {
+    margin-top: 15px;
+    padding: 13px;
+
+    background-color: #485937;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.account-section button:hover {
+    background-color: #5d7047;
+}
+
+.notification {
+    max-width: 550px;
+
+    margin: 20px auto;
+    padding: 15px;
+
+    background-color: #f5e5b5;
+
+    border: 1px solid #c69d4d;
+    border-radius: 8px;
+
+    color: #675744;
+
+    font-weight: bold;
+}
+
+@media (max-width: 500px) {
+
+    .account-section {
+        padding: 15px;
+    }
+}

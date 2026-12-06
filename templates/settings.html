@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Account Settings</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <h1>Account Settings</h1>
+
+        {% for message in get_flashed_messages() %}
+
+        <p class="notification" role="status">
+            {{ message }}
+        </p>
+
+        {% endfor %}
+
+        <section class="account-section">
+
+            <h2>Profile Information</h2>
+
+            <form method="POST" action="{{ url_for('update_profile') }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input id="email" type="email" value="{{ user['email'] }}" readonly>
+
+                <label for="display_name">
+                    Display Name
+                </label>
+
+                <input id="display_name" type="text" name="display_name" value="{{ user['display_name'] }}"
+                    maxlength="50" required>
+
+                <button type="submit">
+                    Update Display Name
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="account-section password-section">
+
+            <h2>Change Password</h2>
+
+            <form method="POST" action="{{ url_for('change_password') }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label for="current_password">
+                    Current Password
+                </label>
+
+                <input id="current_password" type="password" name="current_password" autocomplete="current-password"
+                    required>
+
+                <label for="new_password">
+                    New Password
+                </label>
+
+                <input id="new_password" type="password" name="new_password" autocomplete="new-password" minlength="8"
+                    maxlength="128" required>
+
+                <label for="confirm_password">
+                    Confirm New Password
+                </label>
+
+                <input id="confirm_password" type="password" name="confirm_password" autocomplete="new-password"
+                    minlength="8" maxlength="128" required>
+
+                <button type="submit">
+                    Change Password
+                </button>
+
+            </form>
+
+        </section>
+
+        <a class="back-link" href="{{ url_for('dashboard') }}">
+
+            Back to Dashboard
+
+        </a>
+
+    </main>
+
+</body>
+
+</html>
