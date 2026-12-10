@@ -8,19 +8,37 @@
     <link rel="stylesheet" href="assets/auth.css">
     <script src="progress.js" defer></script>
     <script src="menu.js" defer></script>
+    <style>
+        #profile-form[hidden], #sign-out[hidden] { display: none; }
+        #profile { font: inherit; padding: 0.45rem; margin: 0 0.35rem; }
+        #profile-form label { display: inline-block; }
+    </style>
 </head>
 <body>
     <main class="main-menu">
         <div class="main-menu-art">
             <img src="assets/family-sudoku-title-screen.png" width="1448" height="1086"
                 alt="Family Sudoku: nine family members together in a sunny village.">
-            <a id="start" class="main-menu-start" href="level-1.html"
+            <a id="start" class="main-menu-start" href="#demo-sign-in"
                 aria-label="Start Family Sudoku"></a>
         </div>
-        <section class="game-container" aria-labelledby="levels-heading">
-            <h2 id="levels-heading">Levels</h2>
-            <p>Progress and results are saved on this browser. No account is needed.</p>
+        <section id="demo-sign-in" class="game-container" aria-labelledby="demo-heading">
+            <h2 id="demo-heading">Demo Sign-In</h2>
+            <p>These sample profiles save progress separately on this browser. No password is needed.</p>
+            <form id="profile-form">
+                <label for="profile">Demo profile</label>
+                <select id="profile" name="profile">
+                    <option value="a">Player A</option>
+                    <option value="b">Player B</option>
+                </select>
+                <button class="primary-button" type="submit">Sign In</button>
+            </form>
+            <p id="signed-in-status" role="status" hidden></p>
+            <button id="sign-out" class="secondary-button" type="button" hidden>Sign Out</button>
             <p id="storage-message" role="status" hidden></p>
+        </section>
+        <section id="levels" class="game-container" aria-labelledby="levels-heading" hidden>
+            <h2 id="levels-heading">Levels</h2>
             <ol class="level-list">
                 {% for label in labels %}
                 <li data-level="{{ loop.index }}">
@@ -35,9 +53,9 @@
                 {% endfor %}
             </ol>
         </section>
-        <section id="history" class="game-container" aria-labelledby="history-heading">
+        <section id="history" class="game-container" aria-labelledby="history-heading" hidden>
             <h2 id="history-heading">Browser History</h2>
-            <p>Best time for each completed level on this browser.</p>
+            <p>Best time for each completed level on the selected demo profile.</p>
             <p id="empty-history">No completed levels yet.</p>
             <ol id="results" class="level-list"></ol>
             <a href="../">Project research</a>

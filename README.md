@@ -1,6 +1,6 @@
 # Family Sudoku
 
-[Play Family Sudoku in your browser](https://mmm286masud.github.io/family-sudoku/play/). The browser edition saves progress on the current device and needs no account. The Flask edition supports accounts and server-side history.
+[Play Family Sudoku in your browser](https://mmm286masud.github.io/family-sudoku/play/). The browser edition uses two temporary demo profiles. Their progress is saved separately on the current browser, and no password is needed. The Flask edition supports accounts and server-side history.
 
 ## Project Overview
 Family Sudoku is a web-based Sudoku puzzle game that replaces traditional numbers with nine different family characters. The goal is to make Sudoku more visually engaging and enjoyable for players of all ages.

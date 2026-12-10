@@ -245,6 +245,12 @@
 
         {% if browser_demo %}
         const levelNumber = {{ level_number }};
+        const boardProfile = sudokuProgress.activeProfile();
+        window.addEventListener("pageshow", () => {
+            if (boardProfile !== sudokuProgress.activeProfile() || !sudokuProgress.canPlay(levelNumber)) {
+                location.replace("index.html");
+            }
+        });
         const savedDraft = sudokuProgress.loadDraft(levelNumber, puzzle);
         let board = savedDraft ? savedDraft.board : puzzle.map(row => [...row]);
         {% else %}
@@ -276,7 +282,9 @@
         const startTime = Date.now(){% if browser_demo %} - (savedDraft?.elapsed || 0){% endif %};
         {% if browser_demo %}
         function saveBoard() {
-            if (!completed) sudokuProgress.saveDraft(levelNumber, board, Date.now() - startTime);
+            if (!completed && boardProfile === sudokuProgress.activeProfile()) {
+                sudokuProgress.saveDraft(levelNumber, board, Date.now() - startTime);
+            }
         }
 
         window.addEventListener("pagehide", saveBoard);
@@ -756,6 +764,10 @@
             try {
 
         {% if browser_demo %}
+        if (boardProfile !== sudokuProgress.activeProfile()) {
+            location.replace("index.html");
+            return;
+        }
         const result = sudokuProgress.finish(
             levelNumber, board, puzzle, Math.floor((Date.now() - startTime) / 1000)
         );

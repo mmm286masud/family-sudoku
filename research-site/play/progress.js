@@ -1,9 +1,29 @@
 const sudokuProgress = (() => {
-    const key = "family-sudoku-browser-v1";
+    const legacyKey = "family-sudoku-browser-v1";
+    const sessionKey = "family-sudoku-demo-profile";
+    const profiles = new Set(["a", "b"]);
+
+    function activeProfile() {
+        try {
+            const profile = sessionStorage.getItem(sessionKey);
+            return profiles.has(profile) ? profile : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function keyFor(profile) {
+        return `family-sudoku-demo-v2-${profile}`;
+    }
 
     function read() {
         try {
-            const state = JSON.parse(localStorage.getItem(key));
+            const profile = activeProfile();
+            if (!profile) return { drafts: {}, results: {} };
+            const saved = localStorage.getItem(keyFor(profile));
+            // Preserve progress from the earlier guest edition under Player A.
+            const fallback = profile === "a" ? localStorage.getItem(legacyKey) : null;
+            const state = JSON.parse(saved ?? fallback);
             return {
                 drafts: state?.drafts || {},
                 results: state?.results || {},
@@ -15,7 +35,9 @@ const sudokuProgress = (() => {
 
     function write(state) {
         try {
-            localStorage.setItem(key, JSON.stringify(state));
+            const profile = activeProfile();
+            if (!profile) return false;
+            localStorage.setItem(keyFor(profile), JSON.stringify(state));
             return true;
         } catch {
             return false;
@@ -23,6 +45,7 @@ const sudokuProgress = (() => {
     }
 
     function canPlay(level) {
+        if (!activeProfile()) return false;
         const { results } = read();
         for (let prior = 1; prior < level; prior++) {
             if (!results[prior]) return false;
@@ -50,6 +73,19 @@ const sudokuProgress = (() => {
     }
 
     return {
+        activeProfile,
+        signIn(profile) {
+            if (!profiles.has(profile)) return false;
+            try {
+                sessionStorage.setItem(sessionKey, profile);
+                return true;
+            } catch {
+                return false;
+            }
+        },
+        signOut() {
+            sessionStorage.removeItem(sessionKey);
+        },
         canPlay,
         results: () => read().results,
         loadDraft(level, puzzle) {
@@ -84,8 +120,8 @@ const sudokuProgress = (() => {
         },
         storageAvailable() {
             try {
-                localStorage.setItem(key + "-check", "1");
-                localStorage.removeItem(key + "-check");
+                localStorage.setItem(sessionKey + "-check", "1");
+                localStorage.removeItem(sessionKey + "-check");
                 return true;
             } catch {
                 return false;
