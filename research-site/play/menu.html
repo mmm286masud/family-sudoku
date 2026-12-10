@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Play Family Sudoku</title>
+    <link rel="stylesheet" href="assets/game.css">
+    <link rel="stylesheet" href="assets/auth.css">
+    <script src="progress.js" defer></script>
+    <script src="menu.js" defer></script>
+</head>
+<body>
+    <main class="main-menu">
+        <div class="main-menu-art">
+            <img src="assets/family-sudoku-title-screen.png" width="1448" height="1086"
+                alt="Family Sudoku: nine family members together in a sunny village.">
+            <a id="start" class="main-menu-start" href="level-1.html"
+                aria-label="Start Family Sudoku"></a>
+        </div>
+        <section class="game-container" aria-labelledby="levels-heading">
+            <h2 id="levels-heading">Levels</h2>
+            <p>Progress and results are saved on this browser. No account is needed.</p>
+            <p id="storage-message" role="status" hidden></p>
+            <ol class="level-list">
+                {% for label in labels %}
+                <li data-level="{{ loop.index }}">
+                    {% if loop.first %}
+                    <a href="level-1.html">Level 1 · {{ label }}</a>
+                    {% else %}
+                    <a href="level-{{ loop.index }}.html" hidden>Level {{ loop.index }} · {{ label }}</a>
+                    <span class="locked">Level {{ loop.index }} · {{ label }} (Locked)</span>
+                    {% endif %}
+                    <span class="result"></span>
+                </li>
+                {% endfor %}
+            </ol>
+        </section>
+        <section id="history" class="game-container" aria-labelledby="history-heading">
+            <h2 id="history-heading">Browser History</h2>
+            <p>Best time for each completed level on this browser.</p>
+            <p id="empty-history">No completed levels yet.</p>
+            <ol id="results" class="level-list"></ol>
+            <a href="../">Project research</a>
+        </section>
+    </main>
+</body>
+</html>

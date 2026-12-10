@@ -1,0 +1,95 @@
+const sudokuProgress = (() => {
+    const key = "family-sudoku-browser-v1";
+
+    function read() {
+        try {
+            const state = JSON.parse(localStorage.getItem(key));
+            return {
+                drafts: state?.drafts || {},
+                results: state?.results || {},
+            };
+        } catch {
+            return { drafts: {}, results: {} };
+        }
+    }
+
+    function write(state) {
+        try {
+            localStorage.setItem(key, JSON.stringify(state));
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    function canPlay(level) {
+        const { results } = read();
+        for (let prior = 1; prior < level; prior++) {
+            if (!results[prior]) return false;
+        }
+        return true;
+    }
+
+    function matchesClues(board, puzzle) {
+        return Array.isArray(board) && board.length === 9 &&
+            board.every((row, r) => Array.isArray(row) && row.length === 9 &&
+                row.every((value, c) => Number.isInteger(value) && value >= 0 &&
+                    value <= 9 && (!puzzle[r][c] || value === puzzle[r][c])));
+    }
+
+    function solved(board, puzzle) {
+        if (!matchesClues(board, puzzle) || board.some(row => row.includes(0))) return false;
+        for (let i = 0; i < 9; i++) {
+            const column = board.map(row => row[i]);
+            const top = Math.floor(i / 3) * 3;
+            const left = (i % 3) * 3;
+            const box = board.slice(top, top + 3).flatMap(row => row.slice(left, left + 3));
+            if ([board[i], column, box].some(group => new Set(group).size !== 9)) return false;
+        }
+        return true;
+    }
+
+    return {
+        canPlay,
+        results: () => read().results,
+        loadDraft(level, puzzle) {
+            const draft = read().drafts[level];
+            if (!draft || !matchesClues(draft.board, puzzle) ||
+                !Number.isFinite(draft.elapsed) || draft.elapsed < 0) return null;
+            return draft;
+        },
+        saveDraft(level, board, elapsed) {
+            const state = read();
+            state.drafts[level] = { board, elapsed };
+            return write(state);
+        },
+        finish(level, board, puzzle, seconds) {
+            if (!canPlay(level)) {
+                return { success: false, message: "Complete the earlier levels first." };
+            }
+            if (!solved(board, puzzle)) {
+                return { success: false, message: "The puzzle is not solved correctly." };
+            }
+
+            const state = read();
+            const best = state.results[level];
+            if (!best || seconds < best.seconds) {
+                state.results[level] = { seconds };
+            }
+            delete state.drafts[level];
+            if (!write(state)) {
+                return { success: false, message: "The solution is correct, but this browser blocked saving progress." };
+            }
+            return { success: true, message: "Level complete! Your result is saved in this browser." };
+        },
+        storageAvailable() {
+            try {
+                localStorage.setItem(key + "-check", "1");
+                localStorage.removeItem(key + "-check");
+                return true;
+            } catch {
+                return false;
+            }
+        }
+    };
+})();

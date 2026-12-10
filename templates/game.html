@@ -4,11 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% if not browser_demo %}
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {% endif %}
 
     <title>Family Sudoku</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+    {% if browser_demo %}
+    <script src="progress.js"></script>
+    <script>
+        if (!sudokuProgress.canPlay({{ level_number }})) location.replace("index.html");
+    </script>
+    {% endif %}
 </head>
 
 <body class="gameplay-page">
@@ -194,11 +202,11 @@
                 <nav class="history-navigation">
 
                     <a class="back-link" href="{{ url_for('dashboard') }}">
-                        Dashboard
+                        {{ "Main Menu" if browser_demo else "Dashboard" }}
                     </a>
 
                     <a class="back-link" href="{{ url_for('history') }}">
-                        My Game History
+                        {{ "Browser History" if browser_demo else "My Game History" }}
                     </a>
 
                 </nav>
@@ -235,7 +243,13 @@
             9: "family-dog"
         };
 
+        {% if browser_demo %}
+        const levelNumber = {{ level_number }};
+        const savedDraft = sudokuProgress.loadDraft(levelNumber, puzzle);
+        let board = savedDraft ? savedDraft.board : puzzle.map(row => [...row]);
+        {% else %}
         let board = puzzle.map(row => [...row]);
+        {% endif %}
 
         let selectedCell = null;
         let completed = false;
@@ -259,7 +273,14 @@
 
         // Game timer
 
-        const startTime = Date.now();
+        const startTime = Date.now(){% if browser_demo %} - (savedDraft?.elapsed || 0){% endif %};
+        {% if browser_demo %}
+        function saveBoard() {
+            if (!completed) sudokuProgress.saveDraft(levelNumber, board, Date.now() - startTime);
+        }
+
+        window.addEventListener("pagehide", saveBoard);
+        {% endif %}
 
         const timer = setInterval(() => {
 
@@ -683,6 +704,7 @@
             message.textContent = "";
 
             updateProgress();
+            {% if browser_demo %}saveBoard();{% endif %}
 
         }
 
@@ -694,6 +716,7 @@
             if (completed || checking) return;
 
             board = puzzle.map(row => [...row]);
+            {% if browser_demo %}saveBoard();{% endif %}
 
             renderBoard();
 
@@ -732,6 +755,12 @@
 
             try {
 
+        {% if browser_demo %}
+        const result = sudokuProgress.finish(
+            levelNumber, board, puzzle, Math.floor((Date.now() - startTime) / 1000)
+        );
+        const accepted = result.success;
+        {% else %}
                 const response = await fetch(
                     {{ url_for('check_solution') | tojson }},
         {
@@ -780,9 +809,11 @@
 
         const result = await response.json();
 
+        const accepted = response.ok && result.success;
+        {% endif %}
         message.textContent = result.message;
 
-        if (response.ok && result.success) {
+        if (accepted) {
 
             completed = true;
 
@@ -1089,9 +1120,10 @@
 
         renderBoard();
 
+        {% if not browser_demo %}
         loadAnimations();
-
         requestAnimationFrame(animateSprites);
+        {% endif %}
 
     </script>
 
