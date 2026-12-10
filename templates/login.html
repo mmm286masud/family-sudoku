@@ -67,7 +67,7 @@
 
             Don't have an account?
 
-            <a href="{{ url_for('register') }}">
+            <a href="{{ url_for('register', next='play' if request.args.get('next') == 'play' else None) }}">
                 Create Account
             </a>
 

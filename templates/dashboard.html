@@ -28,7 +28,7 @@
         <div class="history-navigation">
 
             <a href="{{ url_for('play') }}">
-                Play Family Sudoku
+                Continue Playing
             </a>
 
             <a href="{{ url_for('history') }}">
@@ -40,6 +40,25 @@
             </a>
 
         </div>
+
+        <section aria-labelledby="level-heading">
+            <h3 id="level-heading">Levels</h3>
+            <ol class="level-list">
+                {% for level in levels %}
+                <li>
+                    {% set label = 'Tutorial' if loop.first else level.difficulty %}
+                    {% if loop.index <= unlocked_level %}
+                    <a href="{{ url_for('play', level=loop.index) }}">Level {{ loop.index }} · {{ label }}</a>
+                    {% else %}
+                    <span>Level {{ loop.index }} · {{ label }} (Locked)</span>
+                    {% endif %}
+                    {% if level.puzzle_id in completed_levels %}
+                    <span>(Completed)</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ol>
+        </section>
 
         <form method="POST" action="{{ url_for('logout') }}" class="controls">
 

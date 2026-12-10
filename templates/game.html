@@ -2,225 +2,218 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Play Family Sudoku</title>
+    <title>Family Sudoku</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
-
 </head>
 
-<body>
+<body class="gameplay-page">
 
     <main class="game-container gameplay-container">
 
-        <h1>Family Sudoku</h1>
+        <!-- Title -->
 
-        <div class="game-info">
+        <header class="game-header">
 
-            <span>Difficulty: {{ difficulty }}</span>
+            <div class="title-banner">
+                <span class="title-decoration">🌿</span>
+                <h1>Family Sudoku</h1>
+                <span class="title-decoration">🌿</span>
+            </div>
 
-            <span>
-                Time: <strong id="timer">00:00</strong>
-            </span>
+            <div class="subtitle-banner">
+                ♥ A Family Puzzle Adventure ♥
+            </div>
 
-        </div>
-
-        <p class="interaction-hint">
-
-            Click a cell and select a character,
-            or drag a character directly onto the board.
-
-        </p>
+        </header>
 
         <div class="game-layout">
+            <div class="game-info">
 
-            <!-- Left Character Panel -->
-
-            <aside class="character-panel left-panel">
-
-                {% for number in range(1, 6) %}
-
-                <button type="button" class="character" data-character="{{ number }}"
-                    onclick="placeCharacter({{ number }})" aria-label="{{ character_names[number] }}"
-                    title="{{ character_names[number] }}">
-
-                    <span class="sprite" aria-hidden="true"></span>
-
-                    <span class="character-name">
-                        {{ character_names[number] }}
-                    </span>
-
-                    <span class="key-number">
-                        {{ number }}
-                    </span>
-
-                </button>
-
-                {% endfor %}
-
-            </aside>
-
-
-            <!-- Sudoku Board -->
-
-            <div id="board" aria-label="Sudoku board">
-
-                {% for row in range(9) %}
-
-                {% for col in range(9) %}
-
-                <button type="button" class="cell {% if puzzle[row][col] != 0 %}fixed{% endif %}" data-row="{{ row }}"
-                    data-col="{{ col }}"
-                    aria-label="Row {{ row + 1 }}, Column {{ col + 1 }}, {{ character_names[puzzle[row][col]] }}">
-
-                    <span class="sprite" aria-hidden="true"></span>
-
-                </button>
-
-                {% endfor %}
-
-                {% endfor %}
-
-            </div>
-
-
-            <!-- Right Character Panel -->
-
-            <aside class="character-panel right-panel">
-
-                {% for number in range(6, 10) %}
-
-                <button type="button" class="character" data-character="{{ number }}"
-                    onclick="placeCharacter({{ number }})" aria-label="{{ character_names[number] }}"
-                    title="{{ character_names[number] }}">
-
-                    <span class="sprite" aria-hidden="true"></span>
-
-                    <span class="character-name">
-                        {{ character_names[number] }}
-                    </span>
-
-                    <span class="key-number">
-                        {{ number }}
-                    </span>
-
-                </button>
-
-                {% endfor %}
-
-            </aside>
-
-        </div>
-
-
-        <!-- Game Controls -->
-
-        <div class="controls">
-
-            <button type="button" onclick="placeCharacter(0)">
-
-                Erase
-
-            </button>
-
-            <button type="button" onclick="resetBoard()">
-
-                Reset
-
-            </button>
-
-            <button type="button" id="check-button" onclick="checkSolution()">
-
-                Check Solution
-
-            </button>
-
-        </div>
-
-        <p id="message" role="status"></p>
-
-
-        <!-- Keyboard Instructions -->
-
-        <div class="keyboard-guide">
-
-            <h3>Keyboard Controls</h3>
-
-            <div class="keyboard-layout">
-
-                <div class="keyboard-group">
-
-                    <div class="key-row">
-                        <kbd>W</kbd>
-                    </div>
-
-                    <div class="key-row">
-                        <kbd>A</kbd>
-                        <kbd>S</kbd>
-                        <kbd>D</kbd>
-                    </div>
-
+                <div class="info-item">
+                    <span class="info-label">Level {{ level_number }} of {{ level_count }}</span>
+                    <strong>{{ difficulty }}</strong>
                 </div>
 
-                <span>or</span>
+                <div class="info-item">
+                    <span class="info-label">Time</span>
+                    <strong id="timer">00:00</strong>
+                </div>
 
-                <div class="keyboard-group">
-
-                    <div class="key-row">
-                        <kbd>↑</kbd>
-                    </div>
-
-                    <div class="key-row">
-                        <kbd>←</kbd>
-                        <kbd>↓</kbd>
-                        <kbd>→</kbd>
-                    </div>
-
+                <div class="info-item">
+                    <span class="info-label">Progress</span>
+                    <strong id="progress">0 / 81</strong>
                 </div>
 
             </div>
 
-            <p>1–9: Place a family character</p>
+            <section class="family-picker">
 
-            <p>Backspace / Delete: Erase character</p>
+                <h2 class="section-banner">
+                    🌿 The 9 Family Characters 🌿
+                </h2>
 
-            <p>Mouse: Click-to-place or drag-and-drop</p>
+                <div id="character-picker">
 
-        </div>
+                    {% for number in range(1, 10) %}
 
+                    <button type="button" class="character portrait-choice" data-character="{{ number }}"
+                        aria-label="Highlight {{ character_names[number] }} on the board"
+                        title="{{ character_names[number] }}">
 
-        <!-- Navigation -->
+                        <span class="sprite" aria-hidden="true"></span>
 
-        <div class="history-navigation">
+                        <span class="character-name">
+                            {{ character_names[number] }}
+                        </span>
 
-            <a class="back-link" href="{{ url_for('dashboard') }}">
+                        <span class="key-number">
+                            {{ number }}
+                        </span>
 
-                Back to Dashboard
+                    </button>
 
-            </a>
+                    {% endfor %}
 
-            <a class="back-link" href="{{ url_for('history') }}">
+                </div>
 
-                My Game History
+            </section>
 
-            </a>
+            <section class="board-section">
 
+                <div class="board-frame">
+
+                    <div id="board" aria-label="Sudoku board">
+
+                        {% for row in range(9) %}
+                        {% for col in range(9) %}
+
+                        <button type="button" class="cell {% if puzzle[row][col] != 0 %}fixed{% endif %}"
+                            data-row="{{ row }}" data-col="{{ col }}"
+                            aria-label="Row {{ row + 1 }}, Column {{ col + 1 }}, {{ character_names[puzzle[row][col]] }}">
+
+                            <span class="sprite" aria-hidden="true"></span>
+                            <span class="cell-number" aria-hidden="true"></span>
+
+                        </button>
+
+                        {% endfor %}
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <aside class="game-tools" aria-label="Game controls">
+                <div class="controls">
+
+                    <button type="button" onclick="placeCharacter(0)">
+                        Erase
+                    </button>
+
+                    <button type="button" onclick="resetBoard()">
+                        Reset Board
+                    </button>
+
+                    <button type="button" id="check-button" onclick="checkSolution()">
+                        Check Solution
+                    </button>
+
+                </div>
+
+                <label class="number-preference">
+                    <input id="show-numbers" type="checkbox" checked>
+                    Show numbers
+                </label>
+
+                <p id="message" role="status" aria-live="polite"></p>
+                {% if level_number < level_count %}
+                <a id="next-level" class="back-link"
+                    href="{{ url_for('play', level=level_number + 1) }}" hidden>Next Level</a>
+                {% endif %}
+
+                <p class="interaction-hint">
+                    Drag a character onto the board, or select a cell and press 1–9.
+                    Click a side portrait to highlight its matches.
+                </p>
+
+                <!-- Keyboard Controls -->
+
+                <details class="keyboard-guide">
+
+                    <summary>Keyboard Controls</summary>
+
+                    <div class="keyboard-layout">
+
+                        <div class="keyboard-group">
+
+                            <div class="key-row">
+                                <kbd>W</kbd>
+                            </div>
+
+                            <div class="key-row">
+                                <kbd>A</kbd>
+                                <kbd>S</kbd>
+                                <kbd>D</kbd>
+                            </div>
+
+                        </div>
+
+                        <span>or</span>
+
+                        <div class="keyboard-group">
+
+                            <div class="key-row">
+                                <kbd>↑</kbd>
+                            </div>
+
+                            <div class="key-row">
+                                <kbd>←</kbd>
+                                <kbd>↓</kbd>
+                                <kbd>→</kbd>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <p>1–9: Place a family character</p>
+                    <p>Backspace / Delete: Erase character</p>
+                    <p>Mouse: Drag a portrait onto a cell</p>
+
+                </details>
+
+                <!-- Navigation -->
+
+                <nav class="history-navigation">
+
+                    <a class="back-link" href="{{ url_for('dashboard') }}">
+                        Dashboard
+                    </a>
+
+                    <a class="back-link" href="{{ url_for('history') }}">
+                        My Game History
+                    </a>
+
+                </nav>
+
+                <footer class="game-footer">
+                    ♥ Family Sudoku ♥
+                </footer>
+            </aside>
         </div>
 
     </main>
 
-
     <script>
 
-        // -----------------------------------------
-        // Game Configuration
-        // -----------------------------------------
+        // Game configuration
 
         const puzzle = {{ puzzle | tojson }};
 
@@ -231,7 +224,6 @@
             {{ url_for('static', filename = 'sprites/') | tojson }};
 
         const characterKeys = {
-
             1: "grandpa",
             2: "grandma",
             3: "dad",
@@ -241,18 +233,15 @@
             7: "little-brother",
             8: "baby",
             9: "family-dog"
-
         };
 
         let board = puzzle.map(row => [...row]);
 
         let selectedCell = null;
-
         let completed = false;
-
         let checking = false;
-
         let animationData = null;
+        let draggedCharacter = null;
 
         const cells =
             document.querySelectorAll(".cell");
@@ -268,9 +257,7 @@
         );
 
 
-        // -----------------------------------------
-        // Game Timer
-        // -----------------------------------------
+        // Game timer
 
         const startTime = Date.now();
 
@@ -283,7 +270,6 @@
             const minutes = Math.floor(seconds / 60);
 
             document.getElementById("timer").textContent =
-
                 String(minutes).padStart(2, "0") +
                 ":" +
                 String(seconds % 60).padStart(2, "0");
@@ -291,9 +277,40 @@
         }, 1000);
 
 
-        // -----------------------------------------
-        // Character Rendering
-        // -----------------------------------------
+        // Progress indicator
+
+        function updateProgress() {
+
+            const filled = board.flat().filter(
+                number => number !== 0
+            ).length;
+
+            document.getElementById("progress").textContent =
+                `${filled} / 81`;
+
+        }
+
+
+        const boardElement = document.getElementById("board");
+        const showNumbers = document.getElementById("show-numbers");
+
+        showNumbers.addEventListener("change", () => {
+            boardElement.classList.toggle("hide-numbers", !showNumbers.checked);
+        });
+
+        function highlightCharacter(number) {
+            cells.forEach(cell => {
+                cell.classList.toggle("character-match", number !== 0 &&
+                    Number(cell.dataset.value) === number);
+            });
+
+            characterButtons.forEach(button => {
+                button.classList.toggle("character-match",
+                    Number(button.dataset.character) === number);
+            });
+        }
+
+        // Character rendering
 
         function setSprite(element, number) {
 
@@ -302,19 +319,21 @@
 
             sprite.dataset.character = number;
 
-            const isBoardCell =
-                element.classList.contains("cell");
+            if (element.classList.contains("cell")) {
+                element.dataset.value = number;
+                element.querySelector(".cell-number").textContent = number || "";
+            }
+
+            const isPortrait =
+                element.classList.contains("cell") ||
+                element.classList.contains("portrait-choice");
 
             sprite.dataset.portrait =
-                isBoardCell ? "true" : "false";
-
-
-            // Empty Sudoku cell
+                isPortrait ? "true" : "false";
 
             if (number === 0) {
 
                 sprite.style.backgroundImage = "none";
-
                 sprite.style.backgroundPosition = "center";
 
                 return;
@@ -323,32 +342,21 @@
 
             const key = characterKeys[number];
 
-
-            // Head-only portraits inside the board
-
-            if (isBoardCell) {
+            if (isPortrait) {
 
                 sprite.style.backgroundImage =
                     `url("${spriteFolder}portraits/${key}.png")`;
 
                 sprite.style.backgroundSize = "contain";
-
                 sprite.style.backgroundPosition = "center";
-
                 sprite.style.backgroundRepeat = "no-repeat";
 
-            }
-
-
-            // Full-body animated characters outside the board
-
-            else {
+            } else {
 
                 sprite.style.backgroundImage =
                     `url("${spriteFolder}${key}-idle.png")`;
 
                 sprite.style.backgroundSize = "400% 300%";
-
                 sprite.style.backgroundPosition = "0% 0%";
 
                 sprite.dataset.offset =
@@ -359,18 +367,14 @@
         }
 
 
-        // -----------------------------------------
-        // Display Animation Frame
-        // -----------------------------------------
+        // Display sprite animation frame
 
         function displayFrame(sprite, frame) {
 
             const column = frame % 4;
-
             const row = Math.floor(frame / 4);
 
             const x = column / 3 * 100;
-
             const y = row / 2 * 100;
 
             sprite.style.backgroundPosition =
@@ -379,9 +383,7 @@
         }
 
 
-        // -----------------------------------------
-        // Load Animation Timing Data
-        // -----------------------------------------
+        // Load animation timing
 
         async function loadAnimations() {
 
@@ -401,9 +403,7 @@
 
                 animationData = await response.json();
 
-            }
-
-            catch (error) {
+            } catch (error) {
 
                 console.error(
                     "Unable to load animation timings.",
@@ -415,18 +415,13 @@
         }
 
 
-        // -----------------------------------------
-        // Calculate Current Animation Frame
-        // -----------------------------------------
+        // Calculate animation frame
 
         function getAnimationFrame(timeline, elapsed) {
 
             const duration = timeline.reduce(
-
                 (total, item) => total + item[1],
-
                 0
-
             );
 
             if (duration <= 0) return 0;
@@ -436,13 +431,10 @@
             for (const item of timeline) {
 
                 const frame = item[0];
-
                 const holdTime = item[1];
 
                 if (position < holdTime) {
-
                     return frame;
-
                 }
 
                 position -= holdTime;
@@ -454,9 +446,7 @@
         }
 
 
-        // -----------------------------------------
-        // Animate Full-Body Characters Only
-        // -----------------------------------------
+        // Animate full-body characters
 
         function animateSprites(timestamp) {
 
@@ -474,15 +464,12 @@
                     if (!number) return;
 
                     if (sprite.dataset.portrait === "true") {
-
                         return;
-
                     }
 
                     if (reducedMotion.matches) {
 
                         displayFrame(sprite, 0);
-
                         return;
 
                     }
@@ -499,11 +486,8 @@
                     );
 
                     const frame = getAnimationFrame(
-
                         animation.preview_timeline,
-
                         timestamp + offset
-
                     );
 
                     displayFrame(sprite, frame);
@@ -517,46 +501,43 @@
         }
 
 
-        // -----------------------------------------
-        // Render Sudoku Board
-        // -----------------------------------------
+        // Render Sudoku board
 
         function renderBoard() {
 
             cells.forEach(cell => {
 
                 const row = Number(cell.dataset.row);
-
                 const col = Number(cell.dataset.col);
 
                 const number = board[row][col];
 
                 setSprite(cell, number);
 
+                cell.classList.toggle(
+                    "filled",
+                    number !== 0
+                );
+
                 cell.setAttribute(
-
                     "aria-label",
-
                     `Row ${row + 1}, Column ${col + 1}, ` +
-
                     characterNames[number] +
-
                     (
                         puzzle[row][col] !== 0
                             ? ", fixed clue"
                             : ""
                     )
-
                 );
 
             });
 
+            updateProgress();
+
         }
 
 
-        // -----------------------------------------
-        // Initialize Full-Body Character Buttons
-        // -----------------------------------------
+        // Initialize character buttons
 
         characterButtons.forEach(button => {
 
@@ -569,9 +550,7 @@
         });
 
 
-        // -----------------------------------------
-        // Select a Sudoku Cell
-        // -----------------------------------------
+        // Select a Sudoku cell
 
         function selectCell(cell) {
 
@@ -580,19 +559,44 @@
             cells.forEach(item => {
 
                 item.classList.remove("selected");
+                item.classList.remove("related");
 
             });
 
             selectedCell = cell;
 
+            const selectedRow = Number(cell.dataset.row);
+            const selectedCol = Number(cell.dataset.col);
+
+            cells.forEach(item => {
+
+                const row = Number(item.dataset.row);
+                const col = Number(item.dataset.col);
+
+                const sameRow = row === selectedRow;
+                const sameCol = col === selectedCol;
+
+                const sameBlock =
+                    Math.floor(row / 3) ===
+                    Math.floor(selectedRow / 3) &&
+                    Math.floor(col / 3) ===
+                    Math.floor(selectedCol / 3);
+
+                if (sameRow || sameCol || sameBlock) {
+
+                    item.classList.add("related");
+
+                }
+
+            });
+
             cell.classList.add("selected");
+            highlightCharacter(Number(cell.dataset.value));
 
         }
 
 
-        // -----------------------------------------
-        // Cell Click and Focus Events
-        // -----------------------------------------
+        // Cell events
 
         cells.forEach(cell => {
 
@@ -615,23 +619,22 @@
         });
 
 
-        // -----------------------------------------
-        // Place a Character
-        // -----------------------------------------
+        // Place a family character
 
         function placeCharacter(number) {
 
             if (completed || checking) return;
 
-            if (!Number.isInteger(number) ||
+            if (
+                !Number.isInteger(number) ||
                 number < 0 ||
-                number > 9) {
-
+                number > 9
+            ) {
                 return;
-
             }
 
             if (!selectedCell) {
+
 
                 message.textContent =
                     "Select a cell first.";
@@ -650,9 +653,6 @@
                 selectedCell.dataset.col
             );
 
-
-            // Protect the original Sudoku clues
-
             if (puzzle[row][col] !== 0) {
 
                 message.textContent =
@@ -664,34 +664,30 @@
 
             }
 
-
-            // Update board data
-
             board[row][col] = number;
 
-
-            // Display the character's head portrait
-
             setSprite(selectedCell, number);
+            highlightCharacter(number);
+
+            selectedCell.classList.toggle(
+                "filled",
+                number !== 0
+            );
 
             selectedCell.setAttribute(
-
                 "aria-label",
-
                 `Row ${row + 1}, Column ${col + 1}, ` +
-
                 characterNames[number]
-
             );
 
             message.textContent = "";
 
+            updateProgress();
+
         }
 
 
-        // -----------------------------------------
-        // Reset Sudoku Board
-        // -----------------------------------------
+        // Reset board
 
         function resetBoard() {
 
@@ -704,21 +700,20 @@
             cells.forEach(cell => {
 
                 cell.classList.remove("selected");
-
+                cell.classList.remove("related");
                 cell.classList.remove("drag-over");
 
             });
 
             selectedCell = null;
+            highlightCharacter(0);
 
             message.textContent = "";
 
         }
 
 
-        // -----------------------------------------
-        // Validate and Save Completed Game
-        // -----------------------------------------
+        // Validate and save completed puzzle
 
         async function checkSolution() {
 
@@ -728,7 +723,6 @@
                 document.getElementById("check-button");
 
             checking = true;
-
             button.disabled = true;
 
             message.textContent =
@@ -739,36 +733,25 @@
             try {
 
                 const response = await fetch(
-
                     {{ url_for('check_solution') | tojson }},
-
         {
-
             method: "POST",
 
                 headers: {
-
                 "Content-Type": "application/json",
 
                     "X-CSRFToken":
                 document.querySelector(
                     'meta[name="csrf-token"]'
                 ).content
-
             },
 
             body: JSON.stringify({
-
-                board: board
-
+                board: board,
+                attempt_id: {{ attempt_id | tojson }}
             })
-
         }
-
                 );
-
-
-        // Expired or missing session
 
         if (response.status === 401) {
 
@@ -780,9 +763,6 @@
             return;
 
         }
-
-
-        // Handle non-JSON errors, including CSRF errors
 
         const contentType =
             response.headers.get("content-type") || "";
@@ -802,23 +782,27 @@
 
         message.textContent = result.message;
 
-
-        // Correct solution saved successfully
-
         if (response.ok && result.success) {
 
             completed = true;
 
             clearInterval(timer);
+            highlightCharacter(0);
 
             message.style.color = "#485937";
 
             button.textContent = "Completed!";
+            const nextLevel = document.getElementById("next-level");
+            if (nextLevel) nextLevel.hidden = false;
+
+            document.querySelector(
+                ".board-frame"
+            ).classList.add("victory");
 
             cells.forEach(cell => {
 
                 cell.classList.remove("selected");
-
+                cell.classList.remove("related");
                 cell.classList.remove("drag-over");
 
             });
@@ -829,17 +813,13 @@
 
             });
 
-        }
-
-        else {
+        } else {
 
             message.style.color = "#a33d32";
 
         }
 
-            }
-
-            catch (error) {
+            } catch (error) {
 
             message.textContent =
                 "Unable to check the solution. Please try again.";
@@ -848,12 +828,9 @@
 
             console.error(error);
 
-        }
-
-        finally {
+        } finally {
 
             checking = false;
-
             button.disabled = completed;
 
         }
@@ -861,28 +838,27 @@
         }
 
 
-        // -----------------------------------------
-        // WASD and Arrow Key Controls
-        // -----------------------------------------
+        // Keyboard controls
 
         document.addEventListener("keydown", event => {
 
             if (completed || checking) return;
 
-            if (event.ctrlKey ||
+            if (
+                event.ctrlKey ||
                 event.altKey ||
-                event.metaKey) {
-
+                event.metaKey
+            ) {
                 return;
-
             }
 
-            if (event.target.matches(
-                "input, textarea, select"
-            ) || event.target.isContentEditable) {
-
+            if (
+                event.target.matches(
+                    "input, textarea, select"
+                ) ||
+                event.target.isContentEditable
+            ) {
                 return;
-
             }
 
             const key = event.key.toLowerCase();
@@ -890,19 +866,15 @@
             const movement = {
 
                 "w": [-1, 0],
-
                 "arrowup": [-1, 0],
 
                 "s": [1, 0],
-
                 "arrowdown": [1, 0],
 
                 "a": [0, -1],
-
                 "arrowleft": [0, -1],
 
                 "d": [0, 1],
-
                 "arrowright": [0, 1]
 
             };
@@ -914,32 +886,25 @@
                 /^[1-9]$/.test(key);
 
             const isErase =
-
                 key === "backspace" ||
-
                 key === "delete";
 
-
-            // Ignore unrelated keys
-
-            if (!isMovement &&
+            if (
+                !isMovement &&
                 !isNumber &&
-                !isErase) {
-
+                !isErase
+            ) {
                 return;
-
             }
 
             event.preventDefault();
 
-
-            // Automatically select the first empty clue
-
             if (!selectedCell) {
 
-                const firstEmpty = document.querySelector(
-                    ".cell:not(.fixed)"
-                );
+                const firstEmpty =
+                    document.querySelector(
+                        ".cell:not(.fixed)"
+                    );
 
                 selectCell(firstEmpty || cells[0]);
 
@@ -947,30 +912,19 @@
 
             }
 
-
-            // Number keys place characters
-
             if (isNumber) {
 
                 placeCharacter(Number(key));
-
                 return;
 
             }
-
-
-            // Backspace and Delete erase characters
 
             if (isErase) {
 
                 placeCharacter(0);
-
                 return;
 
             }
-
-
-            // Move the selected cell
 
             let row = Number(
                 selectedCell.dataset.row
@@ -981,21 +935,17 @@
             );
 
             row += movement[key][0];
-
             col += movement[key][1];
 
-
-            // Keep movement inside the board
-
-            if (row >= 0 &&
+            if (
+                row >= 0 &&
                 row < 9 &&
                 col >= 0 &&
-                col < 9) {
+                col < 9
+            ) {
 
                 const nextCell = document.querySelector(
-
                     `.cell[data-row="${row}"][data-col="${col}"]`
-
                 );
 
                 selectCell(nextCell);
@@ -1007,25 +957,21 @@
         });
 
 
-        // -----------------------------------------
-        // Drag-and-Drop Character Selection
-        // -----------------------------------------
-
-        let draggedCharacter = null;
+        // Drag-and-drop controls
 
         characterButtons.forEach(button => {
 
+            button.addEventListener("click", () => {
+                highlightCharacter(Number(button.dataset.character));
+            });
+
             button.draggable = true;
-
-
-            // Start dragging
 
             button.addEventListener("dragstart", event => {
 
                 if (completed || checking) {
 
                     event.preventDefault();
-
                     return;
 
                 }
@@ -1035,22 +981,15 @@
                 );
 
                 event.dataTransfer.setData(
-
                     "text/plain",
-
                     String(draggedCharacter)
-
                 );
 
-                event.dataTransfer.effectAllowed =
-                    "copy";
+                event.dataTransfer.effectAllowed = "copy";
 
                 button.classList.add("dragging");
 
             });
-
-
-            // Finish dragging
 
             button.addEventListener("dragend", () => {
 
@@ -1069,14 +1008,9 @@
         });
 
 
-        // -----------------------------------------
-        // Sudoku Cell Drop Events
-        // -----------------------------------------
+        // Drop events
 
         cells.forEach(cell => {
-
-
-            // Highlight the target cell
 
             cell.addEventListener("dragover", event => {
 
@@ -1100,17 +1034,11 @@
 
             });
 
-
-            // Remove highlight when leaving
-
             cell.addEventListener("dragleave", () => {
 
                 cell.classList.remove("drag-over");
 
             });
-
-
-            // Drop a character into a cell
 
             cell.addEventListener("drop", event => {
 
@@ -1121,9 +1049,6 @@
                 if (completed || checking) return;
 
                 if (draggedCharacter === null) return;
-
-
-                // Protect original clues
 
                 if (cell.classList.contains("fixed")) {
 
@@ -1137,18 +1062,16 @@
                 }
 
                 const number = Number(
-
                     event.dataTransfer.getData("text/plain")
-
                 );
 
-                if (!Number.isInteger(number) ||
+                if (
+                    !Number.isInteger(number) ||
                     number < 1 ||
                     number > 9 ||
-                    number !== draggedCharacter) {
-
+                    number !== draggedCharacter
+                ) {
                     return;
-
                 }
 
                 selectCell(cell);
@@ -1162,9 +1085,7 @@
         });
 
 
-        // -----------------------------------------
-        // Start Family Sudoku
-        // -----------------------------------------
+        // Start game
 
         renderBoard();
 

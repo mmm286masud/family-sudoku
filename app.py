@@ -8,6 +8,7 @@ from datetime import timedelta
 
 from flask import (
     Flask,
+    abort,
     render_template,
     request,
     redirect,
@@ -27,9 +28,7 @@ from werkzeug.security import (
 from database import init_db, get_db
 
 from game import (
-    PUZZLE,
-    PUZZLE_ID,
-    DIFFICULTY,
+    LEVELS,
     CHARACTERS,
     CHARACTER_NAMES,
     validate_solution
@@ -61,6 +60,8 @@ def home():
 @app.route("/register", methods=["GET", "POST"])
 def register():
 
+    play_next = request.args.get("next") == "play"
+
     if request.method == "POST":
 
         email = request.form.get("email", "").strip().lower()
@@ -69,15 +70,15 @@ def register():
 
         if not email or "@" not in email or len(email) > 254:
             flash("Please enter a valid email address.")
-            return redirect(url_for("register"))
+            return redirect(url_for("register", next="play" if play_next else None))
 
         if not display_name or len(display_name) > 50:
             flash("Please enter a valid display name.")
-            return redirect(url_for("register"))
+            return redirect(url_for("register", next="play" if play_next else None))
 
         if len(password) < 8 or len(password) > 128:
             flash("Password must contain 8 to 128 characters.")
-            return redirect(url_for("register"))
+            return redirect(url_for("register", next="play" if play_next else None))
 
         password_hash = generate_password_hash(password)
 
@@ -96,20 +97,22 @@ def register():
         except sqlite3.IntegrityError:
 
             flash("Unable to register with this email.")
-            return redirect(url_for("register"))
+            return redirect(url_for("register", next="play" if play_next else None))
 
         finally:
 
             connection.close()
 
         flash("Account created successfully.")
-        return redirect(url_for("login"))
+        return redirect(url_for("login", next="play" if play_next else None))
 
     return render_template("register.html")
 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+
+    play_next = request.args.get("next") == "play"
 
     if request.method == "POST":
 
@@ -129,7 +132,7 @@ def login():
         ):
 
             flash("Incorrect email or password.")
-            return redirect(url_for("login"))
+            return redirect(url_for("login", next="play" if play_next else None))
 
         session.clear()
 
@@ -137,9 +140,28 @@ def login():
         session["display_name"] = user["display_name"]
         session.permanent = True
 
-        return redirect(url_for("dashboard"))
+        return redirect(url_for("play" if play_next else "dashboard"))
 
     return render_template("login.html")
+
+
+def level_progress(user_id):
+    connection = get_db()
+    try:
+        rows = connection.execute("""
+            SELECT DISTINCT puzzle_id FROM game_results
+            WHERE user_id = ? AND result = 'Completed'
+        """, (user_id,)).fetchall()
+    finally:
+        connection.close()
+
+    completed = {row["puzzle_id"] for row in rows}
+    unlocked = next(
+        (number for number, level in enumerate(LEVELS, 1)
+         if level.puzzle_id not in completed),
+        len(LEVELS)
+    )
+    return completed, unlocked
 
 
 @app.route("/dashboard")
@@ -150,7 +172,13 @@ def dashboard():
         flash("Please sign in first.")
         return redirect(url_for("login"))
 
-    return render_template("dashboard.html")
+    completed, unlocked = level_progress(session["user_id"])
+    return render_template(
+        "dashboard.html",
+        levels=LEVELS,
+        completed_levels=completed,
+        unlocked_level=unlocked
+    )
 
 
 @app.route("/play")
@@ -161,15 +189,29 @@ def play():
         flash("Please sign in first.")
         return redirect(url_for("login"))
 
+    _, unlocked = level_progress(session["user_id"])
+    level_number = request.args.get("level", default=unlocked, type=int)
+    if "level" in request.args and request.args.get("level", type=int) is None:
+        abort(404)
+    if not 1 <= level_number <= len(LEVELS):
+        abort(404)
+    if level_number > unlocked:
+        return redirect(url_for("play", level=unlocked))
+
+    level = LEVELS[level_number - 1]
+    session["game_level"] = level_number
     session["game_started_at"] = time.time()
     session["game_request_id"] = secrets.token_hex(16)
 
     return render_template(
         "game.html",
-        puzzle=PUZZLE,
+        puzzle=level.puzzle,
         characters=CHARACTERS,
         character_names=CHARACTER_NAMES,
-        difficulty=DIFFICULTY
+        difficulty="Tutorial" if level_number == 1 else level.difficulty,
+        level_number=level_number,
+        level_count=len(LEVELS),
+        attempt_id=session["game_request_id"]
     )
 
 
@@ -192,23 +234,27 @@ def check_solution():
             "message": "Invalid request."
         }), 400
 
-    board = data.get("board")
-
-    if not validate_solution(board):
-
-        return jsonify({
-            "success": False,
-            "message": "The puzzle is not solved correctly."
-        }), 400
-
     started_at = session.get("game_started_at")
     request_id = session.get("game_request_id")
+    level_number = session.get("game_level", 1)
 
     if started_at is None or request_id is None:
-
         return jsonify({
             "success": False,
             "message": "Start a new game first."
+        }), 400
+
+    if data.get("attempt_id", request_id) != request_id:
+        return jsonify({
+            "success": False,
+            "message": "This board is no longer active. Reopen it from the dashboard."
+        }), 409
+
+    level = LEVELS[level_number - 1]
+    if not validate_solution(data.get("board"), level.puzzle):
+        return jsonify({
+            "success": False,
+            "message": "The puzzle is not solved correctly."
         }), 400
 
     completion_time = max(
@@ -233,8 +279,8 @@ def check_solution():
             ON CONFLICT(user_id, request_id) DO NOTHING
         """, (
             session["user_id"],
-            PUZZLE_ID,
-            DIFFICULTY,
+            level.puzzle_id,
+            level.difficulty,
             completion_time,
             "Completed",
             request_id
@@ -257,7 +303,11 @@ def check_solution():
 
     return jsonify({
         "success": True,
-        "message": "Congratulations! Your game result has been saved!"
+        "message": (
+            f"Congratulations! You completed all {len(LEVELS)} levels."
+            if level_number == len(LEVELS)
+            else "Level complete! Your result has been saved."
+        )
     })
 
 

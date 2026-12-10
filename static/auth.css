@@ -270,3 +270,42 @@ footer {
         display: none;
     }
 }
+/* Main menu artwork and its Start link */
+.main-menu {
+    width: min(100%, 1100px);
+    margin-inline: auto;
+}
+
+.main-menu-art {
+    position: relative;
+}
+
+.main-menu-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.main-menu-start {
+    position: absolute;
+    left: 30.4%;
+    top: 86.2%;
+    width: 38.4%;
+    height: 11.7%;
+    border-radius: 18% / 42%;
+    cursor: pointer;
+}
+
+.main-menu-start:hover {
+    background: rgb(255 239 171 / 18%);
+}
+
+.main-menu-start:focus-visible {
+    outline: 3px solid #fff1af;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px #4b271a;
+}
+
+.main-menu-navigation {
+    margin-top: 16px;
+}
