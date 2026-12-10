@@ -18,7 +18,7 @@ def demo_url(endpoint, *, filename=None, level=None):
     if endpoint == "play":
         return f"level-{level}.html"
     if endpoint == "dashboard":
-        return "index.html"
+        return "index.html#dashboard"
     if endpoint == "history":
         return "index.html#history"
     raise ValueError(f"Unsupported browser edition endpoint: {endpoint}")
@@ -29,7 +29,7 @@ def build(destination):
     play = destination / "play"
     assets = play / "assets"
     assets.mkdir(exist_ok=True)
-    for name in ("game.css", "auth.css", "family-sudoku-title-screen.png"):
+    for name in ("game.css", "auth.css", "history.css", "family-sudoku-title-screen.png"):
         copy2(ROOT / "static" / name, assets / name)
     copytree(ROOT / "static/sprites/portraits", assets / "sprites/portraits",
              dirs_exist_ok=True)

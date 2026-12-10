@@ -19,7 +19,7 @@ const sudokuProgress = (() => {
     function read() {
         try {
             const profile = activeProfile();
-            if (!profile) return { drafts: {}, results: {} };
+            if (!profile) return { drafts: {}, results: {}, records: [], name: "" };
             const saved = localStorage.getItem(keyFor(profile));
             // Preserve progress from the earlier guest edition under Player A.
             const fallback = profile === "a" ? localStorage.getItem(legacyKey) : null;
@@ -27,9 +27,13 @@ const sudokuProgress = (() => {
             return {
                 drafts: state?.drafts || {},
                 results: state?.results || {},
+                records: Array.isArray(state?.records) ? state.records :
+                    Object.entries(state?.results || {}).map(([level, { seconds }]) =>
+                        ({ level: Number(level), seconds, date: null })),
+                name: typeof state?.name === "string" ? state.name : "",
             };
         } catch {
-            return { drafts: {}, results: {} };
+            return { drafts: {}, results: {}, records: [], name: "" };
         }
     }
 
@@ -88,6 +92,16 @@ const sudokuProgress = (() => {
         },
         canPlay,
         results: () => read().results,
+        records: () => read().records,
+        displayName() {
+            const profile = activeProfile();
+            return profile ? (read().name || `Player ${profile.toUpperCase()}`) : "";
+        },
+        updateName(name) {
+            const clean = name.trim();
+            if (!clean || clean.length > 40) return false;
+            return write({ ...read(), name: clean });
+        },
         loadDraft(level, puzzle) {
             const draft = read().drafts[level];
             if (!draft || !matchesClues(draft.board, puzzle) ||
@@ -112,6 +126,7 @@ const sudokuProgress = (() => {
             if (!best || seconds < best.seconds) {
                 state.results[level] = { seconds };
             }
+            state.records.unshift({ level, seconds, date: new Date().toISOString() });
             delete state.drafts[level];
             if (!write(state)) {
                 return { success: false, message: "The solution is correct, but this browser blocked saving progress." };

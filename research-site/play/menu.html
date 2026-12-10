@@ -6,6 +6,7 @@
     <title>Play Family Sudoku</title>
     <link rel="stylesheet" href="assets/game.css">
     <link rel="stylesheet" href="assets/auth.css">
+    <link rel="stylesheet" href="assets/history.css">
     <script src="progress.js" defer></script>
     <script src="menu.js" defer></script>
     <style>
@@ -37,7 +38,15 @@
             <button id="sign-out" class="secondary-button" type="button" hidden>Sign Out</button>
             <p id="storage-message" role="status" hidden></p>
         </section>
-        <section id="levels" class="game-container" aria-labelledby="levels-heading" hidden>
+        <section id="dashboard" class="game-container" aria-labelledby="dashboard-heading" hidden>
+            <h2 id="dashboard-heading">Dashboard</h2>
+            <p id="welcome"></p>
+            <div class="history-navigation">
+                <a id="continue-playing" href="level-1.html">Continue Playing</a>
+                <a href="#history">My Game History</a>
+                <a href="#settings">Account Settings</a>
+            </div>
+            <h3>Levels</h3>
             <h2 id="levels-heading">Levels</h2>
             <ol class="level-list">
                 {% for label in labels %}
@@ -54,12 +63,32 @@
             </ol>
         </section>
         <section id="history" class="game-container" aria-labelledby="history-heading" hidden>
-            <h2 id="history-heading">Browser History</h2>
-            <p>Best time for each completed level on the selected demo profile.</p>
-            <p id="empty-history">No completed levels yet.</p>
-            <ol id="results" class="level-list"></ol>
-            <a href="../">Project research</a>
+            <h2 id="history-heading">My Game History</h2>
+            <div class="statistics">
+                <div class="stat-card"><h3>Completed Games</h3><strong id="game-count">0</strong></div>
+                <div class="stat-card best-time"><h3>Best Time</h3><strong id="best-time">--:--</strong></div>
+            </div>
+            <p id="empty-history">No completed games yet.</p>
+            <div id="history-table" class="table-container" hidden>
+                <table>
+                    <thead><tr><th>Difficulty</th><th>Time</th><th>Result</th><th>Date (UTC)</th></tr></thead>
+                    <tbody id="results"></tbody>
+                </table>
+            </div>
+            <div class="history-navigation"><a href="#dashboard">Back to Dashboard</a></div>
         </section>
+        <section id="settings" class="game-container" aria-labelledby="settings-heading" hidden>
+            <h2 id="settings-heading">Account Settings</h2>
+            <p>Change this demo profile’s display name on this browser.</p>
+            <form id="settings-form" class="auth-form">
+                <label for="display-name">Display name</label>
+                <input id="display-name" name="display-name" maxlength="40" required>
+                <button class="primary-button" type="submit">Save Changes</button>
+            </form>
+            <p id="settings-message" role="status"></p>
+            <div class="history-navigation"><a href="#dashboard">Back to Dashboard</a></div>
+        </section>
+        <p class="main-menu-navigation"><a href="../">Project research</a></p>
     </main>
 </body>
 </html>

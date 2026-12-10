@@ -1,6 +1,6 @@
 # Family Sudoku
 
-[Play Family Sudoku in your browser](https://mmm286masud.github.io/family-sudoku/play/). The browser edition uses two temporary demo profiles. Their progress is saved separately on the current browser, and no password is needed. The Flask edition supports accounts and server-side history.
+[Play Family Sudoku in your browser](https://mmm286masud.github.io/family-sudoku/play/). The browser edition uses two temporary demo profiles. Each profile has a dashboard, editable display name, saved board, and game records with difficulty, completion time, result, and UTC date. These demo profiles run on the current browser without passwords. The Flask edition supports accounts and server-side history.
 
 ## Project Overview
 Family Sudoku is a web-based Sudoku puzzle game that replaces traditional numbers with nine different family characters. The goal is to make Sudoku more visually engaging and enjoyable for players of all ages.
@@ -74,7 +74,7 @@ A classmate playtested Family Sudoku and reported that several portraits were ha
 
 ### Run the game locally
 
-Requires Python 3.12 and Git. The Flask game runs locally. GitHub Pages hosts the research site.
+Requires Python 3.12 and Git. The Flask game runs locally. GitHub Pages hosts the research site and the [browser demo](https://mmm286masud.github.io/family-sudoku/play/).
 
 ```powershell
 git clone https://github.com/mmm286masud/family-sudoku.git
