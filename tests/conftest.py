@@ -2,9 +2,6 @@
 import pytest
 import database
 
-from app import app
-
-
 @pytest.fixture
 def client(tmp_path, monkeypatch):
 
@@ -13,6 +10,9 @@ def client(tmp_path, monkeypatch):
         "DATABASE",
         tmp_path / "test.db"
     )
+
+    # Import after redirecting init_db(), which runs during app startup.
+    from app import app
 
     database.init_db()
 

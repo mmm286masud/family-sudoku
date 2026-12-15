@@ -71,7 +71,7 @@
 
             Already have an account?
 
-            <a href="{{ url_for('login', next='play' if request.args.get('next') == 'play' else None) }}">
+            <a href="{{ url_for('login', next=game_next) }}">
                 Sign In
             </a>
 

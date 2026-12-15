@@ -26,6 +26,7 @@ from werkzeug.security import (
 )
 
 from database import init_db, get_db
+from kazudoku import kazudoku
 
 from game import (
     LEVELS,
@@ -48,8 +49,14 @@ app.config["SESSION_COOKIE_SECURE"] = (
 )
 
 csrf = CSRFProtect(app)
+app.register_blueprint(kazudoku)
 
 init_db()
+
+
+def requested_game():
+    destination = request.args.get("next")
+    return destination if destination in {"play", "kazudoku"} else None
 
 
 @app.route("/")
@@ -60,7 +67,7 @@ def home():
 @app.route("/register", methods=["GET", "POST"])
 def register():
 
-    play_next = request.args.get("next") == "play"
+    game_next = requested_game()
 
     if request.method == "POST":
 
@@ -70,15 +77,15 @@ def register():
 
         if not email or "@" not in email or len(email) > 254:
             flash("Please enter a valid email address.")
-            return redirect(url_for("register", next="play" if play_next else None))
+            return redirect(url_for("register", next=game_next))
 
         if not display_name or len(display_name) > 50:
             flash("Please enter a valid display name.")
-            return redirect(url_for("register", next="play" if play_next else None))
+            return redirect(url_for("register", next=game_next))
 
         if len(password) < 8 or len(password) > 128:
             flash("Password must contain 8 to 128 characters.")
-            return redirect(url_for("register", next="play" if play_next else None))
+            return redirect(url_for("register", next=game_next))
 
         password_hash = generate_password_hash(password)
 
@@ -97,22 +104,22 @@ def register():
         except sqlite3.IntegrityError:
 
             flash("Unable to register with this email.")
-            return redirect(url_for("register", next="play" if play_next else None))
+            return redirect(url_for("register", next=game_next))
 
         finally:
 
             connection.close()
 
         flash("Account created successfully.")
-        return redirect(url_for("login", next="play" if play_next else None))
+        return redirect(url_for("login", next=game_next))
 
-    return render_template("register.html")
+    return render_template("register.html", game_next=game_next)
 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
-    play_next = request.args.get("next") == "play"
+    game_next = requested_game()
 
     if request.method == "POST":
 
@@ -132,7 +139,7 @@ def login():
         ):
 
             flash("Incorrect email or password.")
-            return redirect(url_for("login", next="play" if play_next else None))
+            return redirect(url_for("login", next=game_next))
 
         session.clear()
 
@@ -140,9 +147,10 @@ def login():
         session["display_name"] = user["display_name"]
         session.permanent = True
 
-        return redirect(url_for("play" if play_next else "dashboard"))
+        target = {"play": "play", "kazudoku": "kazudoku.play"}.get(game_next, "dashboard")
+        return redirect(url_for(target))
 
-    return render_template("login.html")
+    return render_template("login.html", game_next=game_next)
 
 
 def level_progress(user_id):
@@ -530,6 +538,8 @@ def logout():
 
     flash("You have been signed out.")
 
+    if requested_game() == "kazudoku":
+        return redirect(url_for("kazudoku.play"))
     return redirect(url_for("login"))
 
 
