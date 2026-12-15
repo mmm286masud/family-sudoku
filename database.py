@@ -42,5 +42,28 @@ def init_db():
         )
     """)
 
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS kazudoku_saves (
+            user_id INTEGER NOT NULL REFERENCES users(id),
+            level_id TEXT NOT NULL,
+            level_version INTEGER NOT NULL,
+            save_version INTEGER NOT NULL,
+            placements TEXT NOT NULL,
+            revision INTEGER NOT NULL,
+            updated_at TEXT NOT NULL DEFAULT (STRFTIME('%Y-%m-%dT%H:%M:%fZ', 'now')),
+            PRIMARY KEY (user_id, level_id, level_version)
+        )
+    """)
+
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS kazudoku_completions (
+            user_id INTEGER NOT NULL REFERENCES users(id),
+            level_id TEXT NOT NULL,
+            level_version INTEGER NOT NULL,
+            completed_at TEXT NOT NULL DEFAULT (STRFTIME('%Y-%m-%dT%H:%M:%fZ', 'now')),
+            PRIMARY KEY (user_id, level_id, level_version)
+        )
+    """)
+
     connection.commit()
     connection.close()

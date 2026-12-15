@@ -38,6 +38,10 @@ def build(destination):
         loader=FileSystemLoader([ROOT / "templates", play]),
         autoescape=select_autoescape(),
     )
+    kazudoku_page = destination / "kazudoku" / "index.html"
+    if kazudoku_page.is_file():
+        html = env.from_string(kazudoku_page.read_text(encoding="utf-8")).render()
+        kazudoku_page.write_text(html, encoding="utf-8")
     env.globals["url_for"] = demo_url
     game = env.get_template("game.html")
     menu = env.get_template("menu.html")

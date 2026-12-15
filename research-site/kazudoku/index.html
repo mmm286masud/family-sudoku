@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kazudoku | First Family Gathering</title>
+    <link rel="stylesheet" href="./tutorial.css">
+    {% if kazudoku_account %}
+    <script type="application/json" id="kazudoku-account">{{ kazudoku_account | tojson }}</script>
+    <meta name="kazudoku-portraits" content="{{ portrait_base }}">
+    {% endif %}
+    <script type="module" src="./tutorial.mjs"></script>
+</head>
+<body>
+    <main class="layout">
+        <header class="intro">
+            <div class="wordmark">
+                <img src="./art/sprig.png" alt="" width="80" height="64">
+                <h1>Kazudoku</h1>
+                <img src="./art/sprig.png" alt="" width="80" height="64">
+            </div>
+            <p class="tagline">A Family Logic Puzzle</p>
+        </header>
+        {% if kazudoku_account %}
+        <aside class="account-bar" aria-label="Kazudoku account">
+            {% if kazudoku_account.signedIn %}
+            <p class="save-status" role="status" aria-atomic="true">Loading saved progress…</p>
+            <a href="{{ kazudoku_account.dashboard }}">Account dashboard</a>
+            <form method="post" action="{{ kazudoku_account.logout }}">
+                <input type="hidden" name="csrf_token" value="{{ kazudoku_account.csrfToken }}">
+                <button type="submit">Sign out</button>
+            </form>
+            {% else %}
+            <p>Playing as a guest</p>
+            <a href="{{ kazudoku_account.login }}">Sign in to save progress</a>
+            <a href="{{ kazudoku_account.register }}">Create an account</a>
+            {% endif %}
+        </aside>
+        {% endif %}
+        <noscript><p>Enable JavaScript to play Kazudoku.</p></noscript>
+        <div class="game" hidden>
+            <section class="panel level-panel" aria-labelledby="level-title">
+                <div class="level-heading">
+                    <p class="level-count"></p>
+                    <h2 id="level-title" tabindex="-1">First Family Gathering</h2>
+                </div>
+                <nav class="level-nav" aria-label="Puzzle levels">
+                    <ol class="level-list"></ol>
+                </nav>
+            </section>
+            <section class="seating" aria-labelledby="board-title">
+                <h3 id="board-title">Seats</h3>
+                <p class="instruction" id="board-help">Drag a character or select one, then choose an empty seat. Use arrow keys to move focus and Escape to clear your selection.</p>
+                <div class="board" aria-label="Seating board" aria-describedby="board-help" role="group"></div>
+            </section>
+            <section class="panel tray-panel" aria-labelledby="tray-title">
+                <h3 id="tray-title">Character tray</h3>
+                <div class="tray" role="group" aria-labelledby="tray-title"></div>
+                <p class="tray-empty" hidden>Everyone is seated.</p>
+                <button class="return" type="button" hidden>Return to tray</button>
+            </section>
+            <section class="panel clues" aria-labelledby="clues-title">
+                <h3 id="clues-title">Clues</h3>
+                <ol class="clue-list"></ol>
+                <p class="rule">Neighbors share an edge. Locked characters stay in place.</p>
+            </section>
+            <section class="controls" aria-label="Puzzle controls">
+                <div class="actions">
+                    <button class="undo" type="button" disabled>Undo</button>
+                    <button class="hint" type="button">Hint</button>
+                    <button class="reset" type="button">Reset</button>
+                    <button class="check" type="button">Check Solution</button>
+                    <button class="next" type="button" hidden>Next Level</button>
+                </div>
+                <p class="feedback" role="status" aria-atomic="true"></p>
+            </section>
+        </div>
+        {% if kazudoku_account and kazudoku_account.signedIn %}
+        <details class="panel history-panel">
+            <summary>Completion history</summary>
+            <p class="history-empty">No completed Kazudoku levels yet.</p>
+            <ul class="history-list"></ul>
+        </details>
+        {% endif %}
+        <div class="room-art" aria-hidden="true">
+            <img src="./art/cat.png" alt="" width="144" height="88">
+            <img src="./art/plant.png" alt="" width="88" height="100">
+        </div>
+    </main>
+</body>
+</html>
