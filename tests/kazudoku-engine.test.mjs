@@ -1,8 +1,11 @@
+import furnitureLevels from "./fixtures/kazudoku-furniture-levels.json" with { type: "json" };
+import golden from "./fixtures/kazudoku-furniture-golden.json" with { type: "json" };
 import assert from "node:assert/strict";
 import test from "node:test";
 
 import { createPuzzle } from "../research-site/kazudoku/engine.mjs";
 import { levels } from "../research-site/kazudoku/levels.mjs";
+import { planHint } from "../research-site/kazudoku/hints.mjs";
 import { evaluateClue } from "../research-site/kazudoku/clues.mjs";
 
 const [tutorial] = levels;
@@ -20,12 +23,13 @@ const solutions = [
 ];
 
 for (const [index, level] of levels.entries()) {
-    const expected = solutions[index];
+    const expected = solutions[index] ?? golden[level.id]?.solution;
     test(level.title + " has exactly one solution", () => {
         const puzzle = createPuzzle(level);
         const result = puzzle.solve();
         assert.equal(result.status, "unique");
-        assert.deepEqual(result.solutions, [expected]);
+        assert.equal(result.solutions.length, 1);
+        if (expected) assert.deepEqual(result.solutions, [expected]);
         assert.equal(puzzle.check(result.solutions[0]).status, "solved");
         console.log(level.title + ": " + result.visited + " search nodes");
     });
@@ -111,4 +115,79 @@ test("solver distinguishes ambiguity, impossibility, and search exhaustion", () 
     assert.deepEqual(puzzle.solve({ ...tutorial.fixed, mom: [0, 1] }).solutions, [expectedTutorial]);
     assert.throws(() => puzzle.solve({ mom: [0, 1] }), /Invalid starting placements/);
     assert.throws(() => puzzle.solve(undefined, { maxNodes: -1 }), RangeError);
+});
+
+for (const level of furnitureLevels) {
+    test(level.title + " matches golden clue states and has one solution", () => {
+        const puzzle = createPuzzle(level);
+        const expected = golden[level.id];
+        for (const { placements, ...result } of expected.boards) {
+            assert.deepEqual(puzzle.check(placements), result);
+            if (result.status === "invalid") assert.throws(() => puzzle.solve(placements), /Invalid starting/);
+        }
+        const solved = puzzle.solve();
+        assert.equal(solved.status, "unique");
+        assert.deepEqual(solved.solutions, [expected.solution]);
+        assert.equal(puzzle.solve(undefined, { maxNodes: 1 }).status, "unknown");
+        const wrong = expected.boards.find(board => board.status === "conflict");
+        assert.equal(puzzle.solve(wrong.placements).status, "impossible");
+        console.log(level.title + ": " + solved.visited + " search nodes");
+    });
+}
+
+test("the blocker solver detects ambiguity when a distinguishing clue is removed", () => {
+    const pillar = structuredClone(furnitureLevels[1]);
+    pillar.clues = pillar.clues.filter(clue => clue.type !== "right_of");
+    const result = createPuzzle(pillar).solve();
+    assert.equal(result.status, "multiple");
+    assert.equal(result.solutions.length, 2);
+});
+
+
+test("hint plan points to a real clue, rules out a seat, and suggests a legal placement", () => {
+    const puzzle = createPuzzle(tutorial);
+    const placements = puzzle.initialState();
+    const hint = planHint(tutorial, puzzle, placements);
+    assert.deepEqual(hint, {
+        kind: "steps", character: "mom", clueIndex: 0, excluded: [1, 1],
+        exclusionClueIndex: 0, tile: [0, 1],
+    });
+    assert.deepEqual(placements, tutorial.fixed);
+    assert.equal(planHint(tutorial, puzzle, placements, "son").character, "son");
+});
+
+test("hint plan uses a fixed furniture clue and only suggests seats", () => {
+    const level = furnitureLevels[0];
+    const puzzle = createPuzzle(level);
+    const placements = puzzle.initialState();
+    const hint = planHint(level, puzzle, placements, "dad");
+    assert.equal(hint.character, "dad");
+    assert.equal(level.clues[hint.clueIndex].b.id, "bookshelf");
+    assert.equal(puzzle.place(placements, hint.character, hint.tile).ok, true);
+    assert.notDeepEqual(hint.tile, level.objects[0].at);
+});
+
+test("hint plan handles conflicting, impossible, complete, invalid and exhausted boards", () => {
+    const puzzle = createPuzzle(tutorial);
+    const placements = puzzle.initialState();
+    assert.deepEqual(planHint(tutorial, puzzle, { ...placements, mom: [1, 1] }), {
+        kind: "conflict", clueIndex: 0,
+    });
+    assert.deepEqual(planHint(tutorial, puzzle, { ...placements, son: [0, 1] }), { kind: "impossible" });
+    assert.deepEqual(planHint(tutorial, puzzle, expectedTutorial), { kind: "solved" });
+    assert.deepEqual(planHint(tutorial, puzzle, { ...placements, mom: [1, 0] }), { kind: "invalid" });
+    assert.deepEqual(planHint(tutorial, puzzle, placements, undefined, { maxNodes: 0 }), { kind: "unknown" });
+});
+
+test("hint on an ambiguous development level offers a compatible seat without claiming another is impossible", () => {
+    const level = { ...tutorial, clues: [] };
+    const puzzle = createPuzzle(level);
+    const original = puzzle.initialState();
+    const hint = planHint(level, puzzle, original, "son");
+    assert.equal(hint.kind, "steps");
+    assert.equal(hint.clueIndex, undefined);
+    assert.equal(hint.excluded, undefined);
+    const move = puzzle.place(original, "son", hint.tile);
+    assert.ok(move.ok);
+    assert.equal(puzzle.solve(move.state).status, "unique");
 });

@@ -78,7 +78,7 @@ noscript { color: var(--cream); }
 .game {
     display: grid;
     grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.08fr) minmax(15rem, 1.12fr);
-    grid-template-areas: "levels seating clues" "tray seating clues" "tray controls clues";
+    grid-template-areas: "tray seating clues" "levels seating ." "levels controls .";
     grid-template-rows: auto 1fr auto;
     align-items: start;
     gap: clamp(0.75rem, 2vw, 1.5rem);
@@ -165,15 +165,59 @@ button:not(:disabled):active { transform: translateY(1px); }
     font-size: 0.88rem;
 }
 
-.board {
+.board-frame {
     --tile-size: clamp(3.15rem, 8.6vw, 7.05rem);
-    display: grid;
-    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-    grid-auto-rows: 1fr;
     width: min(100%, calc(var(--cols) * var(--tile-size) + (var(--cols) - 1) * var(--tile-gap)));
     margin-inline: auto;
+    container-type: inline-size;
+}
+
+.board {
+    --cell-size: calc((100cqw - (var(--cols) - 1) * var(--tile-gap)) / var(--cols));
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: var(--cell-size);
     gap: var(--tile-gap);
 }
+
+.seat-count {
+    margin: -0.4rem 0 0.65rem;
+    font-size: 0.81rem;
+    font-weight: 750;
+    color: #ffe0ad;
+}
+
+.board-cell { min-width: 0; min-height: 0; aspect-ratio: 1; }
+
+.obstacle {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    justify-items: center;
+    align-items: center;
+    padding: 0.15rem;
+    color: #3e2316;
+    border: 2px solid #b37b44;
+    border-radius: 0.45rem;
+    background: linear-gradient(145deg, #ffe7af, #e8b675);
+    box-shadow: inset 0 0 0 2px #fff0c18c, 0 3px #381e16;
+    line-height: 1.13;
+}
+.obstacle-blocker {
+    color: #fff9ed;
+    background: linear-gradient(145deg, #55545a, #35363b);
+    border-color: #aaa19d;
+    box-shadow: inset 0 0 0 2px #faf1e126, 0 3px #381e16;
+}
+.obstacle img {
+    width: 87%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+.obstacle-label { font-size: clamp(0.58rem, 1.4vw, 0.84rem); font-weight: 800; }
+.obstacle-state { font-size: clamp(0.53rem, 1.2vw, 0.68rem); }
 
 .seat, .portrait {
     display: grid;
@@ -294,7 +338,7 @@ button:not(:disabled):active { transform: translateY(1px); }
 
 .room-art {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: end;
     gap: 1rem;
     margin-top: 0.7rem;
@@ -308,20 +352,20 @@ button:not(:disabled):active { transform: translateY(1px); }
 @media (max-width: 61rem) {
     .game {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-areas: "levels seating" "tray seating" "clues controls";
+        grid-template-areas: "tray seating" "clues seating" "levels controls";
         grid-template-rows: auto auto auto;
     }
-    .board { --tile-size: 6.25rem; }
+    .board-frame { --tile-size: 6.25rem; }
 }
 
 @media (max-width: 37.5rem) {
     .game {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "levels" "seating" "tray" "clues" "controls";
+        grid-template-areas: "tray" "seating" "clues" "controls" "levels";
     }
     .level-list { grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); }
     .level-button { height: 100%; }
-    .board { --tile-size: 5.6rem; }
+    .board-frame { --tile-size: 5.6rem; }
     .portrait .family-image { width: 2.55rem; }
     .seat:disabled { gap: 0; }
     .seat:disabled .family-image { width: 55%; }
@@ -376,3 +420,118 @@ button:not(:disabled):active { transform: translateY(1px); }
 .history-list { list-style: none; padding: 0; margin: 0; }
 .history-list li { display: flex; gap: 0.25rem 1rem; flex-wrap: wrap; margin-top: 0.4rem; }
 .history-list time { color: #63472f; }
+
+
+.welcome {
+    width: min(36rem, 100%);
+    margin-inline: auto;
+}
+
+.welcome h2 { font: 800 clamp(1.6rem, 4vw, 2.35rem)/1.15 Georgia, serif; margin: 0; }
+.welcome p { margin: 0.45rem 0; }
+.campaign-progress { color: #694223; font-weight: 800; }
+.welcome-actions, .win-actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+.welcome-actions { margin-block: 0.85rem; }
+.welcome-actions button, .win-actions button, .home-button { padding-inline: 0.75rem; }
+.welcome .play, .win-actions .next {
+    background: linear-gradient(#3d7c4f, var(--green));
+    color: #fff7e8;
+    border-color: #143922;
+    box-shadow: inset 0 1px #90bb7f, 0 2px #163921;
+}
+.welcome .play:hover, .win-actions .next:hover { background: #2a613d; }
+.welcome details { border-top: 1px solid #bd8b59; padding: 0.55rem 0; }
+.welcome summary { cursor: pointer; font-weight: 800; }
+.welcome details :is(ol, ul) { margin-top: 0.45rem; }
+.how-to-play ul { margin-bottom: 0; padding-left: 1.3rem; }
+.how-to-play li + li { margin-top: 0.32rem; }
+.home-button { width: 100%; margin-top: 0.7rem; font-size: 0.84rem; }
+.level-tip {
+    max-width: 29rem;
+    margin: 0.5rem auto 0.75rem;
+    color: #fff1cf;
+    font-size: 0.82rem;
+}
+.level-tip + .seat-count { margin-top: 0; }
+.win-actions { justify-content: center; padding-top: 0.65rem; }
+.win-actions button:focus-visible { outline-color: #ffecab; }
+
+.level-chapters { display: grid; gap: 0.4rem; }
+.level-chapter {
+    background: #ffe9bb;
+    border: 1px solid #c48f5b;
+    border-radius: 0.55rem;
+    padding: 0.3rem 0.42rem;
+}
+.level-chapter > summary { cursor: pointer; font-size: 0.87rem; font-weight: 800; padding: 0.2rem 0.1rem; }
+.level-chapter[open] > summary { margin-bottom: 0.25rem; }
+.chapter-range { float: right; color: #704827; font-size: 0.78rem; }
+.welcome .level-chapter { border: 1px solid #c48f5b; padding: 0.3rem 0.42rem; }
+.welcome .level-chapter .level-list { margin: 0; }
+
+.clue-list li[data-hint-clue] {
+    background: #f8cf81;
+    border-radius: 0.3rem 0.3rem 0 0;
+}
+
+.clue-status[data-status] {
+    width: fit-content;
+    margin-top: 0.22rem;
+    padding: 0.05rem 0.38rem;
+    border: 1px solid currentColor;
+    border-radius: 0.3rem;
+}
+
+.skip-level { font-size: 0.83rem; }
+
+.sound-toggle {
+    margin-top: 0.65rem;
+    padding-inline: 0.85rem;
+    font-size: 0.84rem;
+}
+
+.sound-toggle::after {
+    content: "";
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-inline-start: 0.55em;
+    vertical-align: 0.02em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+
+.sound-toggle[aria-pressed="true"]::after { background: currentColor; }
+
+.sound-toggle[aria-pressed="true"] {
+    color: #173c2a;
+    background: #e0eccb;
+    border-color: #789258;
+}
+
+.portrait:not([aria-pressed="true"]) {
+    background: linear-gradient(155deg, #fff0c5, #f6cf8e);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .feedback.celebrate { animation: settle-feedback 320ms ease-out; }
+
+    @keyframes settle-feedback {
+        from { transform: translateY(0.2rem); }
+        to { transform: translateY(0); }
+    }
+}
+
+.startup, .progress-info { margin-block: 1rem; }
+.startup p, .progress-info p { margin: 0 0 0.55rem; }
+.progress-info p { margin: 0.5rem 0 0; }
+.progress-info summary { cursor: pointer; }
+.welcome summary, .level-chapter > summary, .history-panel summary, .progress-info summary {
+    min-block-size: 1.5rem;
+}
+.account-bar a { display: inline-flex; align-items: center; min-block-size: 1.5rem; }
+#tray-title:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    button:not(:disabled):active { transform: none; }
+}

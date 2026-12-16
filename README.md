@@ -1,34 +1,42 @@
 # Family Sudoku
 
+[Play Kazudoku](https://mmm286masud.github.io/family-sudoku/kazudoku/)
+
 [Play Family Sudoku in your browser](https://mmm286masud.github.io/family-sudoku/play/). The browser edition uses two temporary demo profiles. Each profile has a dashboard, editable display name, saved board, and game records with difficulty, completion time, result, and UTC date. These demo profiles run on the current browser without passwords. The Flask edition supports accounts and server-side history.
 
 ## Kazudoku
 
-Kazudoku is a separate, five-level family logic puzzle in this repository. Place each family member once on an irregular board and satisfy the seating clues. Seats that share a horizontal or vertical edge are neighbors. Locked characters stay in place, and some puzzles finish with empty seats.
+Kazudoku is a separate, 30-level family logic puzzle in this repository. Place each family member once on an irregular board and satisfy the seating clues. Seats that share a horizontal or vertical edge are neighbors. Locked characters stay in place. Furniture and pillars block tiles, and furniture can also appear in clues.
 
 - Drag a portrait or select it and choose a seat. On touch, tap the portrait and then the seat. Keyboard play uses Tab between controls, arrow keys inside the board and tray, Enter or Space to act, and Escape to clear a selection.
-- Select **Check Solution** to reveal clue feedback and unlock the next level after a correct arrangement. **Undo** reverses a move, and **Hint** suggests and highlights one solver-compatible seat.
-- Open `/kazudoku/` on the Flask server to play as a guest or sign in with a Family Sudoku account on that server. Signed-in moves save automatically. Open **Completion history** to see server-verified first completions. The static Pages edition offers temporary guest play.
+- Select **Check Solution** to reveal clue feedback and unlock the next level after a correct arrangement. **Undo** reverses a move, and **Hint** first points to a clue, then explains an elimination when available, then highlights a compatible seat.
+- The public Pages edition saves guest progress in the current browser. Local Flask development also supports account saves and separately recorded, server-verified Kazudoku completions.
 
 ### Run and test Kazudoku
 
-Follow [Run the game locally](#run-the-game-locally) for the Flask setup, then open [the local Kazudoku page](http://127.0.0.1:5000/kazudoku/). For a static guest preview, run the following from the repository root and open [the guest tutorial](http://127.0.0.1:8000/kazudoku/).
+Follow [Run the game locally](#run-the-game-locally) for the Flask setup, then open [the local Kazudoku page](http://127.0.0.1:5000/kazudoku/). For a static guest preview, use a new or empty output directory and run the following from the repository root and open [the guest tutorial](http://127.0.0.1:8000/kazudoku/).
 
 ```powershell
 python scripts/build_pages.py pages
 python -m http.server 8000 --bind 127.0.0.1 --directory pages
 ```
 
-Run both test suites from the repository root with Python 3.12 and Node.js 22.
+Run the test suites from the repository root with Python 3.12 and Node.js 22 after installing the Python requirements.
 
 ```powershell
 python -m pytest -q
 node --test tests/kazudoku-levels.test.mjs tests/kazudoku-engine.test.mjs
+node scripts/validate_kazudoku.mjs
+npm ci
+npx playwright install chromium firefox webkit
+npm run test:browser
 ```
+
+The browser suite starts a built Pages site under `/family-sudoku/` and a Flask server with a disposable SQLite database. Linux CI installs Playwright system dependencies with `npx playwright install --with-deps chromium firefox webkit`. GitHub Pages publishes the same artifact that passed the browser checks.
 
 The browser engine, level definitions, and interface live in `research-site/kazudoku/`. Flask reads the same versioned level data and checks account completions on the server. SQLite stores Kazudoku boards and completions in their own tables alongside the existing Family Sudoku records.
 
-[Preview and release checklist](docs/kazudoku-release.md) · [Development progress](docs/kazudoku-progress.md)
+[Deployment and rollback](docs/kazudoku-deployment.md) · [Production progress](docs/kazudoku-production-progress.md)
 
 ## Project Overview
 Family Sudoku is a web-based Sudoku puzzle game that replaces traditional numbers with nine different family characters. The goal is to make Sudoku more visually engaging and enjoyable for players of all ages.

@@ -1,66 +1,31 @@
 """Kazudoku's account mode, backed by versioned tables separate from Sudoku."""
 from contextlib import closing
 import json
+import sqlite3
 from pathlib import Path
 
 from flask import (
-    Blueprint, abort, jsonify, make_response, render_template_string,
+    Blueprint, abort, current_app, jsonify, make_response, render_template_string,
     request, send_from_directory, session, url_for,
 )
 from flask_wtf.csrf import generate_csrf
 
 from database import get_db
+from kazudoku_rules import solved, valid_placements, validate_catalog
 
 SITE = Path(__file__).resolve().parent / "research-site" / "kazudoku"
-LEVELS = json.loads((SITE / "levels.json").read_text(encoding="utf-8"))
+LEVELS = validate_catalog(json.loads((SITE / "levels.json").read_text(encoding="utf-8")))
 LEVEL_INDEX = {level["id"]: index for index, level in enumerate(LEVELS)}
 SAVE_VERSION = 1
-DIRECTIONS = {"above": (-1, 0), "below": (1, 0), "left_of": (0, -1), "right_of": (0, 1)}
 
 kazudoku = Blueprint("kazudoku", __name__, url_prefix="/kazudoku")
-
-
-def valid_placements(level, placements):
-    """Accept a partial board, including all fixed pieces, on distinct active tiles."""
-    if not isinstance(placements, dict) or not placements.keys() <= set(level["characters"]):
-        return False
-
-    playable = {tuple(tile) for tile in level["tiles"]}
-    occupied = set()
-    for tile in placements.values():
-        if not isinstance(tile, list) or len(tile) != 2 or any(type(value) is not int for value in tile):
-            return False
-        key = tuple(tile)
-        if key not in playable or key in occupied:
-            return False
-        occupied.add(key)
-    return all(placements.get(character) == tile for character, tile in level["fixed"].items())
-
-
-def satisfies_clue(clue, placements):
-    left = placements[clue["a"]]
-    right = placements[clue["b"]]
-    delta = (left[0] - right[0], left[1] - right[1])
-    adjacent = abs(delta[0]) + abs(delta[1]) == 1
-    if clue["type"] == "adjacent":
-        return adjacent
-    if clue["type"] == "not_adjacent":
-        return not adjacent
-    return delta == DIRECTIONS.get(clue["type"])
-
-
-def solved(level, placements):
-    return (
-        valid_placements(level, placements)
-        and placements.keys() == set(level["characters"])
-        and all(satisfies_clue(clue, placements) for clue in level["clues"])
-    )
 
 
 @kazudoku.route("/index.html")
 @kazudoku.route("/")
 def play():
-    authenticated = "user_id" in session
+    accounts_enabled = current_app.config["KAZUDOKU_ACCOUNTS_ENABLED"]
+    authenticated = accounts_enabled and "user_id" in session
     account = {
         "signedIn": authenticated,
         "login": url_for("login", next="kazudoku"),
@@ -69,13 +34,14 @@ def play():
     if authenticated:
         account.update(
             csrfToken=generate_csrf(),
+            saveScope=session["user_id"],
             progress=url_for(".progress"),
             dashboard=url_for("dashboard"),
             logout=url_for("logout", next="kazudoku"),
         )
     page = render_template_string(
         (SITE / "index.html").read_text(encoding="utf-8"),
-        kazudoku_account=account,
+        kazudoku_account=account if accounts_enabled else None,
         portrait_base=url_for("static", filename="sprites/portraits/"),
     )
     response = make_response(page)
@@ -90,17 +56,62 @@ def asset(filename):
     return send_from_directory(SITE, filename)
 
 
+@kazudoku.before_request
+def restrict_account_api():
+    if request.endpoint in {"kazudoku.progress", "kazudoku.save"}:
+        if not current_app.config["KAZUDOKU_ACCOUNTS_ENABLED"]:
+            return jsonify(error="account-mode-unavailable"), 404
+        origin = request.headers.get("Origin")
+        if request.method == "PUT" and origin is not None and origin != request.host_url.rstrip("/"):
+            return jsonify(error="invalid-origin"), 403
+
+
 @kazudoku.after_request
-def keep_progress_private(response):
+def secure_response(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "same-origin"
+    if request.endpoint == "kazudoku.play":
+        response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
     if request.endpoint in {"kazudoku.progress", "kazudoku.save"}:
         response.headers["Cache-Control"] = "no-store"
     return response
+
+
+@kazudoku.errorhandler(sqlite3.OperationalError)
+def database_unavailable(_error):
+    current_app.logger.warning("Kazudoku progress storage unavailable")
+    response = jsonify(error="temporarily-unavailable")
+    response.headers["Retry-After"] = "5"
+    return response, 503
+
+
+def dashboard_progress(user_id):
+    with closing(get_db()) as connection:
+        completed = {tuple(row) for row in connection.execute("""
+            SELECT level_id, level_version FROM kazudoku_completions WHERE user_id = ?
+        """, (user_id,))}
+    chapters = (
+        ("First gatherings", 0, 7), ("Around the house", 7, 15),
+        ("Family visits", 15, 25), ("Evening together", 25, len(LEVELS)),
+    )
+    return [
+        {
+            "title": title,
+            "total": end - start,
+            "completed": [level["title"] for level in LEVELS[start:end]
+                          if (level["id"], level["levelVersion"]) in completed],
+        }
+        for title, start, end in chapters
+    ]
 
 
 @kazudoku.get("/api/progress")
 def progress():
     user_id = session.get("user_id")
     if user_id is None:
+        return jsonify(error="sign-in-required"), 401
+    scope = request.headers.get("X-Kazudoku-Account")
+    if scope is not None and scope != str(user_id):
         return jsonify(error="sign-in-required"), 401
 
     with closing(get_db()) as connection:
@@ -137,12 +148,14 @@ def save(level_id):
     user_id = session.get("user_id")
     if user_id is None:
         return jsonify(error="sign-in-required"), 401
+    scope = request.headers.get("X-Kazudoku-Account")
+    if scope is not None and scope != str(user_id):
+        return jsonify(error="sign-in-required"), 401
     index = LEVEL_INDEX.get(level_id)
     if index is None:
         return jsonify(error="unknown-level"), 404
     level = LEVELS[index]
 
-    request.max_content_length = 4096
     payload = request.get_json(silent=True)
     if not isinstance(payload, dict) or payload.keys() != {"revision", "levelVersion", "placements", "check"}:
         return jsonify(error="invalid-save"), 400
@@ -159,7 +172,7 @@ def save(level_id):
     placements = payload["placements"]
     with closing(get_db()) as connection, connection:
         connection.execute("BEGIN IMMEDIATE")
-        if index > 0:
+        if index > 0 and level_id != "around-the-corner":
             prior = LEVELS[index - 1]
             unlocked = connection.execute("""
                 SELECT 1 FROM kazudoku_completions

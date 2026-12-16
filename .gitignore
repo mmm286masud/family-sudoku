@@ -230,3 +230,10 @@ __marimo__/
 .env
 __pycache__/
 .pytest_cache/
+
+# Browser test dependencies and reports
+/node_modules/
+/playwright-report/
+/test-results/
+/pages/
+/test-results.xml

@@ -3,23 +3,26 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kazudoku | First Family Gathering</title>
-    <link rel="stylesheet" href="./tutorial.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+    <title>Kazudoku</title>
+    <link rel="icon" href="{{ kazudoku_asset_base | default('./') }}art/sprig.png" type="image/png">
+    <link rel="stylesheet" href="{{ kazudoku_asset_base | default('./') }}tutorial.css">
     {% if kazudoku_account %}
     <script type="application/json" id="kazudoku-account">{{ kazudoku_account | tojson }}</script>
     <meta name="kazudoku-portraits" content="{{ portrait_base }}">
     {% endif %}
-    <script type="module" src="./tutorial.mjs"></script>
+    <script type="module" src="{{ kazudoku_asset_base | default('./') }}start.mjs"></script>
 </head>
 <body>
     <main class="layout">
         <header class="intro">
             <div class="wordmark">
-                <img src="./art/sprig.png" alt="" width="80" height="64">
+                <img src="{{ kazudoku_asset_base | default('./') }}art/sprig.png" alt="" width="80" height="64">
                 <h1>Kazudoku</h1>
-                <img src="./art/sprig.png" alt="" width="80" height="64">
+                <img src="{{ kazudoku_asset_base | default('./') }}art/sprig.png" alt="" width="80" height="64">
             </div>
             <p class="tagline">A Family Logic Puzzle</p>
+            <button class="sound-toggle" type="button" aria-pressed="false" hidden>Sound effects</button>
         </header>
         {% if kazudoku_account %}
         <aside class="account-bar" aria-label="Kazudoku account">
@@ -37,27 +40,56 @@
             {% endif %}
         </aside>
         {% endif %}
+        <aside class="account-bar save-tools" aria-label="Kazudoku progress">
+            <p class="local-save-status" role="status"></p>
+            <button class="clear-guest" type="button" hidden>Clear guest progress</button>
+            <button class="import-guest" type="button" hidden>Copy guest board</button>
+            <button class="retry-save" type="button" hidden>Retry account save</button>
+        </aside>
+        <section class="panel startup" aria-label="Puzzle loading">
+            <p class="startup-message" role="status">Loading puzzles…</p>
+            <form class="startup-retry" action="./">
+                <button type="submit">Reload Kazudoku</button>
+            </form>
+        </section>
         <noscript><p>Enable JavaScript to play Kazudoku.</p></noscript>
+        <section class="panel welcome" aria-labelledby="welcome-title" hidden>
+            <h2 id="welcome-title" tabindex="-1">Gather the family</h2>
+            <p>Use seating clues to find a place for each family member.</p>
+            <p class="campaign-progress"></p>
+            <div class="welcome-actions">
+                <button class="play" type="button">Play tutorial</button>
+                <button class="skip-tutorial" type="button">Skip tutorial</button>
+            </div>
+            <details class="level-picker">
+                <summary>Choose a level</summary>
+                <div class="home-levels"></div>
+            </details>
+            <details class="how-to-play">
+                <summary>How to play</summary>
+                <ul>
+                    <li>Choose a portrait, then choose an empty seat. You can also drag portraits on desktop.</li>
+                    <li>Neighbors share an edge. Locked characters stay in place.</li>
+                    <li>Furniture blocks a tile and can appear in clues. Pillars block a tile. Missing corners have no tile.</li>
+                    <li>Use Check Solution to see which clues fit. Correct boards unlock the next puzzle.</li>
+                </ul>
+            </details>
+        </section>
         <div class="game" hidden>
-            <section class="panel level-panel" aria-labelledby="level-title">
-                <div class="level-heading">
-                    <p class="level-count"></p>
-                    <h2 id="level-title" tabindex="-1">First Family Gathering</h2>
-                </div>
-                <nav class="level-nav" aria-label="Puzzle levels">
-                    <ol class="level-list"></ol>
-                </nav>
+            <section class="panel tray-panel" aria-labelledby="tray-title">
+                <h3 id="tray-title" tabindex="-1" aria-describedby="level-count level-title">Character tray</h3>
+                <div class="tray" role="group" aria-labelledby="tray-title"></div>
+                <p class="tray-empty" hidden>Everyone is seated.</p>
+                <button class="return" type="button" hidden>Return to tray</button>
             </section>
             <section class="seating" aria-labelledby="board-title">
                 <h3 id="board-title">Seats</h3>
                 <p class="instruction" id="board-help">Drag a character or select one, then choose an empty seat. Use arrow keys to move focus and Escape to clear your selection.</p>
-                <div class="board" aria-label="Seating board" aria-describedby="board-help" role="group"></div>
-            </section>
-            <section class="panel tray-panel" aria-labelledby="tray-title">
-                <h3 id="tray-title">Character tray</h3>
-                <div class="tray" role="group" aria-labelledby="tray-title"></div>
-                <p class="tray-empty" hidden>Everyone is seated.</p>
-                <button class="return" type="button" hidden>Return to tray</button>
+                <p class="level-tip" hidden></p>
+                <p class="seat-count"></p>
+                <div class="board-frame">
+                    <div class="board" aria-label="Seating board" aria-describedby="board-help" role="group"></div>
+                </div>
             </section>
             <section class="panel clues" aria-labelledby="clues-title">
                 <h3 id="clues-title">Clues</h3>
@@ -68,11 +100,26 @@
                 <div class="actions">
                     <button class="undo" type="button" disabled>Undo</button>
                     <button class="hint" type="button">Hint</button>
+                    <button class="skip-level" type="button" hidden>Skip Level</button>
                     <button class="reset" type="button">Reset</button>
                     <button class="check" type="button">Check Solution</button>
-                    <button class="next" type="button" hidden>Next Level</button>
                 </div>
                 <p class="feedback" role="status" aria-atomic="true"></p>
+                <div class="win-actions" aria-label="Puzzle completion" role="group" hidden>
+                    <button class="next" type="button">Next Level</button>
+                    <button class="replay" type="button">Replay Level</button>
+                    <button class="win-home" type="button">Return Home</button>
+                </div>
+            </section>
+            <section class="panel level-panel" aria-labelledby="level-title">
+                <div class="level-heading">
+                    <p class="level-count" id="level-count"></p>
+                    <h2 id="level-title" tabindex="-1">First Family Gathering</h2>
+                </div>
+                <nav class="level-nav" aria-label="Puzzle levels">
+                    <div class="level-chapters"></div>
+                </nav>
+                <button class="home-button" type="button">Kazudoku home</button>
             </section>
         </div>
         {% if kazudoku_account and kazudoku_account.signedIn %}
@@ -82,9 +129,15 @@
             <ul class="history-list"></ul>
         </details>
         {% endif %}
+        <details class="panel progress-info">
+            <summary>How Kazudoku stores progress</summary>
+            <p>Guest progress stays in this browser. Use Clear guest progress to remove it.</p>
+            {% if kazudoku_account and kazudoku_account.signedIn %}
+            <p>Account play stores boards and verified completions with your account. This browser keeps a recovery copy until the server confirms each save.</p>
+            {% endif %}
+        </details>
         <div class="room-art" aria-hidden="true">
-            <img src="./art/cat.png" alt="" width="144" height="88">
-            <img src="./art/plant.png" alt="" width="88" height="100">
+            <img src="{{ kazudoku_asset_base | default('./') }}art/plant.png" alt="" width="88" height="100">
         </div>
     </main>
 </body>

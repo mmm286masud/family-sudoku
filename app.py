@@ -26,7 +26,7 @@ from werkzeug.security import (
 )
 
 from database import init_db, get_db
-from kazudoku import kazudoku
+from kazudoku import dashboard_progress, kazudoku
 
 from game import (
     LEVELS,
@@ -47,6 +47,17 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = (
     os.environ.get("PRODUCTION") == "1"
 )
+
+# Kazudoku's public edition is guest-only pending account lifecycle review.
+app.config["KAZUDOKU_ACCOUNTS_ENABLED"] = os.environ.get("PRODUCTION") != "1"
+
+@app.before_request
+def limit_kazudoku_save_body():
+    if request.endpoint == "kazudoku.save":
+        request.max_content_length = 4096
+        if request.content_length is not None and request.content_length > request.max_content_length:
+            abort(413)
+
 
 csrf = CSRFProtect(app)
 app.register_blueprint(kazudoku)
@@ -185,6 +196,8 @@ def dashboard():
         "dashboard.html",
         levels=LEVELS,
         completed_levels=completed,
+        kazudoku_chapters=(dashboard_progress(session["user_id"])
+                           if app.config["KAZUDOKU_ACCOUNTS_ENABLED"] else None),
         unlocked_level=unlocked
     )
 

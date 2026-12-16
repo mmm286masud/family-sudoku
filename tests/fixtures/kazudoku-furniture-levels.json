@@ -1,0 +1,223 @@
+[
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "a-room-for-everyone",
+    "title": "A Room for Everyone",
+    "difficulty": "easy",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 1],
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 1],
+      [3, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandma": [1, 2],
+      "older-sister": [1, 3],
+      "family-dog": [2, 0],
+      "little-brother": [2, 1],
+      "baby": [2, 3],
+      "grandpa": [3, 1]
+    },
+    "objects": [
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [0, 1]
+      },
+      {
+        "id": "bookshelf",
+        "kind": "bookshelf",
+        "at": [1, 0]
+      },
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [3, 2]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "object",
+          "id": "bookshelf"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "around-the-pillar",
+    "title": "Around the Pillar",
+    "difficulty": "easy",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 1],
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 1],
+      [3, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandma": [1, 2],
+      "little-brother": [2, 1],
+      "grandpa": [3, 1]
+    },
+    "objects": [
+      {
+        "id": "bookshelf",
+        "kind": "bookshelf",
+        "at": [1, 0]
+      },
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [3, 2]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [0, 1]
+      }
+    ],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "object",
+          "id": "bookshelf"
+        }
+      },
+      {
+        "type": "above",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "grandma"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "family-dog"
+        },
+        "b": {
+          "kind": "object",
+          "id": "bookshelf"
+        }
+      },
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "character",
+          "id": "grandma"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      }
+    ]
+  }
+]

@@ -19,7 +19,8 @@
                 aria-label="Start Family Sudoku"></a>
         </div>
 
-        <nav class="auth-navigation main-menu-navigation" aria-label="Account">
+        <nav class="auth-navigation main-menu-navigation" aria-label="Games and account">
+            <a class="secondary-button" href="{{ url_for('kazudoku.play') }}">Play Kazudoku</a>
             {% if session.get("user_id") %}
             <a class="secondary-button" href="{{ url_for('dashboard') }}">My Dashboard</a>
             {% else %}

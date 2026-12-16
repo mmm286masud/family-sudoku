@@ -35,10 +35,6 @@
                 My Game History
             </a>
 
-            <a href="{{ url_for('kazudoku.play') }}">
-                Play Kazudoku
-            </a>
-
             <a href="{{ url_for('settings') }}">
                 Account Settings
             </a>
@@ -62,6 +58,25 @@
                 </li>
                 {% endfor %}
             </ol>
+        </section>
+
+        <section aria-labelledby="kazudoku-heading">
+            <h3 id="kazudoku-heading">Kazudoku</h3>
+            <p><a href="{{ url_for('kazudoku.play') }}">{{ "Resume Kazudoku" if kazudoku_chapters is not none else "Play Kazudoku" }}</a></p>
+            {% for chapter in kazudoku_chapters or [] %}
+            <details>
+                <summary>{{ chapter.title }} · {{ chapter.completed | length }} of {{ chapter.total }} complete</summary>
+                {% if chapter.completed %}
+                <ul>
+                    {% for title in chapter.completed %}
+                    <li>{{ title }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>No verified completions yet.</p>
+                {% endif %}
+            </details>
+            {% endfor %}
         </section>
 
         <form method="POST" action="{{ url_for('logout') }}" class="controls">

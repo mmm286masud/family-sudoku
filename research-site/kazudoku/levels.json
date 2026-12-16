@@ -250,5 +250,2971 @@
       }
     ],
     "levelVersion": 1
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "a-room-for-everyone",
+    "title": "A Room for Everyone",
+    "difficulty": "easy",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 1],
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 1],
+      [3, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandma": [1, 2],
+      "older-sister": [1, 3],
+      "family-dog": [2, 0],
+      "little-brother": [2, 1],
+      "baby": [2, 3],
+      "grandpa": [3, 1]
+    },
+    "objects": [
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [0, 1]
+      },
+      {
+        "id": "bookshelf",
+        "kind": "bookshelf",
+        "at": [1, 0]
+      },
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [3, 2]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "object",
+          "id": "bookshelf"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "around-the-pillar",
+    "title": "Around the Pillar",
+    "difficulty": "easy",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 1],
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 1],
+      [3, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandma": [1, 2],
+      "little-brother": [2, 1],
+      "grandpa": [3, 1]
+    },
+    "objects": [
+      {
+        "id": "bookshelf",
+        "kind": "bookshelf",
+        "at": [1, 0]
+      },
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [3, 2]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [0, 1]
+      }
+    ],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "object",
+          "id": "bookshelf"
+        }
+      },
+      {
+        "type": "above",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "grandma"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "family-dog"
+        },
+        "b": {
+          "kind": "object",
+          "id": "bookshelf"
+        }
+      },
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "character",
+          "id": "grandma"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "reading-nook",
+    "title": "Reading Nook",
+    "difficulty": "easy",
+    "rows": 3,
+    "cols": 3,
+    "tiles": [
+      [0, 1],
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [2, 1],
+      [2, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "dad",
+      "mom",
+      "older-sister",
+      "little-brother",
+      "family-dog"
+    ],
+    "fixed": {
+      "mom": [1, 2],
+      "little-brother": [1, 0],
+      "family-dog": [0, 2]
+    },
+    "objects": [
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [2, 1]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "mom"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "dad"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "by-the-bookshelf",
+    "title": "By the Bookshelf",
+    "difficulty": "easy",
+    "rows": 4,
+    "cols": 3,
+    "tiles": [
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [3, 0],
+      [3, 1]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "baby"
+    ],
+    "fixed": {
+      "mom": [3, 0],
+      "older-sister": [3, 1],
+      "baby": [1, 0]
+    },
+    "objects": [
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [2, 2]
+      },
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [1, 1]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "above",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      },
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "dad"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "a-spot-in-the-sun",
+    "title": "A Spot in the Sun",
+    "difficulty": "easy",
+    "rows": 5,
+    "cols": 3,
+    "tiles": [
+      [0, 1],
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [2, 1],
+      [3, 1],
+      [4, 1]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "mom",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandpa": [4, 1],
+      "grandma": [0, 1],
+      "mom": [1, 0]
+    },
+    "objects": [
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [1, 1]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "quiet-corner",
+    "title": "Quiet Corner",
+    "difficulty": "easy",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 1],
+      [1, 0],
+      [1, 1],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 0],
+      [3, 1],
+      [3, 2]
+    ],
+    "characters": [
+      "grandma",
+      "dad",
+      "mom",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandma": [2, 0],
+      "dad": [2, 2],
+      "family-dog": [3, 2]
+    },
+    "objects": [
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [3, 1]
+      },
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [1, 0]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "mom"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "little-brother"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "afternoon-visit",
+    "title": "Afternoon Visit",
+    "difficulty": "easy",
+    "rows": 3,
+    "cols": 5,
+    "tiles": [
+      [0, 1],
+      [0, 4],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [1, 4],
+      [2, 1],
+      [2, 4]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandpa": [1, 0],
+      "grandma": [2, 1],
+      "mom": [1, 2]
+    },
+    "objects": [
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [0, 4]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-brother"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "plant-room",
+    "title": "Plant Room",
+    "difficulty": "easy",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "family-dog"
+    ],
+    "fixed": {
+      "mom": [2, 2],
+      "little-brother": [2, 3],
+      "family-dog": [0, 1]
+    },
+    "objects": [
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [2, 1]
+      },
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [0, 0]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "above",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "above",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-brother"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "the-narrow-hall",
+    "title": "The Narrow Hall",
+    "difficulty": "easy",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "mom": [0, 2],
+      "older-sister": [3, 3],
+      "little-brother": [2, 0]
+    },
+    "objects": [
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [2, 1]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [1, 0]
+      }
+    ],
+    "clues": [
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "above",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "mom"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "before-supper",
+    "title": "Before Supper",
+    "difficulty": "easy",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 1],
+      [3, 2],
+      [3, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandpa": [1, 1],
+      "mom": [2, 1],
+      "family-dog": [0, 2]
+    },
+    "objects": [
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [3, 2]
+      },
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [1, 0]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [3, 1]
+      }
+    ],
+    "clues": [
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-brother"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-brother"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "lamp-and-leaves",
+    "title": "Lamp and Leaves",
+    "difficulty": "medium",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 2],
+      [3, 3]
+    ],
+    "characters": [
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "mom": [1, 2],
+      "little-brother": [1, 0],
+      "baby": [0, 2]
+    },
+    "objects": [
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [2, 1]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-brother"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-brother"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "character",
+          "id": "little-brother"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "the-open-alcove",
+    "title": "The Open Alcove",
+    "difficulty": "medium",
+    "rows": 5,
+    "cols": 3,
+    "tiles": [
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [2, 1],
+      [2, 2],
+      [3, 0],
+      [3, 1],
+      [3, 2],
+      [4, 0],
+      [4, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandma": [2, 1],
+      "older-sister": [4, 2],
+      "baby": [3, 1]
+    },
+    "objects": [
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [4, 0]
+      },
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [0, 0]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [1, 0]
+      }
+    ],
+    "clues": [
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "a-pair-of-corners",
+    "title": "A Pair of Corners",
+    "difficulty": "medium",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [3, 1],
+      [3, 2],
+      [3, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandma": [1, 3],
+      "mom": [2, 0],
+      "older-sister": [0, 1]
+    },
+    "objects": [
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [3, 1]
+      },
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [2, 2]
+      },
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [1, 2]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [0, 3]
+      }
+    ],
+    "clues": [
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "family-dog"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "family-dog"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-brother"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "gallery-walk",
+    "title": "Gallery Walk",
+    "difficulty": "medium",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 1],
+      [0, 2],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandpa": [2, 2],
+      "mom": [0, 1]
+    },
+    "objects": [
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [2, 3]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "little-brother"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "little-brother"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "shelves-and-shadows",
+    "title": "Shelves and Shadows",
+    "difficulty": "medium",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 1],
+      [0, 3],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 1],
+      [3, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "older-sister": [1, 3],
+      "little-brother": [1, 1]
+    },
+    "objects": [
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [2, 2]
+      },
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [2, 3]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [3, 1]
+      }
+    ],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-brother"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "mom"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "little-brother"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "at-the-crossing",
+    "title": "At the Crossing",
+    "difficulty": "medium",
+    "rows": 3,
+    "cols": 5,
+    "tiles": [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [0, 4],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [1, 4],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandma": [0, 2],
+      "older-sister": [1, 1]
+    },
+    "objects": [
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [1, 2]
+      },
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [2, 3]
+      },
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [1, 3]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [0, 3]
+      }
+    ],
+    "clues": [
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "family-dog"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "dad"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-brother"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "mom"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "the-little-library",
+    "title": "The Little Library",
+    "difficulty": "medium",
+    "rows": 3,
+    "cols": 4,
+    "tiles": [
+      [0, 2],
+      [0, 3],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandpa": [0, 3],
+      "baby": [2, 0]
+    },
+    "objects": [
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [2, 1]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "mom"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "little-brother"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "across-the-room",
+    "title": "Across the Room",
+    "difficulty": "medium",
+    "rows": 5,
+    "cols": 3,
+    "tiles": [
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [1, 1],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [3, 0],
+      [3, 1],
+      [3, 2],
+      [4, 0],
+      [4, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandpa": [4, 2],
+      "older-brother": [0, 0]
+    },
+    "objects": [
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [1, 1]
+      },
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [2, 1]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [3, 1]
+      }
+    ],
+    "clues": [
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "little-brother"
+        }
+      },
+      {
+        "type": "above",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "the-second-visit",
+    "title": "The Second Visit",
+    "difficulty": "medium",
+    "rows": 3,
+    "cols": 5,
+    "tiles": [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [0, 4],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandpa": [2, 0],
+      "little-brother": [0, 4]
+    },
+    "objects": [
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [0, 2]
+      },
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [2, 3]
+      },
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [1, 1]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [1, 2]
+      }
+    ],
+    "clues": [
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "above",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "above",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "after-the-rain",
+    "title": "After the Rain",
+    "difficulty": "medium",
+    "rows": 3,
+    "cols": 4,
+    "tiles": [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 1],
+      [2, 2],
+      [2, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "little-brother": [2, 1],
+      "family-dog": [0, 2]
+    },
+    "objects": [
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [1, 2]
+      }
+    ],
+    "blockers": [],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "mom"
+        }
+      },
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "the-long-evening",
+    "title": "The Long Evening",
+    "difficulty": "hard",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 1],
+      [3, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandma": [0, 0],
+      "older-sister": [1, 1]
+    },
+    "objects": [
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [2, 1]
+      },
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [0, 3]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [3, 1]
+      }
+    ],
+    "clues": [
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "little-brother"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "mom"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "dad"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "two-ways-around",
+    "title": "Two Ways Around",
+    "difficulty": "hard",
+    "rows": 5,
+    "cols": 3,
+    "tiles": [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [3, 0],
+      [3, 1],
+      [4, 1],
+      [4, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "mom": [4, 1],
+      "baby": [4, 2]
+    },
+    "objects": [
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [1, 0]
+      },
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [3, 1]
+      },
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [3, 0]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [0, 0]
+      }
+    ],
+    "clues": [
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "character",
+          "id": "little-brother"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-sister"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "character",
+          "id": "little-brother"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "the-winding-room",
+    "title": "The Winding Room",
+    "difficulty": "hard",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 0],
+      [0, 3],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [3, 0],
+      [3, 1],
+      [3, 2]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "older-sister": [3, 1]
+    },
+    "objects": [
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [2, 0]
+      },
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [2, 1]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [1, 1]
+      }
+    ],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "character",
+          "id": "older-brother"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "lights-at-dusk",
+    "title": "Lights at Dusk",
+    "difficulty": "hard",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+      [0, 3],
+      [1, 0],
+      [1, 1],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [2, 3],
+      [3, 1],
+      [3, 2],
+      [3, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "dad": [3, 3]
+    },
+    "objects": [
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [0, 1]
+      },
+      {
+        "id": "lamp",
+        "kind": "floor-lamp",
+        "at": [2, 3]
+      },
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [1, 0]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [2, 0]
+      }
+    ],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "mom"
+        },
+        "b": {
+          "kind": "object",
+          "id": "lamp"
+        }
+      },
+      {
+        "type": "left_of",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "above",
+        "a": {
+          "kind": "character",
+          "id": "older-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      }
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "levelVersion": 1,
+    "id": "everyone-together",
+    "title": "Everyone Together",
+    "difficulty": "hard",
+    "rows": 4,
+    "cols": 4,
+    "tiles": [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+      [1, 0],
+      [1, 1],
+      [1, 2],
+      [2, 0],
+      [2, 1],
+      [2, 2],
+      [3, 1],
+      [3, 2],
+      [3, 3]
+    ],
+    "characters": [
+      "grandpa",
+      "grandma",
+      "dad",
+      "mom",
+      "older-brother",
+      "older-sister",
+      "little-brother",
+      "baby",
+      "family-dog"
+    ],
+    "fixed": {
+      "grandma": [2, 1]
+    },
+    "objects": [
+      {
+        "id": "plant",
+        "kind": "potted-plant",
+        "at": [3, 1]
+      },
+      {
+        "id": "shelf",
+        "kind": "bookshelf",
+        "at": [1, 2]
+      }
+    ],
+    "blockers": [
+      {
+        "id": "pillar",
+        "kind": "pillar",
+        "at": [3, 3]
+      }
+    ],
+    "clues": [
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "dad"
+        },
+        "b": {
+          "kind": "object",
+          "id": "shelf"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "object",
+          "id": "plant"
+        }
+      },
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "mom"
+        }
+      },
+      {
+        "type": "below",
+        "a": {
+          "kind": "character",
+          "id": "grandma"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "adjacent",
+        "a": {
+          "kind": "character",
+          "id": "baby"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      },
+      {
+        "type": "right_of",
+        "a": {
+          "kind": "character",
+          "id": "little-brother"
+        },
+        "b": {
+          "kind": "character",
+          "id": "baby"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "grandpa"
+        },
+        "b": {
+          "kind": "character",
+          "id": "dad"
+        }
+      },
+      {
+        "type": "not_adjacent",
+        "a": {
+          "kind": "character",
+          "id": "older-sister"
+        },
+        "b": {
+          "kind": "character",
+          "id": "family-dog"
+        }
+      }
+    ]
   }
 ]
