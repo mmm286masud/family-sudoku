@@ -1,8 +1,8 @@
+**Play live:** [Family Sudoku](https://mmm286masud.github.io/family-sudoku/play/) · [Kazudoku](https://mmm286masud.github.io/family-sudoku/kazudoku/)
+
 # Family Sudoku
 
-[Play Kazudoku](https://mmm286masud.github.io/family-sudoku/kazudoku/)
-
-[Play Family Sudoku in your browser](https://mmm286masud.github.io/family-sudoku/play/). The browser edition uses two temporary demo profiles. Each profile has a dashboard, editable display name, saved board, and game records with difficulty, completion time, result, and UTC date. These demo profiles run on the current browser without passwords. The Flask edition supports accounts and server-side history.
+The browser edition uses two temporary demo profiles. Each profile has a dashboard, editable display name, saved board, and game records with difficulty, completion time, result, and UTC date. These demo profiles run on the current browser without passwords. The Flask edition supports accounts and server-side history.
 
 ## Kazudoku
 
