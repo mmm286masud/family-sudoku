@@ -40,12 +40,6 @@
             {% endif %}
         </aside>
         {% endif %}
-        <aside class="account-bar save-tools" aria-label="Kazudoku progress">
-            <p class="local-save-status" role="status"></p>
-            <button class="clear-guest" type="button" hidden>Clear guest progress</button>
-            <button class="import-guest" type="button" hidden>Copy guest board</button>
-            <button class="retry-save" type="button" hidden>Retry account save</button>
-        </aside>
         <section class="panel startup" aria-label="Puzzle loading">
             <p class="startup-message" role="status">Loading puzzles…</p>
             <form class="startup-retry" action="./">
@@ -75,6 +69,12 @@
                 </ul>
             </details>
         </section>
+        <aside class="account-bar save-tools" aria-label="Kazudoku progress">
+            <p class="local-save-status" role="status"></p>
+            <button class="clear-guest" type="button" hidden>Clear guest progress</button>
+            <button class="import-guest" type="button" hidden>Copy guest board</button>
+            <button class="retry-save" type="button" hidden>Retry account save</button>
+        </aside>
         <div class="game" hidden>
             <section class="panel tray-panel" aria-labelledby="tray-title">
                 <h3 id="tray-title" tabindex="-1" aria-describedby="level-count level-title">Character tray</h3>
